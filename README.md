@@ -1,6 +1,21 @@
-# Ten adaptive quantitative tests are necessary and sufficient for 113 × 80
+# Exact nine-test boundaries for batches of 80 and 92 items
 
 [中文说明与证明](README.zh-CN.md)
+
+## Two nine-test boundaries
+
+For a fixed second batch of size b, n(9,b) is the largest first batch searchable in nine tests. Start each row at the [repository root](https://github.com/alenlili/quantitative-group-testing-113-80) and run the linked commands in the indicated directory.
+
+| Boundary | Nine tests suffice | Ten tests required | Working directory and checks |
+|---|---|---|---|
+| **n(9,80) = 112** | 112 × 80 | 113 × 80 | Root · Reproduction steps below · [Compact replay](SWEEP.md) |
+| **n(9,92) = 98** | 98 × 92 | 99 × 92 | `cd case-99-92` · [Proof and commands](case-99-92/README.md) · [Compact replay](case-99-92/SWEEP.md) |
+
+[Karpelevitch’s supplementary table](https://zenodo.org/records/23996093) already gives the nine-test endpoint at 98 × 92. The second project checks that witness with `python strategy.py` and establishes the boundary by excluding every nine-test strategy for 99 × 92. Its references to “repository root” mean [`case-99-92/`](case-99-92/). The original snapshot is `alenlili/quantitative-group-testing-99-92` @ `4702ab8543e1495855b13d61e7056933a8abc775`.
+
+**Verification scope.** The Lean kernel proves exact depth nine for both positive endpoints and bounds the depths for [113 × 80](FORMAL.md) and [99 × 92](case-99-92/FORMAL.md) between nine and ten. Both routing proofs establish checker soundness. The theorem `fromReport` assumes `replay report = true`. External C++ runs perform the large concrete checks. The evaluation of that premise in Lean and the equivalence of the C++ and Lean implementations remain unproved.
+
+## The 113 × 80 problem
 
 Two disjoint batches contain exactly one defective item each. A test selects any subset of their union and returns the **total** number of defectives in it, 0, 1 or 2. The next subset can depend on all the counts seen so far. The goal is exact identification in the worst case.
 
