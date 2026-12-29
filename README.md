@@ -11,6 +11,16 @@ Two disjoint batches each contain exactly one defective item. A test selects any
 
 The two adjacent exclusions are computer-assisted. One exact catalogue and [one set of integer coefficients](certificates/coeff.txt) serve both cases. The root sizes, labelled trees and compact routing hints vary. This settles two entries of the nine-test frontier.
 
+## Research preprint · Full-capacity adaptive edge search in bipartite graphs
+
+[English paper](research/bipartite-edge-search/paper-en.pdf) · [中文论文](research/bipartite-edge-search/paper-zh.pdf) · [LaTeX, code and verification](research/bipartite-edge-search/README.md) · [Sources](research/bipartite-edge-search/SOURCES.md) · [Checksums](research/bipartite-edge-search/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/bipartite-edge-search/qgt-13-level1.zip)
+
+One unknown edge lies in a finite simple bipartite graph. Each query counts the selected endpoints. How large may each connected component be for the total edge bound $3^k$ to guarantee success in $k$ adaptive queries? Measured in **actual edges**, the largest uniform component bound is $\Theta((3/2)^k)$, even at full capacity and with arbitrarily many components. For unrestricted simple graphs the bound is exactly $2$ for every $k\ge 1$.
+
+Run `python -B research/bipartite-edge-search/verification/verify.py` for finite checks. Both editions give the general proof. The preprint has not been peer reviewed or formalized in Lean.
+
+ZIP SHA-256 `fd5a61893bdefc8a85a48cac187919578f5e17a762757c975e8e277155b647dc`
+
 ## Research preprint · When edge counting suffices
 
 [Full proof in Chinese](research/edge-counting/PAPER.md) · [Finite examples](research/edge-counting/FINITE.md) · [Transfer bounds](research/edge-counting/TRANSFER.md) · [Prior work](research/edge-counting/SOURCES.md) · [Reproduction](research/edge-counting/README.md)

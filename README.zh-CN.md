@@ -9,6 +9,16 @@
 | 80 | **n(9,80) = 112** | 112 × 80 | 113 × 80 |
 | 92 | **n(9,92) = 98** | 98 × 92 | 99 × 92 |
 
+## 研究预印稿 · 二分图自适应寻边的满容量分量阈值
+
+[中文论文](research/bipartite-edge-search/paper-zh.pdf) · [English paper](research/bipartite-edge-search/paper-en.pdf) · [LaTeX、代码与复验](research/bipartite-edge-search/README.md) · [来源](research/bipartite-edge-search/SOURCES.md) · [校验清单](research/bipartite-edge-search/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/bipartite-edge-search/qgt-13-level1.zip)
+
+在已知的有限简单二分图中寻找一条未知边，每次只获知选中的端点数。每个连通分量最多可以有多少条边，才能保证总边数不超过 $3^k$ 就能在 $k$ 轮自适应查询内找到目标？按分量的**实际边数**计，最大的统一上限为 $\Theta((3/2)^k)$，允许恰好满容量，分量个数不限。放宽到所有简单图时，对每个 $k\ge 1$，这一上限恰为 $2$。
+
+在仓库根目录运行 `python -B research/bipartite-edge-search/verification/verify.py` 可复验有限实例。中英文论文均给出一般性证明。本预印稿未经同行评审，尚未进行 Lean 形式化。
+
+ZIP SHA-256 `fd5a61893bdefc8a85a48cac187919578f5e17a762757c975e8e277155b647dc`
+
 ## 先复验，再读证明
 
 在仓库根目录运行 `python verify.py`。默认使用 Python 3.10 以上版本和支持 C++14 的 `g++`，只依赖标准库。程序先检查输入文件，再复验两棵九次树和两种十次构造，随后运行共享的整数排除和逐例紧凑复验。退出码为零且末尾出现两条边界等式才算完成。
