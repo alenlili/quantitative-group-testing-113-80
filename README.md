@@ -11,6 +11,20 @@ Two disjoint batches each contain exactly one defective item. A test selects any
 
 The two adjacent exclusions are computer-assisted. One exact catalogue and [one set of integer coefficients](certificates/coeff.txt) serve both cases. The root sizes, labelled trees and compact routing hints vary. This settles two entries of the nine-test frontier.
 
+## Research preprint · When edge counting suffices
+
+[Full proof in Chinese](research/edge-counting/PAPER.md) · [Finite examples](research/edge-counting/FINITE.md) · [Transfer bounds](research/edge-counting/TRANSFER.md) · [Prior work](research/edge-counting/SOURCES.md) · [Reproduction](research/edge-counting/README.md)
+
+Suppose one unknown edge lies in a vertex-disjoint union of complete bipartite graphs. Each test counts the selected endpoints. How large can each component be while the total edge count alone decides searchability in $k$ adaptive tests?
+
+Let $D_k$ be the largest component edge limit that guarantees success for **every** such union with at most $3^k$ edges. Our construction allows equality and any number or mix of components. Together with an upper bound implied by Aigner’s star majorization condition, it gives **$D_k=\Theta((3/2)^k)$**. The optimal constants remain open. The theorem gives no capacity formula for a single large rectangle or for the binary adder channel with feedback.
+
+At depth three, two searchable states have an unsearchable integer midpoint in rectangle multiplicities. Thus intersections of fixed affine half-spaces in those coordinates cannot characterize searchability. Using Karpelevitch’s fixed-shore estimates, we show that for $n\ge m\ge3$ and $k\ge 5m^2\log_2 m$, a searchable $K_{n,m}$ implies a searchable $K_{n+1,m-1}$ at the same depth. The general conjecture remains open. The [two nine-test endpoints](PAPER.md) above are earlier results.
+
+Run `python -B research/edge-counting/verify.py` from the repository root. The checks reproduce finite cases and sample the construction. The general proofs are written arguments. The preprint has not been peer reviewed or formalized in Lean.
+
+**Suggested citation.** *When edge counting suffices for adaptive quantitative group testing*. Research preprint, 2026, `alenlili/quantitative-group-testing-113-80`, `research/edge-counting/PAPER.md`. For the exact revision, open the proof on GitHub and press `y`, then copy the resulting permalink.
+
 ## Verify both results
 
 With Python 3.10+ and a C++14 compiler, run from this directory.
