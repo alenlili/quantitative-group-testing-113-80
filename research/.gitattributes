@@ -1,0 +1,3 @@
+# Preserve the accepted ZIP bytes covered by bipartite-edge-search/SHA256SUMS.
+bipartite-edge-search/verification/construction.py -text whitespace=cr-at-eol,-blank-at-eof
+bipartite-edge-search/verification/results.json -text whitespace=cr-at-eol
