@@ -1,0 +1,7 @@
+* text=auto eol=lf
+history/snapshot/** -text -whitespace
+history/variants/** -text -whitespace
+certificates/** -text
+certificates/CC-BY-4.0.txt whitespace=-blank-at-eof
+certificates/*.json text eol=lf
+history/*.bundle binary
