@@ -1,0 +1,85 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+formal/Basis.lean  SHA-256 d1d980a9e2c4efbd01980fe30f169a6284a21779d530c8350a05a9ef6a420dc9
+'QGT.count_eq' does not depend on any axioms
+'QGT.first_test' depends on axioms: [propext]
+'QGT.Fits.step' depends on axioms: [propext]
+'QGT.Can.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.base_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.normalize' depends on axioms: [propext]
+'QGT.lift_column' depends on axioms: [propext, Quot.sound]
+'QGT.excess_limit' depends on axioms: [propext, Quot.sound]
+'QGT.reject_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.basis_order' does not depend on any axioms
+'QGT.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+formal/Boundaries.lean  SHA-256 776cdb020b11fbaf7483491d132676483a3f2272e307f53ca979f92952b068f6
+'QGT.batch80.area_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.batch80.area_count' depends on axioms: [propext]
+'QGT.batch80.single_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.batch80.candidate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.batch92.area_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.batch92.area_count' depends on axioms: [propext]
+'QGT.batch92.single_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.batch92.candidate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.block_ok' depends on axioms: [propext]
+'QGT.ten_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.neighbor_ok' depends on axioms: [propext]
+'QGT.neighbor_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.exact112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.no_eight113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.upper113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.strategy_ok' depends on axioms: [propext]
+'QGT.strategy_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.exact98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.no_eight99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.upper99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Problem.candidate_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Problem.no_nine_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Problem.result_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+formal/Routing.lean  SHA-256 ee65b1f99b56ec5da857ba5598c2167344cb114cb11ba1b405afa1785f738789
+'QGT.Routes.reverseHead' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.strip_ok' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.below_ok' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.route_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.Fee.scale' depends on axioms: [propext]
+'QGT.Routes.Fee.plus' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.scan_ok' depends on axioms: [propext]
+'QGT.Routes.inspect_bad' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.Book.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.walls_cover80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.walls_cover92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.tiny3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.propagate' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.death' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.fromData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.two_test_vectors' does not depend on any axioms
+'QGT.Routes.denominator_ok' depends on axioms: [propext, Quot.sound]
+'QGT.Routes.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.fromReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.fromReport80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Routes.fromReport92' depends on axioms: [propext, Classical.choice, Quot.sound]
+catalogues 2 22 5616
+directions 50 46 65 63 68
+denominators [100000008, 100000000, 100000000, 100000002, 100000000, 100000000, 100000001, 100000000, 100000001, 100000001, 100000001, 100000002, 100000001, 100000008, 100000001, 100000001, 100000001, 100000008, 100000002, 100000008, 100000001, 100000001, 100000000, 100000000, 100000001, 100000001, 100000008, 100000001, 100000002, 100000002, 100000000, 100000002, 100000001, 100000001, 100000008, 100000000, 100000001, 100000001, 100000008, 100000002, 100000001, 100000002, 100000001, 100000008, 100000000, 100000000, 100000002, 100000001, 100000008, 100000001]
+
+formal/Sieve.lean  SHA-256 2ec6247377e027e40d44f3a32aa47b1587c90e33a11ddf7822d43138c3d43ad4
+[(28, 3), (25, 4)]
+[(64, 2), (62, 3), (61, 3), (57, 4), (56, 4), (47, 6), (30, 12), (28, 13), (25, 15), (22, 17)]
+b=80 single cuts=1554, nonempty roots=122, joint cuts=7104
+b=92 single cuts=1036, nonempty roots=81, joint cuts=3845
+'QGT.Sieve.Narrow.fixed5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sieve.layer7_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sieve.covered80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sieve.covered92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sieve.result_from_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+formal/ReadPages.lean  SHA-256 51c2b371c154066fb5032e3504b3be6d735c11125c209191b6dd08e33c59fbf9
+b=80  parsed 1571 36451 2703
+b=92  parsed 365 5057 1131

@@ -1,0 +1,135 @@
+{
+  "platform": "Windows, MinGW GCC 6.3.0 -O3 -std=c++14, .NET Framework x64 /checked+ /optimize+, Python 3.12.5",
+  "scope": "One observation per command in seconds, excluding compilation",
+  "processes": {
+    "joint": {
+      "primary_seconds": 41.859,
+      "directed_seconds": 157.721,
+      "primary_stored_cuts_8": 1182300,
+      "primary_visits_6": 277078971,
+      "directed_stored_cuts_8": 2378849,
+      "directed_unique_6": 127206
+    },
+    "archived-80": {
+      "primary_seconds": 38.286,
+      "directed_seconds": 141.133,
+      "primary_stored_cuts_8": 1182300,
+      "primary_visits_6": 276913527,
+      "directed_stored_cuts_8": 2378849,
+      "directed_unique_6": 124635
+    },
+    "archived-92": {
+      "primary_seconds": 6.042,
+      "directed_seconds": 33.454,
+      "primary_stored_cuts_8": 1161981,
+      "primary_visits_6": 251513825,
+      "directed_stored_cuts_8": 2338223,
+      "directed_unique_6": 8110
+    },
+    "compact-80": {
+      "archived_seconds": 21.858,
+      "current_seconds": 26.831,
+      "equal_page_rows": 40725,
+      "equal_directed_csv_rows": 9234
+    },
+    "compact-92": {
+      "archived_seconds": 4.825,
+      "current_seconds": 5.236,
+      "equal_page_rows": 6553,
+      "equal_directed_csv_rows": 9300
+    }
+  },
+  "cross_case": {
+    "80": {
+      "maxima": [
+        54,
+        53,
+        52,
+        51,
+        50,
+        49,
+        49,
+        48,
+        47,
+        46,
+        45,
+        45,
+        44,
+        43,
+        43,
+        42,
+        42,
+        42,
+        40,
+        40
+      ],
+      "most_obligations": {
+        "cut": [
+          63,
+          49
+        ],
+        "obligations": 216,
+        "products": 475504
+      },
+      "start": 57,
+      "wall_count": 15
+    },
+    "92": {
+      "maxima": [
+        61,
+        60,
+        59,
+        58,
+        57,
+        56,
+        56,
+        54,
+        53,
+        52,
+        51,
+        50,
+        49,
+        49,
+        48,
+        47,
+        46
+      ],
+      "most_obligations": {
+        "cut": [
+          56,
+          56
+        ],
+        "obligations": 68,
+        "products": 495396
+      },
+      "start": 50,
+      "wall_count": 10
+    },
+    "overlap": {
+      "page5": {
+        "b80": 2703,
+        "b92": 1131,
+        "shared": 836,
+        "union": 2998
+      },
+      "page6": {
+        "b80": 36451,
+        "b92": 5057,
+        "shared": 2469,
+        "union": 39039
+      },
+      "page7": {
+        "b80": 1571,
+        "b92": 365,
+        "shared": 199,
+        "union": 1737
+      },
+      "root7": {
+        "b80": 1254,
+        "b92": 166,
+        "shared": 0,
+        "union": 1420
+      }
+    }
+  }
+}
