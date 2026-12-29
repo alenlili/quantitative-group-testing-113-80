@@ -1,0 +1,122 @@
+{
+  "80": {
+    "adjacent_ten": 9040,
+    "directed": {
+      "counts": {
+        "single": 8694,
+        "stage7": 94,
+        "stage8-weight": 446
+      },
+      "cuts": 9234,
+      "mixed_states": 1254
+    },
+    "nine": {
+      "after_six": {
+        "active": 566,
+        "saturated": 44,
+        "small": 49
+      },
+      "mixed_path": {
+        "3": {
+          "edges": 702,
+          "excess": 33,
+          "minimum": 19
+        },
+        "4": {
+          "edges": 243,
+          "excess": 45,
+          "minimum": 34
+        },
+        "5": {
+          "edges": 81,
+          "excess": 74,
+          "minimum": 44
+        },
+        "6": {
+          "edges": 27,
+          "excess": 114,
+          "minimum": 51
+        },
+        "7": {
+          "edges": 9,
+          "excess": 143,
+          "minimum": 55
+        }
+      },
+      "queries": 6492,
+      "words": 8960
+    },
+    "primary": {
+      "counts": {
+        "single": 4347,
+        "stage7": 47,
+        "stage8-weight": 223
+      },
+      "cuts": 4617,
+      "mixed_states": 1254
+    }
+  },
+  "92": {
+    "adjacent_ten": 9108,
+    "directed": {
+      "counts": {
+        "single": 8770,
+        "stage7": 38,
+        "stage8-weight": 492
+      },
+      "cuts": 9300,
+      "mixed_states": 166
+    },
+    "nine": {
+      "after_six": {
+        "active": 525,
+        "saturated": 60,
+        "small": 27
+      },
+      "mixed_path": {
+        "3": {
+          "edges": 700,
+          "excess": 28,
+          "minimum": 17
+        },
+        "4": {
+          "edges": 243,
+          "excess": 43,
+          "minimum": 32
+        },
+        "5": {
+          "edges": 81,
+          "excess": 72,
+          "minimum": 42
+        },
+        "6": {
+          "edges": 27,
+          "excess": 103,
+          "minimum": 49
+        },
+        "7": {
+          "edges": 9,
+          "excess": 135,
+          "minimum": 53
+        }
+      },
+      "queries": 6185,
+      "words": 9016
+    },
+    "primary": {
+      "counts": {
+        "single": 4385,
+        "stage7": 19,
+        "stage8-weight": 246
+      },
+      "cuts": 4650,
+      "mixed_states": 166
+    }
+  },
+  "digit_block": {
+    "after_six": {},
+    "queries": 76,
+    "words": 121
+  },
+  "public_revision": "7f808141faf42eac40d00cdf3838ac7dbcc862ab"
+}
