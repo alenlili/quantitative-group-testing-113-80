@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=157mm,top=25mm,bottom=26mm,footskip=14mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,65,95}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\newcommand{\Bip}{D_k^{\mathrm{bip}}}
+\newcommand{\Rect}{D_k^{\mathrm{rect}}}
+\newcommand{\All}{D_k^{\mathrm{all}}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\sq}{\mathbin{\dot\cup}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\repofile}[2]{\href{https://github.com/alenlili/quantitative-group-testing-113-80/blob/79f9100a3b1d69a62963f847a948364b7850de67/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=7500
+\clubpenalty=7500
+\displaywidowpenalty=7500
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\hypersetup{pdftitle={Full-capacity adaptive edge search in bipartite graphs},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Full-capacity adaptive edge search\\[3pt] in bipartite graphs\par}
+\vspace{6pt}
+{\small Research preprint \enspace$\cdot$\enspace Not peer reviewed}
+\end{center}
+\begin{abstract}
+A query on a known graph counts how many endpoints of a hidden edge lie in a chosen set of vertices. With $k$ adaptive queries, at most $3^k$ edges can be distinguished. For simple bipartite graphs, let $\Bip$ be the largest uniform bound on the number of edges in a connected component that makes this counting condition sufficient. We prove $\Bip=\Theta((3/2)^k)$, allowing arbitrarily many components of different shapes and equality in the counting bound. The construction uses degree sums on one side of a bipartition, a simultaneous unit adjustment of two reply sizes, and a grouping of six components to control the number of edge pairs that remain connected. Over all simple graphs the corresponding threshold is $2$ for every $k\ge1$.
+\end{abstract}
+
+\section{The problem and the threshold}
+Let $G=(V,E)$ be a finite simple graph. Exactly two items are defective, and together they form an unknown edge $e\in E$. A query chooses $S\subseteq V$ and returns $|S\cap e|$. Each query may depend on all previous replies. Write $F_k(G)$ if some strategy identifies every possible hidden edge in at most $k$ queries. We regard the empty graph as searchable. Ignore isolated vertices, write $e(G)=|E|$, and let $A(G)$ be the largest number of edges in a connected component, with $A(G)=0$ for the empty graph.
+
+Extend short paths to depth $k$ by empty queries. Distinct edges must give distinct words of replies, so $e(G)\le3^k$. At equality every word must occur. Each node with $j\ge1$ queries left must therefore split exactly $3^j$ edges into three equal parts. Even an error of one edge can invalidate the strategy.
+
+For each of the three classes $\mathcal C$ below and each integer $k\ge1$, define
+\[
+ D_k(\mathcal C)=\max\{D\in\mathbb Z_{\ge0}:
+ \ \forall G\in\mathcal C,\quad A(G)\le D,\ e(G)\le3^k
+ \ \Longrightarrow\ F_k(G)\}.
+\]
+Write $\Bip,\Rect,\All$ for simple bipartite graphs, vertex-disjoint unions of complete bipartite graphs, and all simple graphs, respectively. We call a complete bipartite component a rectangle. All three classes contain star forests, so the obstruction below makes their thresholds finite. We exclude $k=0$ because the counting condition then allows at most one edge for every $D$.
+
+\begin{theorem}\label{th:main}
+For integers $h\ge0$ put
+\[
+ s_h=(3/2)^{h/2},\qquad B_h=\floor{(4+2s_h)^2}.
+\]
+For all $h\ge0$ and $k\ge1$,
+\begin{equation}\label{eq:main}
+ D_{38+h}^{\mathrm{bip}}\ge B_h,\qquad
+ \Bip\le\Rect\le\ceil{\frac{3^k}{2^k-1}}-1,\qquad \All=2 .
+\end{equation}
+In particular, both $\Bip$ and $\Rect$ are of order $(3/2)^k$.
+\end{theorem}
+
+The total edge budget is the only constraint on the number of nonempty components. Even cycles and arbitrary missing edges are allowed. For example, a path with $2t$ edges has parts of sizes $t$ and $t+1$. Completing the path to a rectangle would charge $t(t+1)$ edges. At full capacity even one extra edge would exceed the budget. The theorem counts only the edges present in each component.
+
+\subsection{Related work}
+Aigner~\cite{aigner} studied search by endpoint counts. Hwang and Lee~\cite[Theorems~1 and~7]{hwang} recorded Aigner's result on paths and classified disjoint unions of paths and cycles. The path result and the cycle parity obstruction imply $\All=2$. According to Colbourn's review~\cite{colbourn}, Andreae~\cite{andreae} proved that all but finitely many forests of maximum degree three attain the information bound. That theorem permits arbitrarily large trees. Our hypothesis bounds the edge count of each component and permits growing degrees and even cycles.
+
+The upper bound from stars follows from Aigner's necessary majorization condition~\cite{book,finite}. We include a direct proof. Karpelevitch~\cite{stars} proved eventual sufficiency of majorization for each fixed number of stars and gave counterexamples in general. His work on a fixed shore~\cite{shore} also gives a deficit bound for several rectangles. Here the number and shapes of the components may vary with the query budget.
+
+The public preprint~\cite{rect} proved the same order of growth for unions of rectangles, with $D_{50+t}^{\mathrm{rect}}\ge\floor{64(1+s_t)^2}$. An unpublished note~\cite{note} proposed an extension to simple bipartite graphs using matched endpoint degrees, low-degree vertices and extreme-point rounding. We retain the use of isolated edges, delayed reductions in component size, and pair counting from those arguments. The self-contained deterministic proof below uses an approximation on one side valid over the entire range of targets, then groups components by two integers. Since $4+2s_{12+t}=4+2(3/2)^6s_t>8(1+s_t)+1$, the bound in~\eqref{eq:main} improves the earlier explicit guarantee for rectangles at each budget where it applies.
+
+\subsection{The star bound and the threshold for general graphs}
+Call replies $0$ and $2$ pure and reply $1$ mixed. At any history the inclusion of the centre of a given star determines its only possible pure reply. Two distinct all-pure words from the same star would contradict this observation at their first disagreement. Thus each star accounts for at most one all-pure word. Distribute $3^k$ edges as evenly as possible among $2^k-1$ stars. The resulting forest cannot realize all $2^k$ pure words. Its largest star has $\ceil{3^k/(2^k-1)}$ edges, giving the upper bound on $\Rect$. Inclusion of classes gives $\Bip\le\Rect$.
+
+For general graphs take $3^{k-1}$ disjoint triangles. Each contributes zero or two crossing edges to any cut. The mixed reply cannot have the required odd size $3^{k-1}$. This is the cycle obstruction of Hwang and Lee~\cite[p.~302]{hwang}.
+
+Conversely, if $A(G)\le2$, every nonempty component is a two-edge star or an isolated edge. Pad to $3^k$ edges with new isolated edges and restrict the resulting strategy to the original vertices. Write $M=3^{k-1}$. Route up to $(M-1)/2$ whole stars to each reply in turn by selecting no vertices, one entire side, or all vertices of a star. At most one star remains, since $\floor{3M/2}=3(M-1)/2+1$. If one remains there is one vacant place per reply. Select one leaf to send one edge each to $0$ and $1$. Fill all vacancies with isolated edges. Each child has the same form. When no queries remain there is at most one edge. This proves $\All=2$.
+
+\section{Two tools for a single query}\label{sec:tools}
+From now on the candidate graph is simple and bipartite. After a reply retain all edges giving that reply and recompute the connected components. Different children may share vertices, since their subsequent queries are chosen separately. At a given node local queries on distinct components can be combined by taking their union. An entire component can be routed to any one reply. Complementing a local query in the whole component swaps the pure replies and preserves the mixed one.
+
+A successful strategy restricts to any subgraph. Conversely, every unused word in a successful tree of depth $k$ can accommodate a new isolated edge~\cite{finite}. Along that word select as many of its endpoints as the next symbol specifies, extending the tree at unused histories as needed. This does not affect the other edges. Thus we may always start the lower-bound construction at exactly $3^k$ edges.
+
+The first query splits the edges equally and leaves a supply of isolated edges in every child. Over the next $h$ queries we spend isolated edges to correct rounding and reduce the component sizes. In the last $37$ queries every component has at most $54$ edges. Counting pairs of edges in the same component then controls the cost of a prefix code.
+
+\begin{lemma}[Degree sums on one side]\label{lem:shore}
+Let a simple bipartite graph have $a\ge1$ edges. On some side of the bipartition the subset sums of the degrees have consecutive gaps at most $T=\floor{\sqrt a}$ between $0$ and $a$. Given any $x\in[0,a]$, one can explicitly find two subsets whose sums bracket $x$ and differ by at most $T$.
+\end{lemma}
+\begin{proof}
+Call a vertex small if its degree is at most $T$. Choose the side with the larger sum $s$ of degrees at small vertices, breaking ties arbitrarily. The other side has at most $T$ large vertices, since otherwise its degree sum is at least $(T+1)^2>a$. By simplicity each vertex on the chosen side has at most $T$ large neighbours and at most $s$ small neighbours. Its degree is at most $s+T$.
+
+List the positive degrees on the chosen side in nondecreasing order, with small vertices first. Each degree $d$ now satisfies $d\le S+T$, where $S$ is the sum of the preceding degrees. Work backwards. If $x\le S$, omit this term. Otherwise, if $x\ge d$, include it in both subsets and recurse on $x-d$. In the remaining case $S<x<d$, take all preceding terms for one subset and the current term alone for the other. The gap is $d-S\le T$. The empty list can only have target zero. The construction works for every target, which also bounds the gaps between consecutive subset sums.
+\end{proof}
+
+The sequence argument is a finite bounded-gap form of Brown's completeness criterion~\cite{brown}. Prepending $T-1$ ones makes every term at most the sum of its predecessors plus one. The choice of side works simultaneously for all targets. In binary search Juan and Chang~\cite[Lemmas~5--7]{juan} also obtain square-root bounds for induced edge counts, allowing the selection to vary on both sides.
+
+The recursion bounds the width of a bracket and may skip an attainable target. The gap bound is sharp on $K_{t,t}$, where both sides yield only multiples of $t$. Querying a subset of degree sum $m$ on the chosen side gives $m$ mixed edges and $a-m$ edges in reply $0$. Selecting the remaining vertices of that side instead interchanges these sizes. Complementing in the entire component then lets us choose the pure reply. In particular, bracket $a/2$ and take the nearer endpoint of the bracket. Every reply receives at most
+\begin{equation}\label{eq:half}
+ \frac{a+\sqrt a}{2}
+\end{equation}
+edges from the component, counted across all the pieces into which it may split.
+
+\begin{lemma}[Exact trisection]\label{lem:equal}
+Suppose $A\ge1$ is an integer, $A(G)\le A$, $N=e(G)$ is divisible by $3$, and $N\ge60A^2$. A single query can give each reply exactly $N/3$ edges, including at least $3A$ isolated edges.
+\end{lemma}
+\begin{proof}
+Mark an edge $uv$ in each component. Write $a$ for its number of edges and $d\ge e$ for the degrees of $u,v$, respectively. Record the two pure counts as $(p_0,p_2)$. We use the following local queries.
+\begin{itemize}
+\item Selecting just $u,v$ gives $(c,1)$, where $c=a-d-e+1$. Reply $2$ contains only the marked edge.
+\item Start with the entire side containing $u$ selected and toggle both endpoints. This gives $(d-1,e-1)$. The edge $uv$ stays mixed and all its adjacent edges become pure, so $uv$ is isolated in reply $1$.
+\item Starting from the same side, toggling only $u$ or only $v$ gives $(d,0)$ or $(0,e)$, respectively. Keeping the entire side selected gives $(0,0)$.
+\end{itemize}
+Here $d+e-1\le a$ and there is just one edge between the marked endpoints. The formulas include components that are already isolated edges.
+
+\emph{Isolated edges for the pure replies.}
+Pair components by $c$ and take $3A$ pairs. In each pair select just the marked endpoints of the first component and all but the marked endpoints of the second. Each pure reply gets $c+1$ edges, including an isolated one. Initially there are at least $60A$ components and $c$ has at most $A$ values, so at most $A$ components are left unpaired.
+
+\emph{Isolated edges for the mixed reply and a unit adjustment.}
+Return all unused components to the pool. At least $54A$ components remain. Pair them by $d$, designating one member of each pair as primary and one as auxiliary. Pair these pairs by the value of $d-e$ on the primary component. Each pairing leaves at most $A$ objects unmatched. We obtain at least $((54A-A)/2-A)/2>3A$ groups of four. Keep $3A$ groups and return all unused components to the pool.
+
+Write $(d,e)$ and $(f,g)$ for the two primary degree pairs in a group, so $d-e=f-g$. On each primary component start from the side of the first endpoint and toggle both endpoints. Complement the query on the second primary component. On each auxiliary component select the entire side containing its first marked endpoint. The pure counts are
+\[
+ (d-1,e-1)+(g-1,f-1)=(d+g-2,e+f-2),
+\]
+with equal coordinates. To increase both by one, change only the first pair. On the primary component select the side of $u$ and toggle only $v$. On the auxiliary component select the side of its marked endpoint $u'$ of degree $d$ and toggle only $u'$. The contribution of this pair changes from $(d-1,e-1)$ to $(0,e)+(d,0)$. The second primary component still supplies an isolated mixed edge.
+
+\emph{Filling to the target.}
+Start without the unit increases. We have used $18A$ components, so the common pure count is at most $9A^2<N/3$. Pair the remaining components by size $a$. Unpaired components account for at most $A^2$ edges, leaving at least $N-19A^2\ge2N/3$ edges in pairs. Route one member of each successive pair wholly to $0$ and the other wholly to $2$ until the target is met or the next pair would exceed it. The common deficit is a nonnegative integer at most $A$. Apply the unit increase to that many groups. Route all unused components to $1$. Its count is now $N/3$ as well.
+\end{proof}
+
+\section{Reducing the component bound to a constant}\label{sec:shrink}
+For $h\ge1$, abbreviate $B=B_h,\ b=B_{h-1},\ N=3^{37+h}$. To reduce the component bound from $B$ to $b$ we will usually split a component between one pure reply and the mixed reply. About two thirds of the edges must then go to the pure replies in total. We use the following margin above $2B/3$.
+\begin{equation}\label{eq:slack}
+ B>b\ge\frac{2B}{3}+\frac{13}{12}\sqrt B,\qquad
+ N\ge1000 B^{5/2}.
+\end{equation}
+Indeed, write $s=s_h$. In the difference of consecutive unrounded bounds the quadratic term alone contributes $4s^2/3>1$. Allowing for the floor and using $\sqrt{2/3}>13/16$ gives
+\[
+ b-\tfrac23 B
+ \ge\tfrac{13}{3}+16(\sqrt{2/3}-2/3)s
+ \ge\tfrac{13}{12}(4+2s)\ge\tfrac{13}{12}\sqrt B .
+\]
+Also $B_h\le36(3/2)^h$, while $3^{37}\ge1000\cdot36^{5/2}$ and $(3/2)^{5/2}<3$. Thus the capacity estimate holds even for $h=0$.
+
+\subsection{The invariant}
+When we produce an isolated edge in a specified reply, the rest of its component may hardly shrink. If at least two reduction steps remain, these remnants meet the ordinary bound within two steps. If the final stage starts earlier, we retain the size bounds for marked components given below. For an integer $h\ge0$, let $\mathcal I_h$ denote the following conditions. There are $3^{37+h}$ edges, including at least $3B_h$ isolated edges. Components with at most $B_h$ edges are ordinary. Each larger component bears one of two marks subject to the following bounds.
+\[
+\begin{array}{c|cc}
+ \text{Mark}&\text{Edges per component}&\text{Number of components}\\ \hline
+ \mathrm{I} & 3B_h/2 &9B_h\\
+ \mathrm{II}& 6B_h/5 &14B_h
+\end{array}
+\]
+After a query recompute components separately in each child. All new ordinary components are unmarked.
+
+\begin{lemma}\label{lem:step}
+For $h\ge1$, a state satisfying $\mathcal I_h$ admits a query for which every child satisfies $\mathcal I_{h-1}$.
+\end{lemma}
+\begin{proof}
+Set aside exactly $3B$ isolated edges for the final adjustment. Treat all remaining isolated edges just like other ordinary components.
+
+\emph{Previously marked components.}
+Apply~\eqref{eq:half} to each. By~\eqref{eq:slack},
+\[
+ \frac{3B}{4}+\frac{\sqrt{3B/2}}{2}\le\frac{6b}{5},
+ \qquad
+ \frac{3B}{5}+\frac{\sqrt{6B/5}}{2}\le b .
+\]
+A component of type I leaves fewer than $2b$ edges in each reply, so at most one resulting component there has more than $b$ edges. Mark it II. There are at most $9B\le14b$ such components per reply. All descendants of the old type II components are ordinary.
+
+\emph{Providing isolated edges for the next query.}
+Take three batches of $3b$ unused ordinary components each. Apply the local operations of Lemma~\ref{lem:equal}. Select all but the marked endpoints in the first batch, toggle both endpoints from a whole side in the second, and select only the endpoints in the third. This supplies $3b$ isolated edges in each of replies $0,1,2$, respectively. Each component used has at most $B\le3b/2$ edges, so at most one resulting component per reply exceeds $b$. Mark it I, giving at most $9b$ components with this mark per reply.
+
+Write $F$ for the total number of edges in the previously marked components and these three batches. Since
+\[
+ F\le(9\cdot3/2+14\cdot6/5+9)B^2<40B^2,\qquad
+ 3B+40B^2<N/2,
+\]
+the batches can always be formed. Otherwise the same upper bound would put the total number of edges below $N/2$. Let $f_0,f_1,f_2$ be the contributions of these $F$ edges to the replies.
+
+\emph{Distributing the remaining ordinary components.}
+They have $W=N-3B-F>N/2$ edges in total. Put
+\[
+ g_i=N/3-B-f_i\quad (i=0,1,2),\qquad \tau=\frac{g_0+g_2}{W}.
+\]
+Since $B+F<41B^2<N/3$, the three targets are positive and sum to $W$. By~\eqref{eq:slack},
+\[
+ \left|\tau-\tfrac23\right|
+   =\frac{|f_1-F/3|}{W}\le\frac{F}{W}
+   <\frac{80}{1000\sqrt B}<\frac{1}{12\sqrt B}.
+\]
+For a remaining component of size $a\le B$, use Lemma~\ref{lem:shore} to bracket the mixed target $(1-\tau)a$. The two pure counts thus bracket $\tau a$ with gap at most $\sqrt B$. Since $\tau\ge1/2$, either choice bounds both the pure and the mixed contribution by
+\[
+ \left(\tfrac23+\tfrac{1}{12\sqrt B}\right)B+\sqrt B\le b .
+\]
+No further oversized component is created.
+
+Start with all smaller pure counts. Increase each in turn if doing so keeps the total at most $\tau W$. Upon a rejection the deficit is less than the rejected increment and can only decrease. If all increases succeed, the target is met exactly. For the resulting pure total $J$ we therefore have $0\le\delta=\tau W-J\le\sqrt B$.
+
+Next route each pure contribution wholly to $0$ or $2$ by complementing the query as necessary. Send it to $0$ if it fits under $g_0$, and to $2$ otherwise. If $j_0$ edges go to $0$, then $0\le\eta=g_0-j_0\le B$. Indeed, after any rejection the deficit is at most the rejected contribution. If all are accepted, $\eta=g_0-J=\delta-g_2\le\sqrt B$. The deviations from $(g_0,g_1,g_2)$ are
+\[
+ (-\eta,\ \delta,\ \eta-\delta).
+\]
+
+\emph{Final adjustment.}
+Each deviation is at most $B$, so with the $f_i$ included no reply has more than $N/3$ edges. The deficits $B+\eta,\ B-\delta,\ B-\eta+\delta$ are nonnegative integers summing to $3B$. Fill them with the isolated edges set aside initially. The isolated edges provided for the children are untouched. This establishes all the conditions.
+\end{proof}
+
+\section{Finishing with bounded components}\label{sec:base}
+For a graph $H$ define
+\[
+ L(a)=a(a-1),\qquad P(H)=\sum_C L(e(C)),
+\]
+where $C$ runs over the nonempty connected components. Thus $P$ counts ordered pairs of distinct edges lying in the same component. Treating a collection of edges as a single component gives an upper bound, since $L(x+y)-L(x)-L(y)=2xy$.
+
+\begin{lemma}[Groups of six]\label{lem:six}
+For each bipartite component of size $a$, fix one near-halving from Lemma~\ref{lem:shore} at $a/2$ and denote the two sizes by $p\le q$. Six components with the same $(a,p)$ admit a query giving each reply $2a$ edges and at most one quarter of the original total $P$ of the six components.
+\end{lemma}
+\begin{proof}
+We have $p+q=a$ and $q-p\le\sqrt a$, whence
+\[
+ L(p)+L(q)=\frac{a^2+(q-p)^2}{2}-a\le \tfrac12 L(a).
+\]
+Send one whole component to $0$ and one to $2$. Of the other four components assign two to each pure reply. Give that reply $p$ edges from one and $q$ from the other, using both components even when $p=q$. This is possible by changing the selection within one side and by complementing on the whole component. Each pure reply receives $a+p+q$ edges and the mixed reply receives $2p+2q$. For each pure reply $P$ is at most $L(a)+L(p)+L(q)$, and for the mixed reply it is at most $2L(p)+2L(q)$. Both bounds are at most $6L(a)/4$. The components need not be isomorphic.
+\end{proof}
+
+\begin{lemma}[Prefix allocation]\label{lem:code}
+For an integer $m\ge0$, a bipartite graph $H$ satisfies $F_m(H)$ whenever $e(H)\le3^m$ and $(9/2)P(H)\le3^m$.
+\end{lemma}
+\begin{proof}
+We first recall a prefix allocation rule. Given demands that are powers of $b$ with sum at most $b^r$, one can assign disjoint complete subtrees of the requested leaf counts in a full $b$-ary tree of depth $r$. Order the leaves lexicographically and lay out the intervals from the left in decreasing order of length. All previous lengths are multiples of the current length, so every interval is aligned and defines a prefix.
+
+For a component of size $a\ge2$, the hidden edge can be identified using $r=1+\ceil{\log_2 a}$ binary queries. Let $d_i$ be the positive degrees on one side and put $t_i=\ceil{\log_2 d_i}$. Since $\sum_i 2^{t_i}\le2a\le2^r$, assign vertex $i$ a binary prefix of length $r-t_i$ by the allocation rule. Querying only this side reads the prefix of the unknown endpoint. Once $i$ is known, query only among its neighbours to identify the other endpoint in $t_i$ bits.
+
+Reserve a ternary subtree of depth $r$ for this component. Its leaf cost satisfies
+\begin{equation}\label{eq:cost}
+ 3^r\le\tfrac92 a(a-1).
+\end{equation}
+Indeed $t=2^{\ceil{\log_2 a}-1}$ satisfies $a\ge t+1$. At $t=1$ we have $3^r=9=(9/2)t(t+1)$. Each doubling of $t$ triples the left side and at least triples $t(t+1)$, proving~\eqref{eq:cost}.
+
+The total reservation for components with at least two edges is at most $3^m$. Allocate ternary prefixes by the same rule, route entire components along them and use the binary procedures within their subtrees. Extend short paths by empty queries. Each actual edge in these components uses one distinct word of length $m$. The remaining words, including vacancies inside reserved subtrees, suffice for the isolated edges.
+\end{proof}
+
+\begin{lemma}\label{lem:end}
+Every simple bipartite graph with at most $3^{37}$ edges and at most $54$ edges per component can be searched in $37$ queries.
+\end{lemma}
+\begin{proof}
+Pad to capacity and set $A=54$. Each input node in the first $20$ rounds has $N\ge3^{18}$ edges. Fix a near-halving for each component. Extract groups as in Lemma~\ref{lem:six} while leaving at least $180\,000$ edges, stopping when no further such extraction is possible. Let $R$ be the remaining edge count. For each $a\le A$, the interval $[(a-\sqrt a)/2,a/2]$ contains at most five possible integers $p$. A collection with no group of six has at most $5\cdot5 A^2<180\,000$ edges. Thus at termination
+\[
+ 60A^2\le180\,000\le R<180\,000+6A<181\,000,\qquad 3\mid R .
+\]
+Apply Lemma~\ref{lem:equal} to the remainder. Each reply receives exactly $N/3$ edges. The largest component size cannot increase. The remainder contributes at most $AR/3$ to $P$ in each child, giving
+\[
+ P'\le \tfrac14 P+\frac{181\,000 A}{3},\qquad
+ z'\le\tfrac34 z+\frac{181\,000 A}{N},\qquad z=P/N.
+\]
+Initially $z\le A$. Over $20$ steps the last error term has denominator $3^{18}$, and each preceding contribution is a quarter of the next one. Consequently
+\[
+ z_{20}\le54(3/4)^{20}
+ +\frac{4\cdot54\cdot181\,000}{3^{19}}<\frac{41}{200}<\frac29 .
+\]
+Each node now has $3^{17}$ edges. Lemma~\ref{lem:code} completes the search in the last $17$ queries.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:main}]
+Pad to $3^{38+h}$ edges. Apply Lemma~\ref{lem:equal} with $A=B_h$ for the first query, using the capacity estimate following~\eqref{eq:slack}. Each child satisfies $\mathcal I_h$ with no marks. After $h$ applications of Lemma~\ref{lem:step} we have $\mathcal I_0$. Since $B_0=36$, even the marked components have at most $54$ edges. Lemma~\ref{lem:end} finishes the search in a total of $1+h+20+17=38+h$ queries. Restrict to the original graph. The order of growth follows from $B_h\ge4(3/2)^h$ and the star bound.
+\end{proof}
+
+\section{A consequence and construction cost}
+\begin{corollary}
+Fix a simple bipartite graph $H$ with $e(H)>0$. Put $k=38+h$ with $h\ge0$. If $A(H)\le B_h$, then the largest searchable number of vertex-disjoint copies of $H$ in $k$ queries is $\floor{3^k/e(H)}$. Zero copies mean the empty graph. For a positive number of copies, the copy containing the hidden edge is unknown.
+\end{corollary}
+\begin{proof}
+Taking this many copies satisfies both edge bounds in Theorem~\ref{th:main}. One more copy would exceed the leaf bound.
+\end{proof}
+
+For an explicitly given bipartite graph satisfying the sufficient conditions, a strategy can be constructed in polynomial time. Write $n=e(G)\ge2$. Removing isolated vertices leaves at most $2n$ vertices. If $k\ge1+\ceil{\log_2 n}$, use the binary procedure of Lemma~\ref{lem:code} directly on a bipartition of the entire graph and output the short tree. Otherwise $3^k<3n^{\log_2 3}$, so both the padded graph and the entire ternary tree have polynomial size. Each node uses component searches, pairings, integer sums and rational comparisons. Only in the latter case do we need to evaluate $B_h$. With $u=3^h,\ v=2^h$ we can use the integer formula
+\[
+ B_h=\floor{\frac{16v+4u+\floor{\sqrt{256uv}}}{v}} .
+\]
+Restrict the queries at each node to the original vertices.
+
+The theorem gives a uniform guarantee for a graph class. The exact search cost of a single large rectangle, the finite nine-query boundaries and the general antidiagonal transfer question have separate treatments~\cite{finite,shore,rect,nine}. The proof here uses none of those computations or conjectures.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{aigner}
+M.~Aigner.
+\doi{10.1016/0166-218X(86)90026-0}{Search problems on graphs}.
+\emph{Discrete Appl. Math.} \textbf{14} (1986), 215--230.
+\bibitem{book}
+M.~Aigner.
+\emph{Combinatorial Search}. Wiley--Teubner, 1988, \S3.3.
+See also \cite[\S2.1]{finite} for the star-forest condition.
+\bibitem{andreae}
+T.~Andreae.
+\doi{10.1016/0166-218X(89)90030-9}{A ternary search problem on graphs}.
+\emph{Discrete Appl. Math.} \textbf{23} (1989), 1--10.
+\bibitem{brown}
+J.~L. Brown, Jr.
+\doi{10.2307/2311150}{Note on complete sequences of integers}.
+\emph{Amer. Math. Monthly} \textbf{68} (1961), 557--560.
+See also the author's \href{https://www.fq.math.ca/Scanned/16-1/brown1.pdf}{restatement},
+\emph{Fibonacci Quart.} \textbf{16} (1978), 19--22, eq.~(1).
+\bibitem{colbourn}
+C.~J. Colbourn. Review of \cite{andreae}, \href{https://api.zbmath.org/v1/document/4094836}{Zbl 0668.68074}.
+\bibitem{hwang}
+F.~K. Hwang and J.~S. Lee.
+\doi{10.1016/S0166-218X(01)00188-3}{Optimal quantitative group testing on cycles and paths}.
+\emph{Discrete Appl. Math.} \textbf{113} (2001), 299--302.
+\bibitem{juan}
+S.-T. Juan and G.~J. Chang.
+\doi{10.11650/twjm/1500407400}{Group testing in bipartite graphs}.
+\emph{Taiwanese J. Math.} \textbf{6} (2002), 67--73.
+\bibitem{stars}
+F.~Karpelevitch.
+Aigner's majorization conjecture in quantitative group testing:
+counterexamples and eventual sufficiency for star forests.
+Preprint, \arx{2609.38284v2} (2026).
+\bibitem{finite}
+F.~Karpelevitch.
+Certified exact bounds for adaptive quantitative group testing with two defectives.
+Preprint, \arx{2609.38489v1} (2026).
+\bibitem{shore}
+F.~Karpelevitch.
+Quantitative group testing with a fixed shore: sharp asymptotics and exact formulas.
+Preprint, \arx{2611.09076v2} (2026).
+\bibitem{rect}
+\repofile{research/edge-counting/PAPER.md}{When edge counting suffices for adaptive quantitative group testing}.
+Research preprint in Chinese, \texttt{alenlili/quantitative-group-testing-113-80},
+revision \texttt{79f9100a3b1d}, 29 December 2026.
+\bibitem{nine}
+\repofile{PAPER.md}{Two exact nine-test boundaries in quantitative group testing}.
+Research note in the same repository and revision as \cite{rect}.
+\bibitem{note}
+Full-capacity edge search on arbitrary simple bipartite candidate graphs.
+Unpublished project note in Chinese, 29 December 2026.
+File \texttt{bipartite.md}, SHA-256 prefix \texttt{df5ac3523b2f}.
+\end{thebibliography}
+\end{document}

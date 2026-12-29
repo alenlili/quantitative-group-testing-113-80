@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper,scheme=plain,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=154mm,top=26mm,bottom=27mm,footskip=14mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,65,95}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\newcommand{\Bip}{D_k^{\mathrm{bip}}}
+\newcommand{\Rect}{D_k^{\mathrm{rect}}}
+\newcommand{\All}{D_k^{\mathrm{all}}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\sq}{\mathbin{\dot\cup}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\repofile}[2]{\href{https://github.com/alenlili/quantitative-group-testing-113-80/blob/79f9100a3b1d69a62963f847a948364b7850de67/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=7500
+\clubpenalty=7500
+\displaywidowpenalty=7500
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\hypersetup{pdftitle={二分图自适应寻边的满容量分量阈值},pdfauthor={}}
+\ctexset{section/format=\large\bfseries\raggedright,subsection/format=\normalsize\bfseries\raggedright}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\abstractname}{摘要}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\linespread{1.12}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 二分图自适应寻边的满容量分量阈值\par}
+\vspace{6pt}
+{\small 研究预印稿\quad 未经同行评审}
+\end{center}
+\begin{abstract}
+在已知图中寻找一条未知边。每次自适应地选择顶点集，获知其中有几个未知边的端点。若允许 $k$ 次检测，边数至多 $3^k$ 是可解的必要条件。对有限简单二分图，设 $\Bip$ 为使此条件充分的最大统一分量边数上限。我们证明 $\Bip=\Theta((3/2)^k)$，允许任意多个形状不同的分量，允许边数恰为 $3^k$。下界按分量的实际边数计算。证明将一般二分图的切分化为一侧的度数子集和问题，利用局部操作逐边调节两个纯回答的容量，最后用六个分量的配组压低同分量边对数。若允许所有简单图，同一阈值对每个 $k\ge1$ 都等于 $2$。
+\end{abstract}
+
+\section{问题与结果}
+设 $G=(V,E)$ 为已知有限简单图。两件次品组成某条未知边 $e\in E$，整张图中只有这一对次品。检测 $S\subseteq V$ 得到 $|S\cap e|$，下一次检测可依此前的回答确定。若能在最坏情形下用至多 $k$ 次检测确定 $e$，记为 $F_k(G)$。空图约定可解。忽略孤立点，记 $e(G)=|E|$，$A(G)$ 为最大连通分量的边数，空图取零。
+
+将短路径用空检测延长至深度 $k$。可解时不同边的回答串互异，故 $e(G)\le3^k$。取等时每个长 $k$ 的串均须出现，每个剩余 $j\ge1$ 轮的节点必须将 $3^j$ 条候选边精确三等分。这一要求使得很小的取整误差也可能破坏整棵树。
+
+对下述三类图 $\mathcal C$ 和整数 $k\ge1$ 定义
+\[
+ D_k(\mathcal C)=\max\{D\in\mathbb Z_{\ge0}:
+ \ \forall G\in\mathcal C,\quad A(G)\le D,\ e(G)\le3^k
+ \ \Longrightarrow\ F_k(G)\}.
+\]
+用 $\Bip,\Rect,\All$ 分别表示简单二分图、完全二分图的顶点不交并、所有简单图的阈值。称一个完全二分分量为矩形。三类均包含星形森林，下文的反例保证最大值有限。$k=0$ 时计数条件只允许至多一条候选边，因而没有有限的最大值。
+
+\begin{theorem}\label{th:main}
+对整数 $h\ge0$，令
+\[
+ s_h=(3/2)^{h/2},\qquad B_h=\floor{(4+2s_h)^2}.
+\]
+则对所有 $h\ge0$ 及 $k\ge1$，
+\begin{equation}\label{eq:main}
+ D_{38+h}^{\mathrm{bip}}\ge B_h,\qquad
+ \Bip\le\Rect\le\ceil{\frac{3^k}{2^k-1}}-1,\qquad \All=2 .
+\end{equation}
+特别地，$\Bip$ 与 $\Rect$ 均为 $\Theta((3/2)^k)$。
+\end{theorem}
+
+分量数只受总边数约束。分量可有偶环和任意缺边。例如一条 $2t$ 边路径的二分部大小为 $t$ 和 $t+1$，补成矩形要计入 $t(t+1)$ 条边。若原图已满容量，多补一条边就超出了计数条件。定理允许对所有分量直接按已有边计数。
+
+\subsection{相关工作}
+Aigner~\cite{aigner} 研究了这种三值寻边问题。Hwang 与 Lee~\cite[定理~1、7]{hwang} 转述了 Aigner 的路径并结果，并分类了路径与环的不交并。路径并结果和纯环并障碍已蕴含 $\All=2$。据 Colbourn 的评论~\cite{colbourn}，Andreae~\cite{andreae} 证明了最大度为三的森林除有限个例外外均达到信息下界。该结果允许单棵树任意大。本文限制每个分量的边数，容许度数随预算增长，也容许偶环。
+
+星形上界来自 Aigner 的主序必要条件~\cite{book,finite}，下面给出直接证明。Karpelevitch~\cite{stars} 证明对固定星数主序条件最终充分，并给出一般反例。其固定短侧研究~\cite{shore} 还给出了多矩形的亏损界。本文允许分量数和形状随预算变化。
+
+公开预印稿~\cite{rect} 对矩形并证明了上述增长阶，给出
+$D_{50+t}^{\mathrm{rect}}\ge\floor{64(1+s_t)^2}$。
+未公开的二分图论证稿~\cite{note} 提出了任意简单二分图上的推广，采用端点度数配套、低度顶点切分和极点取整。本文沿用两稿的单边补位、分量延迟缩小与边对计数思路。下文给出自足的确定性证明，用一侧度数的全区间逼近和按两个整数分组的收尾统一处理不同形状。因
+$4+2s_{12+t}=4+2(3/2)^6s_t>8(1+s_t)+1$，
+式~\eqref{eq:main} 在原矩形界适用的每一轮数上也给出更大的保证。
+
+\subsection{星形上界与一般图边界}
+称回答 $0,2$ 为纯回答，$1$ 为混合回答。在任一历史下一颗星的中心是否入选，决定该星唯一可能的纯回答。若两条边来自同一颗星且各自全程只给纯回答，其回答串在首个不同位置会违反这个限制。因此一颗星至多贡献一个全纯串。把 $3^k$ 条边尽量均分给 $2^k-1$ 颗星，就无法覆盖全部 $2^k$ 个全纯串。最大星长为 $\ceil{3^k/(2^k-1)}$，即得矩形上界。图类包含关系给出 $\Bip\le\Rect$。
+
+对所有简单图，$3^{k-1}$ 个不交三角形已达满容量。每个三角形有零条或两条边跨越检测集与其补集，混合回答无法得到要求的奇数 $3^{k-1}$。这是文献~\cite[第~302~页]{hwang} 的奇偶障碍。
+
+反向只须处理单边和二边星，其中单边指独立成分量的一条边。用额外的单边补足 $3^k$ 条，最后把检测限制在原顶点集上即可。令 $M=3^{k-1}$。每个回答先放至多 $(M-1)/2$ 颗完整二边星，选空集、一整侧或全体即可指定回答。三处依次装满或用尽二边星后，至多还剩一颗，因为 $\floor{3M/2}=3(M-1)/2+1$。若有剩余，每处恰余一格，只选一片星叶，将该星分给 $0,1$ 各一条边。其余空位逐一用单边填满。每个后继仍属同一类，归纳到零轮时至多一条边。这就证明了 $\All=2$。
+
+\section{一次检测的两个工具}\label{sec:tools}
+以下总在简单二分图上工作。一次检测后，按实际回答保留所有给出该回答的边，重新计算连通分量。不同回答的后继可以共用顶点，进入相应分支后各自选择检测。在同一节点，不同分量上的局部检测取并即可同时执行。每个分量都可以整块送往任一回答。对整个分量的选取取补可交换两个纯回答，保持混合回答不变。
+
+还有两条有用的限制与扩充规则。策略可限制到任一子图。反过来，在一棵成功的深度 $k$ 决策树中，每个未用回答串都可以接纳一条新的单边\cite{finite}。只须沿指定串在该边上选择下一位所要求的端点数，并在必要处延伸决策树。这些操作不影响其他边。因此下界证明总可先补足 $3^k$ 条边。
+
+证明分三段。第一问在精确三等分时给每个后继留出可自由分配的单边。接下来的 $h$ 问利用这些单边消除切分误差，并逐步缩小分量。最后 $37$ 问面对的每个分量至多有 $54$ 条边，此时通过同分量边对数控制编码成本。
+
+\begin{lemma}[一侧的度数子集和]\label{lem:shore}
+在有 $a\ge1$ 条边的简单二分图中，存在一侧，其顶点度数的全部子集和从 $0$ 到 $a$ 的相邻间隙至多为 $T=\floor{\sqrt a}$。给定 $x\in[0,a]$，可直接构造两个子集，其度数和夹住 $x$ 且相差至多 $T$。
+\end{lemma}
+\begin{proof}
+称度数至多 $T$ 的顶点为小点。取小点度数和较大的一侧，记该和为 $s$。另一侧至多有 $T$ 个大点，否则总度数至少为 $(T+1)^2>a$。由简单性，所取一侧的每个点至多有 $T$ 个大点邻居，至多有 $s$ 个小点邻居，度数至多为 $s+T$。
+
+将所取一侧的正度数按非降顺序排列，小点在前。每个度数 $d$ 与此前的度数之和 $S$ 都满足 $d\le S+T$。从最后一项倒推，若 $x\le S$，略去该项。否则若 $x\ge d$，则把该项加入两个子集，对 $x-d$ 递归。剩下的情形为 $S<x<d$，用前面全体和仅取本项即可，间距 $d-S\le T$。到空列表时目标为零。这个构造对每个目标都有效，因而相邻子集和也不可能相差超过 $T$。
+\end{proof}
+
+上述序列论证是 Brown 完备序列判据~\cite{brown} 的有限间隙形式，在开头补 $T-1$ 个 $1$ 即可使每项至多为此前项之和加一。选侧步骤保证整张图只需固定一侧。Juan 与 Chang~\cite[引理~5--7]{juan} 在二值搜索中也得到平方根尺度的诱导子图边数区间，那里允许随目标调整两侧。
+
+上述递归只保证区间宽度，可能跳过恰好等于目标的子集和。$K_{t,t}$ 两侧的子集和都是 $t$ 的倍数，故间隙界可取等。若只在选定一侧选取度数和为 $m$ 的顶点，就有 $m$ 条混合边，余下 $a-m$ 条全给回答 $0$。在同一侧改取其余顶点可互换 $m$ 与 $a-m$。再通过全分量取补，可把纯边改给回答 $2$。特别地，夹住 $a/2$ 后取两个端点中较近的一个，便能使每个回答从该分量收到至多
+\begin{equation}\label{eq:half}
+ \frac{a+\sqrt a}{2}
+\end{equation}
+条边。此处及下文的回答边数均按分裂后的各分量合计。
+
+\begin{lemma}[精确三等分]\label{lem:equal}
+设 $A\ge1$ 为整数，$A(G)\le A$，$N=e(G)$ 是 $3$ 的倍数，且 $N\ge60A^2$。存在一次检测，使每个回答恰得 $N/3$ 条边，其中至少 $3A$ 条是单边。
+\end{lemma}
+\begin{proof}
+每个分量任取一条标记边 $uv$，记分量边数为 $a$，按度数排序使 $d=\deg u\ge e=\deg v$。记两个纯回答的边数为有序对 $(p_0,p_2)$。下列操作将用于不同分量。
+\begin{itemize}
+\item 只选 $u,v$，得到 $(c,1)$，其中 $c=a-d-e+1$。回答 $2$ 中恰有一条边。
+\item 先选 $u$ 所在整侧，再同时翻转 $u,v$ 的入选状态，得到 $(d-1,e-1)$。边 $uv$ 仍是混合边，所有与它相邻的其他边都变成了纯边，故 $uv$ 在回答 $1$ 中孤立。
+\item 从同一整侧出发，只翻转 $u$ 或只翻转 $v$，分别得到 $(d,0)$ 或 $(0,e)$。保持整侧入选则得到 $(0,0)$。
+\end{itemize}
+这里 $d+e-1\le a$，且两端之间只有一条边。这些公式包括本来就是单边的情形。
+
+\emph{两个纯回答的单边。}
+按 $c$ 配对，取 $3A$ 对。每对的第一份只选标记边的两端，第二份作相应操作后再取补。该对给两个纯回答各 $c+1$ 条边，且各有一条单边。起初有至少 $60A$ 个分量，而 $c\in\{0,\ldots,A-1\}$，配对最多漏掉 $A$ 份。
+
+\emph{混合回答的单边与逐边调节。}
+将未用的全部分量重新汇集，至少还有 $54A$ 份。先按 $d$ 配对，每对指定一份为主分量，另一份为辅助分量。再按主分量的 $d-e$ 把这些对两两配成四份一组。两次各至多漏掉 $A$ 个对象，得到的组数至少为 $((54A-A)/2-A)/2>3A$。取 $3A$ 组，其余未用分量全部释放。
+
+每组两个主分量的端点度数为 $(d,e)$ 和 $(f,g)$，满足 $d-e=f-g$。两者都先选首端点所在整侧，再同时翻转两端，第二个主分量再取补。各辅助分量选标记边首端点所在整侧。纯计数为
+\[
+ (d-1,e-1)+(g-1,f-1)=(d+g-2,e+f-2),
+\]
+两坐标相等。要各加一，只改第一对。主分量先选 $u$ 所在整侧，只翻转 $v$。辅助分量先选度为 $d$ 的标记端点 $u'$ 所在整侧，只翻转 $u'$。这一对的贡献便从 $(d-1,e-1)$ 变为 $(0,e)+(d,0)$。第二个主分量仍给回答 $1$ 留下一条单边。
+
+\begin{samepage}
+\emph{填至目标。}
+先不作加一操作。两批共用 $18A$ 份分量，两个纯回答的共同边数至多 $9A^2<N/3$。剩余分量按边数 $a$ 配对，未成对的边数至多 $A^2$。故成对可用边数至少为 $N-19A^2\ge2N/3$。依次将每对的两份整送往 $0$ 和 $2$，直到恰好填满或下一对将超额。共同缺额是至多 $A$ 的非负整数，取这么多四份组各加一。其余分量整送往 $1$。总数保证第三个回答也恰好达到 $N/3$。\qedhere
+\par\end{samepage}
+\end{proof}
+
+\section{从增长的分量上限降到常数}\label{sec:shrink}
+对 $h\ge1$，记 $B=B_h,\ b=B_{h-1},\ N=3^{37+h}$。我们要从每个分量至多 $B$ 条边逐步降到每个分量至多 $b$ 条边。由于一次只用一种纯回答的局部切分平均要给纯回答留下约 $2/3$ 的边，$b$ 需略大于 $2B/3$。所需的余量如下。
+\begin{equation}\label{eq:slack}
+ B>b\ge\frac{2B}{3}+\frac{13}{12}\sqrt B,\qquad
+ N\ge1000 B^{5/2}.
+\end{equation}
+事实上，令 $s=s_h$。未取整的相邻两项之差仅二次项就有 $4s^2/3>1$。扣除下取整损失后，由 $\sqrt{2/3}>13/16$ 得
+\[
+ b-\tfrac23 B
+ \ge\tfrac{13}{3}+16(\sqrt{2/3}-2/3)s
+ \ge\tfrac{13}{12}(4+2s)\ge\tfrac{13}{12}\sqrt B .
+\]
+又 $B_h\le36(3/2)^h$，而 $3^{37}\ge1000\cdot36^{5/2}$ 且 $(3/2)^{5/2}<3$，故容量估计对 $h=0$ 也成立。
+
+\subsection{归纳条件}
+产生一条指定回答的单边时，原分量其余部分可能几乎没有缩小。若缩小阶段还剩至少两轮，这样的部分将在两轮内达标。若提前进入收尾阶段，则按下表的标记上限处理。对整数 $h\ge0$，记 $\mathcal I_h$ 为以下条件。当前有 $3^{37+h}$ 条边，其中至少 $3B_h$ 条是单边。普通分量至多有 $B_h$ 条边，超过此限的分量分别带有以下两种标记之一。
+\[
+\begin{array}{c|cc}
+ \text{标记}&\text{每份边数上限}&\text{份数上限}\\ \hline
+ \mathrm{I} & 3B_h/2 &9B_h\\
+ \mathrm{II}& 6B_h/5 &14B_h
+\end{array}
+\]
+每次检测后，在每个回答下单独重算连通分量。新的普通分量不带标记。
+
+\begin{lemma}\label{lem:step}
+若 $h\ge1$ 且 $\mathcal I_h$ 成立，则有一次检测使每个后继满足 $\mathcal I_{h-1}$。
+\end{lemma}
+\begin{proof}
+暂留恰好 $3B$ 条单边作最后调节。其余单边和其他普通分量待遇相同。
+
+\emph{处理已标记分量。}
+对它们都用式~\eqref{eq:half}。由式~\eqref{eq:slack}，
+\[
+ \frac{3B}{4}+\frac{\sqrt{3B/2}}{2}\le\frac{6b}{5},
+ \qquad
+ \frac{3B}{5}+\frac{\sqrt{6B/5}}{2}\le b .
+\]
+每个 I 类原分量在每个回答下留下的总边数小于 $2b$，故至多有一个新分量超过 $b$，将其标为 II 类。这一类总数至多 $9B\le14b$。原 II 类的所有后继均已达标。
+
+\emph{保证下一轮的单边。}
+从未用普通分量中另取三批，各 $3b$ 份。按引理~\ref{lem:equal} 的局部操作，分别只选标记边两端后取补、从整侧同时翻转两端、只选两端，即可在回答 $0,1,2$ 中各保证 $3b$ 条单边。每个被取用的分量至多有 $B\le3b/2$ 条边，在同一回答下至多有一个超过 $b$ 的新分量，将其标为 I 类，故至多有 $9b$ 份。
+
+记已标记分量和新取三批的总边数为 $F$。由
+\[
+ F\le(9\cdot3/2+14\cdot6/5+9)B^2<40B^2,\qquad
+ 3B+40B^2<N/2
+\]
+可知三批总能取足，否则全部边数也将小于 $N/2$。记它们连同已标记分量给各回答的边数为 $f_0,f_1,f_2$，其和为 $F$。
+
+\emph{分配其余普通分量。}
+这部分总边数是 $W=N-3B-F>N/2$。设
+\[
+ g_i=N/3-B-f_i\quad (i=0,1,2),\qquad \tau=\frac{g_0+g_2}{W}.
+\]
+由于 $B+F<41B^2<N/3$，三个目标均为正，且和为 $W$。由式~\eqref{eq:slack}，
+\[
+ \left|\tau-\tfrac23\right|
+   =\frac{|f_1-F/3|}{W}\le\frac{F}{W}
+   <\frac{80}{1000\sqrt B}<\frac{1}{12\sqrt B}.
+\]
+对每个 $a\le B$ 的剩余分量，用引理~\ref{lem:shore} 夹住混合目标 $(1-\tau)a$，得到夹住 $\tau a$ 的两个纯边数选项，差至多 $\sqrt B$。因 $\tau\ge1/2$，任一选项下，纯边和混合边各自都至多有
+\[
+ \left(\tfrac23+\tfrac{1}{12\sqrt B}\right)B+\sqrt B\le b
+\]
+条，不再产生超限分量。
+
+先全取较小纯边数，再逐份尝试改大，条件是总数不超过 $\tau W$。若某次改动被拒，缺额已小于该增量，以后不会变大。若全部改动均可作，总数必恰好达到目标。令最终纯边总数为 $J$，则 $0\le\delta=\tau W-J\le\sqrt B$。
+
+再将每份纯边整体送往 $0$ 或 $2$，通过全分量取补确定方向。只要不超过 $g_0$ 就送往 $0$，否则送往 $2$。记回答 $0$ 收到 $j_0$ 条，则 $0\le\eta=g_0-j_0\le B$。的确，若曾拒收，缺额不会超过被拒的一份。若全收，$\eta=g_0-J=\delta-g_2\le\sqrt B$。相对于 $(g_0,g_1,g_2)$ 的偏差依次为
+\[
+ (-\eta,\ \delta,\ \eta-\delta).
+\]
+
+\emph{补齐。}
+每个偏差至多为 $B$，所以计入 $f_i$ 后各回答都未超过 $N/3$。三个缺口分别为 $B+\eta,\ B-\delta,\ B-\eta+\delta$，均为非负整数，和为 $3B$。将暂留的单边逐一放入，先前保证的单边仍在，所有归纳条件均成立。
+\end{proof}
+
+\section{常数规模的收尾}\label{sec:base}
+对图 $H$ 定义
+\[
+ L(a)=a(a-1),\qquad P(H)=\sum_{C}L(e(C)),
+\]
+其中 $C$ 遍历非空连通分量。$P$ 是同一分量内不同边组成的有序对数。将一批边拆成若干分量只会减少或保持这一上界，因为 $L(x+y)-L(x)-L(y)=2xy$。
+
+\begin{lemma}[六份分组]\label{lem:six}
+对每个有 $a$ 条边的二分分量固定引理~\ref{lem:shore} 在 $a/2$ 处给出的一种近半切分，记两块大小为 $p\le q$。若六个分量具有相同的 $(a,p)$，则有一次检测使各回答收到 $2a$ 条边，且各自的 $P$ 至多为这六份原有总量的 $1/4$。
+\end{lemma}
+\begin{proof}
+有 $p+q=a,\ q-p\le\sqrt a$，故
+\[
+ L(p)+L(q)=\frac{a^2+(q-p)^2}{2}-a\le \tfrac12 L(a).
+\]
+两份分别整送往 $0,2$。其余四份给两个纯回答各指派两份，其中一份的纯边数取 $p$，另一份取 $q$，即使 $p=q$ 也各用两份。这可由同侧改选和全分量取补实现。两纯回答各得 $a+p+q$ 条边，混合回答得 $2p+2q$ 条边。纯回答的 $P$ 至多为 $L(a)+L(p)+L(q)$，混合回答的 $P$ 至多为 $2L(p)+2L(q)$。两界均至多为 $6L(a)/4$。分量之间无需同构。
+\end{proof}
+
+\begin{lemma}[前缀分配]\label{lem:code}
+设 $m\ge0$ 为整数。若二分图 $H$ 满足 $e(H)\le3^m$ 且 $(9/2)P(H)\le3^m$，则 $F_m(H)$ 成立。
+\end{lemma}
+\begin{proof}
+先说明分配子树的方法。若若干所需叶数均为 $b$ 的幂，且总数不超过 $b^r$，则能在深度 $r$ 的满 $b$ 叉树中分配互不相交的相应完整子树。将叶按字典序排列，把各段按长度降序从左起放置。此前每段长度都是当前段长度的倍数，故当前段起点对齐，整段对应一个前缀。
+
+对每个有 $a\ge2$ 条边的分量，用
+$r=1+\ceil{\log_2 a}$ 次二值检测即可识别其中的未知边。取一侧的正度数 $d_i$，令 $t_i=\ceil{\log_2 d_i}$。由于 $\sum_i 2^{t_i}\le2a\le2^r$，可在二叉树中给各顶点 $i$ 分配长度 $r-t_i$ 的前缀。只检测这一侧即可读出未知端点的前缀。确定顶点 $i$ 后，接着只在其邻点中检测，用 $t_i$ 位辨别另一个端点。
+
+为该分量预留深度 $r$ 的三叉子树。其代价满足
+\begin{equation}\label{eq:cost}
+ 3^r\le\tfrac92 a(a-1).
+\end{equation}
+令 $t=2^{\ceil{\log_2 a}-1}$，则 $a\ge t+1$。当 $t=1$ 时 $3^r=9=(9/2)t(t+1)$。每当 $t$ 加倍，左边变为三倍，$t(t+1)$ 至少变为三倍，故式~\eqref{eq:cost} 成立。
+
+由假设，所有非单边分量的预留总数至多为 $3^m$。按前述方法在三叉树内分配相应前缀，沿前缀将分量整块定向，进入子树后执行其二值检测。用空检测延长短路径后，非单边分量每条边恰好使用一个不同的长 $m$ 回答串。给单边分配其余串即可，包括预留子树内部的空位。
+\end{proof}
+
+\begin{lemma}\label{lem:end}
+每个至多有 $3^{37}$ 条边、每个分量至多有 $54$ 条边的简单二分图，均可在 $37$ 轮内解出。
+\end{lemma}
+\begin{proof}
+补满容量，令 $A=54$。前 $20$ 轮的每个输入节点均有 $N\ge3^{18}$ 条边。每次先固定各分量的近半切分，在至少留下 $180\,000$ 条边的前提下尽量取出引理~\ref{lem:six} 的六份组。设剩余边数为 $R$。对每个 $a\le A$，整数 $p$ 在 $[(a-\sqrt a)/2,a/2]$ 内，至多有五种取值。若没有六份组可取，剩余边数至多 $5\cdot5 A^2<180\,000$。因此停止时
+\[
+ 60A^2\le180\,000\le R<180\,000+6A<181\,000,\qquad 3\mid R.
+\]
+对余部用引理~\ref{lem:equal}。每个回答恰得 $N/3$ 条边。子图中最大分量边数不会增加，余部给每个回答的 $P$ 至多为 $AR/3$，故
+\[
+ P'\le \tfrac14 P+\frac{181\,000 A}{3},\qquad
+ z'\le\tfrac34 z+\frac{181\,000 A}{N},\qquad z=P/N.
+\]
+初始 $z\le A$。迭代 $20$ 步，最后一项误差的分母为 $3^{18}$，向前每项再乘 $1/4$。于是
+\[
+ z_{20}\le54(3/4)^{20}
+ +\frac{4\cdot54\cdot181\,000}{3^{19}}<\frac{41}{200}<\frac29 .
+\]
+此时每个节点有 $3^{17}$ 条边。用引理~\ref{lem:code} 完成最后 $17$ 轮。
+\end{proof}
+
+\begin{proof}[定理~\ref{th:main} 下界的证明]
+补足 $3^{38+h}$ 条边。以 $A=B_h$ 用引理~\ref{lem:equal} 作第一问，容量条件由式~\eqref{eq:slack} 下方的估计保证。每个后继都满足 $\mathcal I_h$，初始没有标记。应用引理~\ref{lem:step} 共 $h$ 次后得到 $\mathcal I_0$。由于 $B_0=36$，连同所有标记分量在内，最大分量边数至多为 $54$。由引理~\ref{lem:end} 收尾，总轮数为 $1+h+20+17=38+h$。最后限制到原图。由 $B_h\ge4(3/2)^h$ 和星形上界即得所述增长阶。
+\end{proof}
+
+\section{推论与构造代价}
+\begin{corollary}
+固定满足 $e(H)>0$ 的简单二分图 $H$，令 $k=38+h$，$h\ge0$。若 $A(H)\le B_h$，则在 $k$ 轮内可解的 $H$ 的顶点不交副本数的最大值为
+$\floor{3^k/e(H)}$。零份指空图。有副本时，副本编号也须由检测确定。
+\end{corollary}
+\begin{proof}
+取此数量的副本满足定理~\ref{th:main} 的两项边数条件。再多一份则超过叶数上界。
+\end{proof}
+
+显式给出满足定理充分条件的二分图时，可以在多项式时间内构造策略。令 $n=e(G)\ge2$，删去孤立点后至多有 $2n$ 个顶点。若 $k\ge1+\ceil{\log_2 n}$，引理~\ref{lem:code} 中的二值办法可直接用于整张二分图，选用各分量二分部的相应并集，输出短树即可。否则 $3^k<3n^{\log_2 3}$，补足的图和整棵三叉树均为多项式规模。每个节点只需计算连通分量、配对、求和与比较有理数。仅在后一种情形需要计算 $B_h$。取 $u=3^h,\ v=2^h$，用整数平方根即得
+\[
+ B_h=\floor{\frac{16v+4u+\floor{\sqrt{256uv}}}{v}} .
+\]
+按原顶点集限制每个节点的检测即可去除虚拟单边。
+
+本定理给出对整个图类有效的充分范围。单个大矩形的精确可解性、九轮有限边界和一般反对角转移问题是另外的问题，见文献~\cite{finite,shore,rect,nine}。本证明不使用这些有限计算或猜想。
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{aigner}
+M.~Aigner.
+\doi{10.1016/0166-218X(86)90026-0}{Search problems on graphs}.
+\emph{Discrete Appl. Math.} \textbf{14} (1986), 215--230.
+\bibitem{book}
+M.~Aigner.
+\emph{Combinatorial Search}. Wiley--Teubner, 1988, \S3.3.
+See also \cite[\S2.1]{finite} for the star-forest condition.
+\bibitem{andreae}
+T.~Andreae.
+\doi{10.1016/0166-218X(89)90030-9}{A ternary search problem on graphs}.
+\emph{Discrete Appl. Math.} \textbf{23} (1989), 1--10.
+\bibitem{brown}
+J.~L. Brown, Jr.
+\doi{10.2307/2311150}{Note on complete sequences of integers}.
+\emph{Amer. Math. Monthly} \textbf{68} (1961), 557--560.
+See also the author's \href{https://www.fq.math.ca/Scanned/16-1/brown1.pdf}{restatement},
+\emph{Fibonacci Quart.} \textbf{16} (1978), 19--22, eq.~(1).
+\bibitem{colbourn}
+C.~J. Colbourn. Review of \cite{andreae}, \href{https://api.zbmath.org/v1/document/4094836}{Zbl 0668.68074}.
+\bibitem{hwang}
+F.~K. Hwang and J.~S. Lee.
+\doi{10.1016/S0166-218X(01)00188-3}{Optimal quantitative group testing on cycles and paths}.
+\emph{Discrete Appl. Math.} \textbf{113} (2001), 299--302.
+\bibitem{juan}
+S.-T. Juan and G.~J. Chang.
+\doi{10.11650/twjm/1500407400}{Group testing in bipartite graphs}.
+\emph{Taiwanese J. Math.} \textbf{6} (2002), 67--73.
+\bibitem{stars}
+F.~Karpelevitch.
+Aigner's majorization conjecture in quantitative group testing:
+counterexamples and eventual sufficiency for star forests.
+Preprint, \arx{2609.38284v2} (2026).
+\bibitem{finite}
+F.~Karpelevitch.
+Certified exact bounds for adaptive quantitative group testing with two defectives.
+Preprint, \arx{2609.38489v1} (2026).
+\bibitem{shore}
+F.~Karpelevitch.
+Quantitative group testing with a fixed shore: sharp asymptotics and exact formulas.
+Preprint, \arx{2611.09076v2} (2026).
+\bibitem{rect}
+\repofile{research/edge-counting/PAPER.md}{When edge counting suffices for adaptive quantitative group testing}.
+Research preprint in Chinese, \texttt{alenlili/quantitative-group-testing-113-80},
+revision \texttt{79f9100a3b1d}, 29 December 2026.
+\bibitem{nine}
+\repofile{PAPER.md}{Two exact nine-test boundaries in quantitative group testing}.
+Research note in the same repository and revision as \cite{rect}.
+\bibitem{note}
+任意简单二分候选图上的满容量边搜索。未公开论证稿，2026 年 12 月 29 日。文件 \texttt{bipartite.md}，SHA-256 前缀 \texttt{df5ac3523b2f}。
+\end{thebibliography}
+\end{document}
