@@ -1,0 +1,961 @@
+{
+  "arithmetic": {
+    "compatible_degree_pairs": 13860,
+    "h_checked": [
+      0,
+      512
+    ],
+    "half_types": 151,
+    "max_no_six": 24200,
+    "star_populations": 14766,
+    "z_upper": "4848601571528800267/23665185138564661248"
+  },
+  "finite": {
+    "bracket_calls": 274464,
+    "degree_pairs": 16144,
+    "edge_sets": 65535,
+    "marked_edges": 524288,
+    "side_lists": 354
+  },
+  "local": {
+    "distinct_adjustments": 2,
+    "distinct_labelled_components": 1967,
+    "distinct_total": 15360,
+    "individual_binary_words": 3798,
+    "max_units": 53,
+    "nonisomorphic_six": true,
+    "saturated_mark_step_errors": [
+      -130,
+      0,
+      130
+    ],
+    "trisections": 107,
+    "type_II_by_reply": [
+      2412,
+      2412,
+      0
+    ]
+  },
+  "paths": [
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "matching",
+      "final_P": 0,
+      "h": 1,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 4052555153018976267,
+      "root_units": 0,
+      "route": "0000000000000000000000"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "matching",
+      "final_P": 0,
+      "h": 1,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 4052555153018976267,
+      "root_units": 0,
+      "route": "1111111111111111111111"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "matching",
+      "final_P": 0,
+      "h": 1,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 4052555153018976267,
+      "root_units": 0,
+      "route": "2222222222222222222222"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "matching",
+      "final_P": 0,
+      "h": 1,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 4052555153018976267,
+      "root_units": 0,
+      "route": "1202010121202010121202"
+    },
+    {
+      "contraction_units": 18,
+      "deviations": [],
+      "family": "cycles",
+      "final_P": 32134,
+      "h": 0,
+      "pre_contraction_P": 1350851717672990790,
+      "reservation_by_last_reply": [
+        137124,
+        9,
+        137124
+      ],
+      "residual_range": [
+        180003,
+        180009
+      ],
+      "root_total": 1350851717672992089,
+      "root_units": 3,
+      "route": "000000000000000000000"
+    },
+    {
+      "contraction_units": 1,
+      "deviations": [],
+      "family": "cycles",
+      "final_P": 12,
+      "h": 0,
+      "pre_contraction_P": 1350851717672989464,
+      "reservation_by_last_reply": [
+        0,
+        27,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 1350851717672992089,
+      "root_units": 3,
+      "route": "111111111111111111111"
+    },
+    {
+      "contraction_units": 17,
+      "deviations": [],
+      "family": "cycles",
+      "final_P": 32134,
+      "h": 0,
+      "pre_contraction_P": 1350851717672990790,
+      "reservation_by_last_reply": [
+        137124,
+        9,
+        137124
+      ],
+      "residual_range": [
+        180003,
+        180009
+      ],
+      "root_total": 1350851717672992089,
+      "root_units": 3,
+      "route": "222222222222222222222"
+    },
+    {
+      "contraction_units": 7,
+      "deviations": [],
+      "family": "cycles",
+      "final_P": 0,
+      "h": 0,
+      "pre_contraction_P": 1350851717672989464,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180009
+      ],
+      "root_total": 1350851717672992089,
+      "root_units": 3,
+      "route": "120201012120201012120"
+    },
+    {
+      "contraction_units": 106,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -2,
+          0,
+          2
+        ]
+      ],
+      "family": "no-blank",
+      "final_P": 306516,
+      "h": 2,
+      "pre_contraction_P": 4526538211851610254,
+      "reservation_by_last_reply": [
+        821259,
+        270576,
+        821250
+      ],
+      "residual_range": [
+        180003,
+        180069
+      ],
+      "root_total": 12157665459056928801,
+      "root_units": 0,
+      "route": "00000000000000000000000"
+    },
+    {
+      "contraction_units": 3,
+      "deviations": [
+        [
+          -5,
+          0,
+          5
+        ],
+        [
+          -2,
+          0,
+          2
+        ]
+      ],
+      "family": "no-blank",
+      "final_P": 14,
+      "h": 2,
+      "pre_contraction_P": 938091470606242432,
+      "reservation_by_last_reply": [
+        0,
+        36,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180015
+      ],
+      "root_total": 12157665459056928801,
+      "root_units": 0,
+      "route": "11111111111111111111111"
+    },
+    {
+      "contraction_units": 26,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "no-blank",
+      "final_P": 282902,
+      "h": 2,
+      "pre_contraction_P": 5664097553049906906,
+      "reservation_by_last_reply": [
+        922671,
+        144099,
+        922671
+      ],
+      "residual_range": [
+        180003,
+        180081
+      ],
+      "root_total": 12157665459056928801,
+      "root_units": 0,
+      "route": "22222222222222222222222"
+    },
+    {
+      "contraction_units": 20,
+      "deviations": [
+        [
+          -5,
+          0,
+          5
+        ],
+        [
+          -4,
+          0,
+          4
+        ]
+      ],
+      "family": "no-blank",
+      "final_P": 0,
+      "h": 2,
+      "pre_contraction_P": 4953122964800964630,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180057
+      ],
+      "root_total": 12157665459056928801,
+      "root_units": 0,
+      "route": "12020101212020101212020"
+    },
+    {
+      "contraction_units": 19,
+      "deviations": [
+        [
+          -39,
+          0,
+          39
+        ],
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          -20,
+          0,
+          20
+        ],
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          -6,
+          0,
+          6
+        ]
+      ],
+      "family": "path",
+      "final_P": 37418,
+      "h": 5,
+      "pre_contraction_P": 749722703308537140,
+      "reservation_by_last_reply": [
+        145215,
+        243,
+        145215
+      ],
+      "residual_range": [
+        180003,
+        180009
+      ],
+      "root_total": 328256967394537077627,
+      "root_units": 9,
+      "route": "00000000000000000000000000"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          -57,
+          0,
+          57
+        ],
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "path",
+      "final_P": 0,
+      "h": 5,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 328256967394537077627,
+      "root_units": 9,
+      "route": "11111111111111111111111111"
+    },
+    {
+      "contraction_units": 71,
+      "deviations": [
+        [
+          -30,
+          0,
+          30
+        ],
+        [
+          -5,
+          0,
+          5
+        ],
+        [
+          -8,
+          1,
+          7
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "path",
+      "final_P": 119942,
+      "h": 5,
+      "pre_contraction_P": 3142606426530988836,
+      "reservation_by_last_reply": [
+        408384,
+        5850,
+        408384
+      ],
+      "residual_range": [
+        180003,
+        180033
+      ],
+      "root_total": 328256967394537077627,
+      "root_units": 9,
+      "route": "22222222222222222222222222"
+    },
+    {
+      "contraction_units": 5,
+      "deviations": [
+        [
+          -57,
+          0,
+          57
+        ],
+        [
+          -9,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -8,
+          0,
+          8
+        ]
+      ],
+      "family": "path",
+      "final_P": 0,
+      "h": 5,
+      "pre_contraction_P": 2062809023201363940,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180015
+      ],
+      "root_total": 328256967394537077627,
+      "root_units": 9,
+      "route": "12020101212020101212020101"
+    },
+    {
+      "contraction_units": 59,
+      "deviations": [
+        [
+          -27,
+          0,
+          27
+        ],
+        [
+          -35,
+          0,
+          35
+        ],
+        [
+          -21,
+          0,
+          21
+        ],
+        [
+          -8,
+          0,
+          8
+        ],
+        [
+          -17,
+          0,
+          17
+        ],
+        [
+          -7,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "stars",
+      "final_P": 141606,
+      "h": 7,
+      "pre_contraction_P": 3237668894179857052,
+      "reservation_by_last_reply": [
+        350613,
+        7389,
+        350613
+      ],
+      "residual_range": [
+        180003,
+        180039
+      ],
+      "root_total": 2954312706550833698643,
+      "root_units": 81,
+      "route": "0000000000000000000000000000"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          -72,
+          0,
+          72
+        ],
+        [
+          -23,
+          0,
+          23
+        ],
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "stars",
+      "final_P": 6,
+      "h": 7,
+      "pre_contraction_P": 114102,
+      "reservation_by_last_reply": [
+        0,
+        27,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 2954312706550833698643,
+      "root_units": 81,
+      "route": "1111111111111111111111111111"
+    },
+    {
+      "contraction_units": 78,
+      "deviations": [
+        [
+          -27,
+          0,
+          27
+        ],
+        [
+          -54,
+          0,
+          54
+        ],
+        [
+          -18,
+          0,
+          18
+        ],
+        [
+          -9,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -9,
+          0,
+          9
+        ],
+        [
+          -4,
+          0,
+          4
+        ]
+      ],
+      "family": "stars",
+      "final_P": 153486,
+      "h": 7,
+      "pre_contraction_P": 3723501529483297702,
+      "reservation_by_last_reply": [
+        603855,
+        347940,
+        603846
+      ],
+      "residual_range": [
+        180003,
+        180057
+      ],
+      "root_total": 2954312706550833698643,
+      "root_units": 81,
+      "route": "2222222222222222222222222222"
+    },
+    {
+      "contraction_units": 6,
+      "deviations": [
+        [
+          -72,
+          0,
+          72
+        ],
+        [
+          -35,
+          0,
+          35
+        ],
+        [
+          -33,
+          0,
+          33
+        ],
+        [
+          -27,
+          0,
+          27
+        ],
+        [
+          -10,
+          0,
+          10
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "family": "stars",
+      "final_P": 0,
+      "h": 7,
+      "pre_contraction_P": 725946647042773732,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180009
+      ],
+      "root_total": 2954312706550833698643,
+      "root_units": 81,
+      "route": "1202010121202010121202010121"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -30,
+          0,
+          30
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -12,
+          0,
+          12
+        ],
+        [
+          -7,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "sparse",
+      "final_P": 0,
+      "h": 6,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 984770902183611232881,
+      "root_units": 65,
+      "route": "000000000000000000000000000"
+    },
+    {
+      "contraction_units": 0,
+      "deviations": [
+        [
+          -7,
+          0,
+          7
+        ],
+        [
+          -6,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "family": "sparse",
+      "final_P": 0,
+      "h": 6,
+      "pre_contraction_P": 0,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180003
+      ],
+      "root_total": 984770902183611232881,
+      "root_units": 65,
+      "route": "111111111111111111111111111"
+    },
+    {
+      "contraction_units": 18,
+      "deviations": [
+        [
+          -48,
+          0,
+          48
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          -3,
+          2,
+          1
+        ],
+        [
+          -2,
+          0,
+          2
+        ]
+      ],
+      "family": "sparse",
+      "final_P": 70654,
+      "h": 6,
+      "pre_contraction_P": 2251419529454986080,
+      "reservation_by_last_reply": [
+        283086,
+        67338,
+        283086
+      ],
+      "residual_range": [
+        180003,
+        180027
+      ],
+      "root_total": 984770902183611232881,
+      "root_units": 65,
+      "route": "222222222222222222222222222"
+    },
+    {
+      "contraction_units": 9,
+      "deviations": [
+        [
+          -7,
+          0,
+          7
+        ],
+        [
+          -18,
+          0,
+          18
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -12,
+          0,
+          12
+        ],
+        [
+          -10,
+          1,
+          9
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "family": "sparse",
+      "final_P": 0,
+      "h": 6,
+      "pre_contraction_P": 2251419529454984688,
+      "reservation_by_last_reply": [
+        0,
+        0,
+        0
+      ],
+      "residual_range": [
+        180003,
+        180027
+      ],
+      "root_total": 984770902183611232881,
+      "root_units": 65,
+      "route": "120201012120201012120201012"
+    }
+  ]
+}
