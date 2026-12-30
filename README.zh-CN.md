@@ -9,6 +9,16 @@
 | 80 | **n(9,80) = 112** | 112 × 80 | 113 × 80 |
 | 92 | **n(9,92) = 98** | 98 × 92 | 99 × 92 |
 
+## 研究预印稿 · 矩形并自适应寻边的精确阈值
+
+[中文论文](research/exact-rectangle-threshold/paper-zh.pdf) · [English paper](research/exact-rectangle-threshold/paper-en.pdf) · [LaTeX、代码与复验](research/exact-rectangle-threshold/README.md) · [来源](research/exact-rectangle-threshold/SOURCES.md) · [校验清单](research/exact-rectangle-threshold/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/exact-rectangle-threshold/qgt-13-level3.zip)
+
+在任意有限个顶点不交的完全二分图之并中寻找全图唯一的未知边。当总边数至多为 $3^k$ 时，保证最坏情形至多 $k$ 次确定性自适应询问即可解的最大统一分量边数上限，对每个整数 $k\ge 100$ 都恰为 $\lfloor(3^k-1)/(2^k-1)\rfloor$。分量形状和重数不限。100 是证明给出的充分起点。
+
+两种语言均给出完整证明。有限检查可在仓库根目录运行 `python -B research/exact-rectangle-threshold/verification/verify.py`。本预印稿未经同行评审，未作 Lean 形式化。
+
+ZIP SHA-256 `2bc0304292b3c808f6273999246ff285ee2d4e9230571c1b2f35b528a601d13c`
+
 ## 研究预印稿 · 矩形并自适应寻边的满容量阈值
 
 [中文论文](research/rectangle-threshold/paper-zh.pdf) · [English paper](research/rectangle-threshold/paper-en.pdf) · [LaTeX、代码与复验](research/rectangle-threshold/README.md) · [来源](research/rectangle-threshold/SOURCES.md) · [校验清单](research/rectangle-threshold/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/rectangle-threshold/qgt-13-level2.zip)
