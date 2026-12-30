@@ -9,6 +9,16 @@
 | 80 | **n(9,80) = 112** | 112 × 80 | 113 × 80 |
 | 92 | **n(9,92) = 98** | 98 × 92 | 99 × 92 |
 
+## 研究预印稿 · 矩形并自适应寻边的满容量阈值
+
+[中文论文](research/rectangle-threshold/paper-zh.pdf) · [English paper](research/rectangle-threshold/paper-en.pdf) · [LaTeX、代码与复验](research/rectangle-threshold/README.md) · [来源](research/rectangle-threshold/SOURCES.md) · [校验清单](research/rectangle-threshold/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/rectangle-threshold/qgt-13-level2.zip)
+
+在顶点不交的完全二分图并中寻找一条未知边。设 $D_k^{\mathrm{rect}}$ 为使总边数至多 $3^k$ 足以保证 $k$ 问可解的最大统一分量边数上限。本文证明 $D_k^{\mathrm{rect}}/(3/2)^k\to 1$，允许任意分量数和形状，也允许恰好满容量。
+
+两种语言均给出完整证明。有限检查可在仓库根目录运行 `python -B research/rectangle-threshold/verification/verify.py`。本预印稿未经同行评审，未作 Lean 形式化。
+
+ZIP SHA-256 `32c8e174c8ffaa48f4b657498acefdf5aab5add8175d7e7a43d01cb2398ee151`
+
 ## 研究预印稿 · 二分图自适应寻边的满容量分量阈值
 
 [中文论文](research/bipartite-edge-search/paper-zh.pdf) · [English paper](research/bipartite-edge-search/paper-en.pdf) · [LaTeX、代码与复验](research/bipartite-edge-search/README.md) · [来源](research/bipartite-edge-search/SOURCES.md) · [校验清单](research/bipartite-edge-search/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/bipartite-edge-search/qgt-13-level1.zip)
