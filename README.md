@@ -11,6 +11,16 @@ Two disjoint batches each contain exactly one defective item. A test selects any
 
 The two adjacent exclusions are computer-assisted. One exact catalogue and [one set of integer coefficients](certificates/coeff.txt) serve both cases. The root sizes, labelled trees and compact routing hints vary. This settles two entries of the nine-test frontier.
 
+## Research preprint · The exact threshold for adaptive edge search in unions of rectangles
+
+[English paper](research/exact-rectangle-threshold/paper-en.pdf) · [中文论文](research/exact-rectangle-threshold/paper-zh.pdf) · [LaTeX, code and verification](research/exact-rectangle-threshold/README.md) · [Sources](research/exact-rectangle-threshold/SOURCES.md) · [Checksums](research/exact-rectangle-threshold/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/exact-rectangle-threshold/qgt-13-level3.zip)
+
+Consider a single hidden edge in any finite vertex-disjoint union of complete bipartite graphs with at most $3^k$ edges in total. For every integer $k\ge 100$, the largest uniform component edge bound guaranteeing success within $k$ deterministic adaptive queries in the worst case is exactly $\lfloor(3^k-1)/(2^k-1)\rfloor$. Shapes and multiplicities are unrestricted. The proof gives 100 as a sufficient starting point.
+
+Both editions give the proof. Run `python -B research/exact-rectangle-threshold/verification/verify.py` for finite checks. The preprint has not been peer reviewed or formalized in Lean.
+
+ZIP SHA-256 `2bc0304292b3c808f6273999246ff285ee2d4e9230571c1b2f35b528a601d13c`
+
 ## Research preprint · The full-capacity threshold for adaptive edge search in unions of rectangles
 
 [English paper](research/rectangle-threshold/paper-en.pdf) · [中文论文](research/rectangle-threshold/paper-zh.pdf) · [LaTeX, code and verification](research/rectangle-threshold/README.md) · [Sources](research/rectangle-threshold/SOURCES.md) · [Checksums](research/rectangle-threshold/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/rectangle-threshold/qgt-13-level2.zip)
