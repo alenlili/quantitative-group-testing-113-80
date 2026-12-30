@@ -1,0 +1,11 @@
+# Preserve the checksum manifest and the exact bytes of the certificate tables.
+/.gitattributes text eol=lf
+/SHA256SUMS text eol=lf
+/*.md text eol=lf
+/*.tex text eol=lf
+/*.pdf -text
+/typesetting/*.py text eol=lf
+/verification/*.py text eol=lf
+/verification/src/* text eol=lf
+/verification/cross/* text eol=lf
+/verification/data/* -text

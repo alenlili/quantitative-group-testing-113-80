@@ -9,6 +9,16 @@
 | 80 | **n(9,80) = 112** | 112 × 80 | 113 × 80 |
 | 92 | **n(9,92) = 98** | 98 × 92 | 99 × 92 |
 
+## 研究预印稿 · 星形森林自适应寻边的精确支撑阈值
+
+[中文论文](research/star-forest-support/paper-zh.pdf) · [English paper](research/star-forest-support/paper-en.pdf) · [LaTeX、代码与复验](research/star-forest-support/README.md) · [来源](research/star-forest-support/SOURCES.md) · [校验清单](research/star-forest-support/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/star-forest-support/qgt-13-level4.zip)
+
+在顶点不交的星形森林中寻找一条未知边。对每个整数 $k\ge 10$，使 Aigner 的必要前缀不等式足以保证最坏情形至多 $k$ 问可解的最大非空星数上限为 $B(k)=2^{\lfloor k/2\rfloor+1}$。本文证明界内充分性，包含等号及总长未饱和的情形。结合 Karpelevitch 多一颗星的反例，得到其猜想 6.1 的等式。
+
+两种语言均给出完整证明。用 Python 3.12 和 GNU g++ 在仓库根目录运行 `python -I -B -S research/star-forest-support/verification/verify.py` 可复验有限计算。本预印稿未经同行评审。
+
+ZIP SHA-256 `750c4c41441b5dbce92d05287fe4d9350856a86c43a501e64707f0384020127c`
+
 ## 研究预印稿 · 矩形并自适应寻边的精确阈值
 
 [中文论文](research/exact-rectangle-threshold/paper-zh.pdf) · [English paper](research/exact-rectangle-threshold/paper-en.pdf) · [LaTeX、代码与复验](research/exact-rectangle-threshold/README.md) · [来源](research/exact-rectangle-threshold/SOURCES.md) · [校验清单](research/exact-rectangle-threshold/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/exact-rectangle-threshold/qgt-13-level3.zip)

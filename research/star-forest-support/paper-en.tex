@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=157mm,top=25mm,bottom=26mm,footskip=14mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,65,95}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\newcommand{\paperTitle}{The exact support threshold for adaptive edge search in star forests}
+\hypersetup{pdftitle={\paperTitle},pdfauthor={}}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil#1\right\rceil}
+\newcommand{\cb}[2]{\binom{#1}{#2}}
+\newcommand{\bsm}[2]{\tbinom{#1}{#2}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\letters}[1]{\mbox{\ttfamily #1}}
+\newcommand{\seq}[1]{\mathrm{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\kg}[1]{\cite[#1]{k}}
+\newcommand{\pf}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
+
+
+
+
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries \paperTitle\par}
+\vspace{6pt}
+{\small Research preprint\quad Not peer reviewed\quad 30 December 2026}
+\end{center}
+\begin{abstract}
+An adaptive test returns the number of endpoints of one hidden edge in a chosen vertex set. For star forests we prove that Aigner's necessary prefix inequalities suffice for every forest on at most $2^{d+1}$ stars at every budget $k\ge10$, where $d=\fl{k/2}$. Together with Karpelevitch's obstruction on one more star, this proves his Conjecture~6.1. The difficulty at even budgets is that the mixed branch need not have smaller support. We expand up to the first pure answer, allocate the resulting trees in groups and prove five simultaneous assertions about integer allocations. A reduction to one averaged interval allows fixed choices of directions. Replacing the words of a tight initial segment then separates the small ranks from the large ones. Finite certificates and explicit uniform inequalities cover adjacent ranges of budgets. We supply exact offline checks, including a second implementation.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{The support problem}\label{problem}
+
+In Aigner's search model \cite{a}, one edge is hidden in a known graph, here a disjoint union of stars. At each step we choose any vertex set, using the previous answers, and learn how many endpoints of the edge it contains. We seek a worst-case guarantee. Write $a_i$ for the integer lengths (numbers of edges) in nonincreasing order. Padding by zeros is allowed. Support counts positive lengths. Put $[x]=\{1,\ldots,x\}$ for integral $x\ge0$ and set
+\[
+ H_k(x)=\sum_{j=0}^k\cb kj\min(x,2^j),\qquad N(k)_i=H_k(i)-H_k(i-1).
+\]
+Aigner's necessary condition \kg{p.~1} is weak majorization by $N(k)$, namely $\sum_{i\le x}a_i\le H_k(x)$ for every $x$. Equality of totals is not required. Let $B(k)$ be the greatest support bound for which these inequalities always suffice for identification in at most $k$ tests, with value $\infty$ if there is no counterexample.
+
+\begin{theorem}\label{main}
+For every integer $k\ge10$,
+\[
+                         B(k)=2^{\fl{k/2}+1}.
+\]
+\end{theorem}
+
+This is Conjecture~6.1 of Karpelevitch \kg{v2, p.~18}. The universal converse fails from six tests on, even though sufficiency eventually holds at each fixed support \kg{Theorems 1.1--1.2, pp.~1--2}. The obstruction needed here is already proved in \kg{Theorem 4.1, pp.~13--14}. With $d=\fl{k/2}$, balance the first $2^d$ canonical lengths and the next $2^d+1$ separately to integers differing within each block by at most one. Tightness forces the pure groups to split the first block equally and the entire list as evenly as possible. The subset consisting of the head and the larger colour's tail exceeds the combined capacity of the children. Thus the upper bound, including its parity cases, is due to Karpelevitch.
+
+We prove sufficiency including the boundary. The same Theorem~4.1 gives a first question with alternating odd and even pure groups and three majorized children. At $k=2d$ the mixed child may have $2^{d+1}$ rows but only $2d-1$ tests. Simply iterating compatibility would leave the required induction range. We instead let different times of the first pure answer use different groups, while retaining one common allocation of edges. We also use the small cases in \kg{Theorems 1.1 and 1.3, pp.~1--2}, including the bounds established there by finite certificates.
+
+The argument has two parts. Sections~\ref{allocation}--\ref{heads} turn the support problem into interval inequalities for several trees at once. The five induction states are listed in \eqref{states}. Section~\ref{finite} verifies the starting cases. Sections~\ref{recursion}--\ref{range} give a single recurrence from $d=28$ on. Appendices~\ref{large} and \ref{joint} justify its two infinite ranges, in the height and in the interval length. Appendix~\ref{check} describes the computations.
+
+\section{Allocation to several trees}\label{allocation}
+\subsection{Words and capacities}
+
+Call answers 0 and 2 pure, and 1 mixed. Pad strategies to full height. Distinct edges have distinct words. Words of the same star cannot first differ by opposite pure answers, since the centre has a fixed membership at that history. Conversely, assign the centre according to the unique pure direction present, arbitrarily if absent. Choose each incident leaf separately to realize its answer. This proves the word criterion at all histories. For fixed positions of the pure answers a star can have at most one word. There are $2^j$ possible words for $j$ fixed pure positions. Compare \kg{\S2, pp.~3--4}.
+
+Let $\TT$ be a finite multiset of heights of independent trees on the same $n$ labels. We may distribute edges among these trees and use one strategy in each. This describes resources below distinct histories, with the assignment still to be chosen. Define
+\begin{equation}\label{cap}
+ W_j=\sum_{h\in\TT}\cb hj,\qquad
+ H_{\TT}(x)=\sum_{j\ge0}W_j\min(x,2^j),\qquad
+ G_i=H_{\TT}(i)-H_{\TT}(i-1).
+\end{equation}
+Out-of-range binomials are zero. We call the number $j$ of pure positions the rank. The word bound gives
+\begin{equation}\label{maj}
+                    \sum_{i\in S}a_i\le H_{\TT}(|S|)\qquad(S\subseteq[n]).
+\end{equation}
+We call a group sufficient if every nonnegative integer vector satisfying \eqref{maj} is realizable. A set attaining equality is tight. Tightness of $[n]$ means saturation.
+
+A free column of rank $j$ and weight $w$ supplies $w\min(n,2^j)$ in total and at most $w$ to each row. Throughout we use the following form of the flow theorem. For columns with supplies $b_c$ and cell bounds $u_{ic}$, nonnegative demands $a_i$ can be met iff
+\begin{equation}\label{flow}
+ \sum_{i\in S}a_i\le \sum_c\min\left(b_c,\sum_{i\in S}u_{ic}\right)
+                       \qquad(S\subseteq[n]).
+\end{equation}
+Indeed route supply through the cells to the demands. For a fixed set of rows on the sink side one minimizes the cut over each column independently. With integer data, augmenting paths give an integer flow. For the free columns of weights $W_j$ this is precisely \eqref{maj}. Thus fill the integer input first, then fill each column to capacity within its cell bounds, sort and solve the saturated problem. Deleting the added edges recovers the original problem. The all-zero case is vacuous.
+
+\pf{Using real certificates}A sufficient group may be represented by its free columns. More generally a collection of integer columns can stand for any resource able to realize all integral demands feasible for those columns. We may exhibit a real allocation using further subdivisions. Before invoking integrality, merge the subdivisions back into the actual columns, adding cell bounds and supplies, or respecting the original bounds if some have been restricted. Integral row sums can then be routed once through this integer network. Each group receives integral row sums satisfying its own cuts. This also proves closure under disjoint addition of sufficient groups. Every regrouping below specifies the resource to which integral demands are returned.
+
+\subsection{The induction and the first pure answer}\label{ind}
+
+Write $n=2^{d+1}$ and $K=2d$. We strengthen sufficiency as follows. In a saturated input one tight set of $3n/4$ labels, if specified, may be placed first. For every actual tree and every fixed set of at least $d+1$ pure positions, each such label must occur once and the labels must be equally distributed over the first $d-1$ pure directions. Call this balance of the designated head. For $d=0$ we impose nothing. At $d=1$ the head has three labels and there are no directions to balance. Tight sets can be placed first since a larger outside row would contradict \eqref{maj} by an exchange. Break ties in favour of nested tight sets in increasing order of size. We never require simultaneous balance for all possible choices.
+
+A gap $u$ denotes height $K-u$. The five states and an additional odd-budget tree have gap lists
+\begin{equation}\label{states}
+ \seq R=(0),\quad\seq X=(1,3),\quad\seq T=(1,4),\quad
+ \seq D=(2,4),\quad\seq G=(3,3),\quad\seq A_*=(-1).
+\end{equation}
+We prove $\seq R$ for every $d$ and all five states for $d\ge11$. Whenever $\seq R$ is known, all single trees of heights $h\ge2d$ follow in increasing order. For $h>2d$ use the alternating first cut from \kg{Theorem 4.1 and Appendix A}. The mixed child has at most $n$ rows and each pure child at most $n/2$, all at height $h-1$. For even head length $b$ we have
+\[
+ H_h(b)=H_{h-1}(b)+2H_{h-1}(b/2).
+\]
+Hence saturation and head tightness pass to every child. The mixed child preserves the required number of equal splits, and the first pure answer uses one split. The small supports, including the three-label head, are treated in Section~\ref{heads}.
+
+Expand a tree of height $h$ down its all-mixed path. Besides a single terminal it gives one pair of trees of each height $h-1,\ldots,0$, the two possible first pure answers at that time. Partition these pairs into groups. In each group give labels $2i-1,2i$ opposite signs. The sign of the odd row describes pair index $i$. Each label can now enter just one of the two colours in that group. We need the same directions at every rank. Different groups can have different directions. Words going pure at different times first differ by a pure and a mixed answer, so the strategies concatenate legally.
+
+At parent rank $1\le j\le d$, a group of pairs of heights $h$ has weight $w=\sum_h\binom h{j-1}$. It gives two columns, one per colour, each supplying $2^{j-1}w$, with cell cap $w$ on that colour and zero elsewhere. The weights add to $W_j$ by the hockey-stick identity. Rank zero consists of free terminals. At $j>d$ every row receives the full weight. If each colour's group on $n/2$ labels is sufficient, \eqref{flow} constructs the parent. The equality
+\[
+                2\min(b/2,2^{j-1})=\min(b,2^j)
+\]
+passes tightness down the expansion for even $b$. Each fixed pure-position class attains its head bound separately, by additivity. Thus a balanced child gives balance after the first split. This reasoning also applies when the group allocations are made through the auxiliary columns below.
+
+\subsection{One averaged interval suffices}\label{chord}
+
+At rank $j$ let $B_j(S)$ be the right side of \eqref{flow} for that rank alone. Besides full direction columns we allow columns restricted to a prefix containing $[2^j]$, or forced full on a prefix contained in $[2^j]$. Forced cells form separate columns with supply equal to their total cap, subtracted from the original supply. The canonical assignment filling the first $\min(n,2^j)$ rows is legal. Thus $B_j$ is monotone with single-row increments at most $W_j$, is bounded by $W_j\min(|S|,2^j)$ and attains this bound on prefixes.
+
+\begin{lemma}\label{lchord}
+A fixed network with these three properties accepts every nonincreasing vector of nonnegative real numbers satisfying \eqref{maj} if it accepts $G$ averaged on any one interval $(a,b]$ of rows and unchanged elsewhere.
+\end{lemma}
+\begin{proof}
+Fix $S$. Write $P(x)=|S\cap[x]|$ and let $U$ be its least concave majorant on $[0,n]$, linearly interpolated. By summation by parts, replace $P$ by $U$ against the successive nonnegative drops of the input. The slopes of $U$ are nonnegative and decreasing, so a second summation by parts bounds the result by the scalar product of these slopes with $G$, namely $\sum_j W_j U(\min(n,2^j))$. At a contact $t=\min(n,2^j)$ we have $B_j(S)\ge W_jP(t)$ by removing the missing rows of $[t]$.
+
+On a noncontact chord with endpoints $a,b$, take $S'=[a]\cup(S\cap(a,b])$. Then $B_j(S')\le B_j(S)+W_j(a-P(a))$. In the averaged input the demand of $S'$ from a term $a<t=2^j<b$ equals
+\[
+ W_j\left(a+(P(b)-P(a))\frac{t-a}{b-a}\right)
+                =W_j\big(U(t)+a-P(a)\big).
+\]
+All other terms attain exactly their cuts on $S'$ by the canonical assignment. Subtract them and cancel the common shift. Thus $\sum_{a<2^j<b}B_j(S)\ge\sum_{a<2^j<b}W_jU(2^j)$. Different open chords use disjoint ranks. Summing gives \eqref{flow}.
+\end{proof}
+
+Call $j$ active when $a<2^j<b$. Rank zero can always be handled independently, spread uniformly over the first $b$ rows if $a=0$, otherwise assigned to row one. Keep the canonical allocation off the interval. Deduct the first $a$ rows from active supplies. Each interval row now needs
+\begin{equation}\label{need}
+             \frac{1}{b-a}\sum_{\substack{j>0\\a<2^j<b}} W_j(2^j-a)
+\end{equation}
+from positive active ranks. Without restrictions, two even endpoints allow proportional filling by rank, since every pair in the interval is complete. We do not use this shortcut across a restriction.
+
+\section{Cuts at one rank}\label{signs}
+
+We give three tests for complete columns. They will also be used locally. If only a chord $(a,b]$ is being tested, apply them to $S'=[a]\cup(S\cap(a,b])$ as in Lemma~\ref{lchord}. The concave majorant for this set dominates the chord demand at each active rank. Directions on pairs entirely selected or entirely absent in $S'$ may be extended arbitrarily for the test, since these pairs have direction-independent colour counts.
+
+Fix $t=2^j$, $1\le j\le d$, a row set $S$, and $P,U$ as above. Let $f,l$ count pairs selected twice and once. If $f\ge t/2$ or $f+l\le t/2$, every scheme attains $\min(t,|S|)$ per unit. Otherwise put $p=t/2-f$, $q=f+l-t/2$. A scheme $g$ with minority count $v_g$ among singly selected rows gives, by summing its two truncated colour counts,
+\[
+        f+t/2+\min(p,q,v_g).
+\]
+A free unit gives the same formula omitting $v_g$. We need the weighted mean of the last term to cover $D=U(t)-f-t/2$. Let $Z(x)=2P(x)-x-2f$. At even $x$ this is at most zero, at odd $x$ at most one, with equality to one requiring selection of the odd row alone in its pair, no earlier empty pair and no later double. Thus $D\le1/2$. Suppose $D>0$, and take the contact chord across $t$ with nearer and farther endpoint distances $r\le s$. If the nearer endpoint is even then $D\le1/4$. All complete intervening pairs must be single and the farther endpoint must cut through a singly selected odd row. Indeed each empty or double pair costs at least $2r/(r+s)$ in the interpolated $Z$, exceeding the possible gain $r/(r+s)$.
+
+An odd near endpoint must give $Z=1$. Let $I=\ce{s/2}$, let $E$ count far-side complete singles plus one if the far endpoint cuts through a singly selected odd row, and let $F_0$ count near-side complete nonsingles. Then
+\begin{equation}\label{height}
+ 2D\le 1-\frac{r(s+1-2E+2F_0)}{r+s}.
+\end{equation}
+Indeed, relative to the ceiling of zero or one at the far endpoint, every complete nonsingle costs at least two there, since the near endpoint is maximal. A cut odd row not selected singly also costs two. This gives the bound by interpolation. If $r$ is odd and $r\ge3$, we also have $p,q\ge2$. For the near endpoint on the left, $p\ge(r+1)/2$ by absence of later doubles. Interpolating $P(t-r)=f+t/2-(r-1)/2$ with $P(t+s)\le f+t/2+q$ gives $D\le(3-r)/4$ if $q=1$. Reverse and complement for the other side, exchanging $p,q$ and replacing $t$ by $n-t$.
+
+\begin{lemma}[Two schemes]\label{two}
+Use odd-row signs $1$ and $(-1)^i$ at pair $i$. If their weights are each at most half the total $W$ and the remaining free weight $L$ is at least $W/4$, the rank supplies $WU(t)$.
+\end{lemma}
+\begin{proof}
+Call a scheme monochromatic when $v_g=0$. Unless both are monochromatic the gain is at least $W/2$. Otherwise singles have pair indices of one parity. For odd $r=1$ the first far pair is excluded, so $E\le\fl{I/2}$. For odd $r\ge3$ use $E\le\ce{I/2}\le(s+3)/4$. Both give $D\le1/4$ in \eqref{height}. The even case already has this bound.
+\end{proof}
+
+\pf{Signs near powers of two}Write $\sigma_i=(-1)^{\ce{\log_2 i}}$. Two families, denoted by $X,Y$ independently of the states, have ordinary odd-row signs $\sigma_i,\sigma_i(-1)^i$ respectively. Put
+\[
+      \KK_1=\{1\},\qquad \KK_h=\{2^{h-1},2^{h-1}+1\}\quad(2\le h\le d).
+\]
+In each exceptional block multiply both signs of that scheme by one chosen bit $\pm1$ (one sign for the singleton). A scheme uses one such table at all ranks. Split the family weights into $X_\pm,Y_\pm$ by the bit at block $j$. For two pair indices let their distance be the smaller of the weights agreeing and disagreeing on the odd-row sign.
+
+\begin{lemma}[Four sign classes]\label{four}
+For $j\ge5$ and $W=L+X+Y$ the following suffice.
+\begin{align}
+ L+X&\ge W/2,\quad L+Y\ge W/3,\quad
+            \max(X_+,X_-,Y_+,Y_-)\le W/2,\notag\\
+ L+\min(X_+,X_-)&+\min(Y_+,Y_-)\ge W/4,\qquad
+ L+\delta\ge W(j-1)/2^j . \label{fourineq}
+\end{align}
+Here $\delta$ may be zero or a lower bound for distances between a single in $\KK_j$ and a single in any other exceptional block. The last test is needed only when such singles occur.
+\end{lemma}
+\begin{proof}
+Call $\KK_j$ the boundary. For one scheme of each family the relative signs alternate with parity up to reversal on exceptional blocks. Going outward on either side from the cut, positions $(2,3),(4,5),\ldots$ in this order each have opposite relative signs, whether ordinary or forming an exceptional block. The last unpaired position, if any, is even. Thus after excluding position one, at most $\fl{I/2}$ of the first $I$ positions match a specified relative sign. The two boundary relative signs are opposite.
+
+If there is a single on the boundary and also an ordinary single, at most one bit class per family can be monochromatic. For an even near endpoint these singles necessarily exist, since both first pairs and the far second pair are single. The minimum-sum condition pays $W/4$. For an odd near endpoint, if only one family contains monochromatic schemes their weight is at most $W/2$. If both do, all singles must match the same relative sign. The first far pair is excluded when the first near pair is single. Otherwise $F_0\ge1$. Thus $E-F_0\le\fl{I/2}$ and \eqref{height} gives $D\le1/4$.
+
+If neither boundary pair is single, $r\ge3$ is odd and $F_0\ge1$. We may assume $X$ has a monochromatic scheme since otherwise $L+X$ suffices. A monochromatic scheme in $Y$ gives $E-F_0\le\fl{I/2}-1$, hence $D\le0$. A $Y$ scheme with minority one allows just one more match and gives $D\le1/4$, paid by $L+Y$. Otherwise $p,q\ge2$ and every $Y$ scheme and the free weight give at least two units each.
+
+Finally suppose there is a boundary single but no ordinary single. Among the first $I\ge2$ positions on either side at most $2I/3$ are exceptional. Indeed the first is exceptional, the next block starts no earlier than position $2^{j-2}\ge8$ on the left or $2^{j-1}$ on the right. On the left there are only $2j-2$ exceptional positions altogether (for $j=5$ inspect positions $1,8,9,12,13,14,15,16$), and on the right later blocks start at $(2^a-1)2^{j-1}$ for $a\ge1$. These counts give the stated bound also inside a block. If $r\ge3$ the near endpoint reaches another block, $F_0\ge1$, and \eqref{height} gives $D\le0$. Thus $r=1$ and $D\le E/(s+1)$. For $s=1$ both adjacent odd rows are single so all of $X$ gains one. For $s\ge2$ we have $D\le1/3$ (use $E\le1$ for $s=2$), and we need only consider a monochromatic scheme in each family.
+
+The first far pair is now forbidden. Each other block gives at most one match. With $u=t/2$ the $a$th match to the right is at position at least $au$. To the left the first $j-2$ possible matches start no earlier than $u(1-2^{-a})$, the last singleton at $u$. All are at least $au/(j-1)$ by concavity and $2^{j-2}\ge j-1$. Consequently $D\le(j-1)/t$ since $2I\le s+1$. A positive $D$ requires a far match, which together with the near single supplies the distance term in \eqref{fourineq}.
+\end{proof}
+
+\begin{lemma}[Low ranks]\label{type}
+Give each exceptional index its own type and the remaining indices two types by parity. Signs within a type may differ by a common reversal across all schemes. With $L=0$, suppose distinct types have distance at least $W/3$, and the two indices flanking the cut are exceptional and disagree with weight at least $W/2$. The rank then supplies $WU(t)$.
+\end{lemma}
+\begin{proof}
+Opposite sign vectors among singles already suffice. With at least three types take one single of each of three types. The weight seeing both colours is half the sum of the three pairwise disagreement weights. For an even near endpoint use the two boundary singles. Otherwise the near endpoint has $Z=1$, and each shared type occurs at most $\fl{I/2}$ times on the far side, since the first pair has its own type. There must be singles on both sides. Indeed no single before the cut forces either $f\ge t/2$ or $Z\le0$ throughout the right and no positive endpoint on the left. The other case follows by reverse complementation.
+
+A single type would thus be shared, $r\ge3$ and $E\le\fl{I/2}$, giving $D\le0$. With just two singles, $p=q=1$ and $|S|=t$, so $D\le1-rs/(r+s)$ by bounding the endpoint counts by their indices and $t$. This requires $r=1$. For $s=1$ use the boundary disagreement, otherwise $D\le1/3$. With one repeated type and one singleton, at $r=1$ the near single is the singleton so $D\le1/4$. For $r\ge3$, $E\le\fl{I/2}+1$, and either $F_0\ge1$ or the near boundary consumes the singleton, again forcing $D\le0$. With two repeated types $r\ge3$, $p,q\ge2$ and disagreement gives two units.
+\end{proof}
+
+\section{Extending a sufficient group}\label{loans}
+
+In this section assume the strengthened single-tree assertion for all smaller support parameters. All extensions that use a sufficient group with the designated-head property preserve that property. We explain the terminals in Section~\ref{heads}.
+
+\pf{Temporary free columns}Give a new tree, or a collection of new trees, free weights $z_j$ on top of its canonical weights for $1\le j\le d$. We require that each saturated real demand satisfying the combined bounds admits a certificate consisting of these same free columns and integer columns for the actual trees. The certificate may depend on the demand. Its actual columns must allow implementation of \emph{every} integral filling with the specified column sums, even when row totals change. A sufficient group has this property using its canonical columns.
+
+At the first pure answer lend weight $y$ from parent rank $j$ to rank $j-1$ of each colour of a group. It is added to the direction weight. After allocating at the parent, recurse on the two real vectors received. In the returned certificates the two temporary columns have disjoint row supports and total $2^jy$ together. They merge into one free column of cap $y$. Together with other loans and the unspent part these restore $z_j$. No loan is needed at rank zero or for filled ranks. Restore all temporary real columns before applying integrality to the actual network. This gives an induction on support, with independent sorting and inverse relabelling in each child.
+
+For successive additions first treat the entire earlier collection by its canonical columns, including any free weights. Its saturated real row vector after the last addition has the earlier certificate by induction on the number added. Substitute this certificate, preserving its row sums. Thus one can reuse the same lower bound on available weight without concurrent spending. When the initial lender is a sufficient group, restore its canonical columns and solve its integral demand. Tightness passes through each substitution since the relevant upper bounds add to the joint bound, both for actual and for borrowed columns.
+
+\subsection{Two directions and height bounds}\label{twoloan}
+
+Expand a tree of height $k$ into pairs of descending heights $k-1,\ldots,0$ and use the two schemes of Lemma~\ref{two} alternately. Write $x,y$ for the respective rank weights before borrowing and $a,b$ for their loans, so $x+y=\binom kj$ and $0\le x-y\le\binom{k-1}{j-1}$ by alternating summation. For parent free weight $z$ the conditions on $x+a,y+b,z-a-b$ are
+\begin{equation}\label{twoineq}
+ z\ge\max\{(x+y+4a+4b)/3,\ x-y+2a,\ y-x+2b\}.
+\end{equation}
+
+\begin{lemma}\label{free}
+A sufficient group with $W_j\ge(31/80)\binom{2d}j$ for $1\le j\le d$ can take any finite number of trees of heights less than $2d$.
+\end{lemma}
+\begin{proof}
+Take $c_{d,0}=0$ and $c_{d,j}=0$ for $d\le3$ since then each new height is at most five \kg{Theorem 1.1}. With $N=2d$ and $v=c_{d-1,j-1}$ take for all other indices
+\begin{align*}
+ c_{d,j}=\max\big\{&(\bsm{N-1}j+4v)/3,\quad(\bsm{N-2}j+8v)/3,\\
+                    &\bsm{N-2}{j-1},\quad2v,\quad\bsm{N-3}{j-1}+2v\big\}.
+\end{align*}
+At $k=N-1$ the first scheme contains a height $N-2$ tree. It is sufficient at the smaller support, and by induction can absorb all its companions. Use $a=0,b=v$. Otherwise take $a=b=v$. These choices give the displayed bound by \eqref{twoineq}.
+
+Put $\rho=31/80$ and $F=\binom Nj$. The 126 values including $j=0$ for $4\le d\le15$ are checked by rational recurrence (\code{free_bounds.py}), with maximum $c_{d,j}/F=303691/784890$. For $N\ge32$ put $x'=j/N$, $g=\binom{N-2}{j-1}/F=Nx'(1-x')/(N-1)\le8/31$. Use $v/F\le\rho g$. For the first two entries, three times the normalized margin is at least, respectively,
+\[
+ 13/80-3x'/5+8{x'}^2/5,\qquad
+ 13/80-181x'/155+336{x'}^2/155 .
+\]
+Both have negative discriminant. For the rest use $g<\rho$, $2g<1$ and $\binom{N-3}{j-1}/F\le N x'(1-x')^2/(N-2)\le(32/30)(4/27)<\rho(1-16/31)$. This proves the estimate and the extension together.
+\end{proof}
+
+\pf{Two refinements}For maximum added height $k<2d$, let $c(d,j,k)$ be zero when $j=0$, $j>k$ or $k\le5$. Otherwise take the maximum of $c(d,j,k-1)$ and the three entries of \eqref{twoineq}, with $a=c(d-1,j-1,k-1)$, $b=c(d-1,j-1,k-2)$ and $a$ replaced by zero if $k=2d-1$ by Lemma~\ref{free}. Here $x=\sum_{i\ \mathrm{odd},\,1\le i\le k}\binom{k-i}{j-1}$. This is an exact sufficient loan for the finite checks.
+
+To avoid any early stopping, even for small trees, define $C(h,j)=0$ for $j=0$ or $h<j$, and otherwise put $a=C(h-1,j-1)$, $b=C(h-2,j-1)$ and
+\begin{equation}\label{C}
+ C(h,j)=\max\left\{\ce{(\bsm hj+4a+4b)/3},\
+                       \bsm{h-1}{j-1}+2a,\ 2b\right\}.
+\end{equation}
+This nondecreasing function of $h$ covers every height at most $h$ by \eqref{twoineq}. Height zero has only a terminal. At support two a single tree is sufficient by \kg{Theorem 1.3} and no head remains to be balanced. For $1\le j\le h$ we will use
+\begin{equation}\label{A}
+ C(h,j)\le A(h,j)=\sum_{r=0}^{j-1}2^r\cb{h-r}{j-r}
+              =\sum_{i=0}^j\cb{h+1}i-2^j.
+\end{equation}
+Add the $r=j$ term and extract the coefficient of $z^j$ in $(1+z)^{h+1}/(1-z)$ to get the identity. Write $A_i=A(h-i,j-1)$, taking zero for rank zero or out of range. With $R=\binom hj$ we have $A=R+2A_1$ and $2A_2-A_1=\binom{h-1}{j-1}-2^{j-1}$ by Pascal's identity. Thus $R+4(A_1+A_2)\le3A$, $\binom{h-1}{j-1}+2A_1\le A$ and $2A_2\le A$. Induction works through the ceiling because $A$ is integral.
+
+\subsection{Extension from a nearly full height}\label{profile}
+\begin{prop}\label{extension}
+Put $k=2d-u$. For $u=1,\ldots,7$ respectively assume $d\ge 7,7,7,7,11,17,26$. A sufficient group with rank weights at least $\binom{k+1}j$ for $1\le j\le d$ can take any finite number of trees of heights at most $k$.
+\end{prop}
+\begin{proof}
+Write $c_{d,u,j}$ for sufficient free weights for this height range. Take zero at $j=0$, $j>k$ or $k\le5$. Use $c_{d,0,j}=0$ only in a child containing the already sufficient height $2d$ at its own parameter $d$, by Lemma~\ref{free}.
+
+For $1\le u<7$ take an added tree of height exactly $k$. Cycle down its pairs in order $P,R,Q,S$, with $P,Q$ in family $X$, $R,S$ in $Y$, and $Q,S$ reversing all exceptional blocks including the singleton. Set
+\[
+ R_0=\cb kj,\quad w_i=\sum_{a\ge0}\cb{k-1-i-4a}{j-1},\quad
+ y_i=c_{d-1,\min(7,u+i-1),j-1}\quad(0\le i\le3).
+\]
+These loans cover the respective maximum heights $k-1-i$. Write $B=\sum_i y_i$, $(P,R,Q,S)=(w_i+y_i)_{i=0}^3$, $X=P+Q$, $Y=R+S$, $L=z-B$, $W=R_0+z$.
+
+At $j\le4$ use $L\ge W/4$ and $X+L,Y+L\ge W/2$. For $2\le j\le4$ a monochromatic scheme in each family forces $D\le1/4$ by the relative-sign count in Lemma~\ref{four}, since the boundary consists of the two indices of one block. Otherwise one whole family contributes. At $j=1$ the four weights count actual pairs, with no loans to rank zero. If both ordinary and exceptional singles occur, each family loses at least one monochromatic class. Except at $k=7$, the gain is at least $L+2\fl{k/4}\ge W/2$ since $3L\ge k$ and $6\fl{k/4}\ge k$ for the remaining $k\ge6$. At $k=7$ the two smaller counts sum to three, giving $L+3\ge W/2$. If just one kind occurs, monochromatic schemes in both families force indices of one parity, as in Lemma~\ref{two}.
+
+Thus for $j\le4$ take $z$ at least the maximum in \eqref{prlo}, and for $j\ge5$ use \eqref{prhi} by Lemma~\ref{four} with $\delta=0$ (an extra bound for $L+2Y$ is included). Write $\epsilon=(j-1)/2^j$.
+\begin{align}
+ &\max\{(R_0+4B)/3,\ 2(B-X)+R_0,\ 2(B-Y)+R_0\},\label{prlo}\\
+ &\max\big\{2(B-X)+R_0,\ (3(B-Y)+R_0)/2,\ 2(B-2Y)+R_0,\notag\\
+ &\qquad 2\max(P,R,Q,S)-R_0,\ (4(B-\min(P,Q)-\min(R,S))+R_0)/3,\notag\\
+ &\qquad (B+\epsilon R_0)/(1-\epsilon)\big\}.\label{prhi}
+\end{align}
+For $u=7$ cover every height $\le k$ by the two schemes, borrowing $a=c_{d-1,6,j-1}\ge b=c_{d-1,7,j-1}$. Use \eqref{twoineq} with the common upper bound
+\begin{equation}\label{prlast}
+         \max\{(R_0+4a+4b)/3,\ \bsm{k-1}{j-1}+2a\}.
+\end{equation}
+The loans may still be passed at ranks where the shorter actual tree contributes zero. For $u<7$ take the maximum also with $c_{d,u+1,j}$. This covers smaller heights, each with its own entire scheme.
+
+For $d\le300$, \code{profile.py} rounds the recurrence upward to multiples of $2^{-30}$ at every step and uses the rounded child values. It checks $c_{d,u,j}\le\binom{k+1}j$ in all 315,450 comparisons from the indicated starts, and the following induction bound at $d=300$. For $d>300$ and positive ranks use the following bound without rounding.
+\[
+ c_{d,u,j}=\max_{u\le v\le7}\alpha_{v,j}\cb{2d-v+1}j,\quad
+ \alpha_{v,j}=\begin{cases}1&1\le j\le4,\\ \alpha_v&j\ge5,\end{cases}
+\]
+\[
+ (\alpha_v)_{v=1}^7=\tfrac1{100}(20,27,34,42,50,68,98).
+\]
+Normalize by $F=\binom{k+1}j$. Put $M=590\le k$, $x=j/k\le1/2+7/(2M)$, $q=1-x$, $H=R_0/F=1-j/(k+1)$. For $m_i=\min(7,u+i-1)>0$ and $j>1$,
+\begin{equation}\label{profb}
+ y_i/F\le\max_{m_i\le v\le7}\alpha_{v,j-1} x(q+1/M)^{v-u+1}.
+\end{equation}
+Indeed the first factor is at most $j/k$ and every decrease of the upper binomial index gives at most $1-(j-1)/k$. Otherwise $y_i=0$. Use $i=0,1$ for \eqref{prlast}. Also $y_i/F\le x$. For the actual weights,
+\begin{equation}\label{period}
+ \left|w_i/R_0-\frac{q^i}{1+q+q^2+q^3}\right|\le1/(k-1).
+\end{equation}
+For $j=1$ count residues. Otherwise $p_r=\binom{k-1-r}{j-1}/R_0$ for $r\ge0$ starts at $x$ and sums to one. The errors $e_r=p_{r+1}-qp_r$ sum to zero and, on the support, are $p_r(x-(j-1)/(k-1-r))\le p_r q/(k-1)$. Their total positive part is at most $q/(k-1)$. In the sum on one residue class the coefficients of these errors are $1,q,q^2,q^3$ divided by $1-q^4$, of range at most one. Comparing to $xq^r$ proves \eqref{period}.
+
+For $j\le5$, $x\le5/M$, $B/F\le4x$ and \eqref{period} gives $.23\le w_i/F\le.26$. Thus \eqref{prlo} is below $F$. At $j=5$, $z=.20F$ gives $L/F\ge.20-20/M>1.2/8$, family weights at least $.46F$ and class weights at most $(.26+5/M)F$, sufficient in \eqref{prhi}. Equation~\eqref{prlast} is below $.98F$.
+
+For $j\ge6$ cover $x$ by cells $[b,a]$ with $2000b$ a nonnegative integer and $a=b+1/2000$. Let $l=1-a$, $Q'=1-b$, $H_+=1-bM/(M+1)$. Use $l\le H\le H_+$ and
+\[
+ l\left(\frac{l^i}{\sum_{r=0}^3(Q')^r}-\frac1{M-1}\right)
+ \le w_i/F\le H_+\left(\frac{(Q')^i}{\sum_{r=0}^3l^r}+\frac1{M-1}\right).
+\]
+Use $a,Q'$ in \eqref{profb}. Cancel common loans before substitution in $B-X,B-Y$ and in each of the four affine alternatives in $B-\min(P,Q)-\min(R,S)$. In $B-2Y$ discard residual negative loan terms. Use $\epsilon\le5/64$ for $b<20/M$ and $\epsilon\le19/2^{20}$ otherwise. In \eqref{prlast} use $\binom{k-1}{j-1}/F=xH$. The 38,456 rational upper bounds computed this way by \code{profile.py} are all at most $\alpha_u$. Taking the envelope over $v$ completes the induction.
+\end{proof}
+
+\section{Replacing a tight head}\label{heads}
+
+The purpose of the next construction is to use many directions on a short prefix without having to solve each small tree on the entire support. A rank just below the end of the prefix still has a choice of allocations. It is important to keep it on the low side.
+
+\subsection{Balance at small supports}
+
+Let $b=3\cdot2^{s-1}$, $s\ge1$. In a tree of height $h$ a saturated $b$-row solution is balanced if for each choice of at least $s+1$ pure positions the $b$ labels are equally distributed over the first $s-1$ pure directions. We first prove the availability of such a solution for every majorized saturated vector on $b=3,6,12,24$ rows.
+
+For three labels use \kg{Theorem 1.3, p.~2} directly. No split into equal halves is required. For $h\le s$ use \kg{Theorem 1.1, p.~1}, with no position class to check. Otherwise induct on $h$. At $h\ge2s$ the alternating cut of \kg{Theorem 4.1} splits the pure groups equally. Saturation forces all three children to be saturated. Apply induction to the original size and the half size. For $s<h<2s$ the six finite cases below provide the same type of first cut.
+\[
+\begin{array}{c|rrrrrr}
+ (h,b)&(3,6)&(4,12)&(5,12)&(5,24)&(6,24)&(7,24)\\\hline
+ \#\text{ partitions}&1&2&2&4&4&1\\
+ \#\text{ cuts}&16&98&98&676&676&169\\
+ \#\text{ nodes}&1&20&53&24766&576&1
+\end{array}
+\]
+
+The half-sets are listed in \code{G} in \code{check_balanced.py}. On 24 rows the five- and seven-test lists restrict partitions from \kg{Appendices B.3 and A.3, pp.~26 and 22}, respectively. The first two six-test sets on 24 rows coincide with the restrictions of $J_3,J_4$ in the same Appendix A.3. We check all six cases directly. For a proposed half-set and its complement the cut \eqref{flow} with colour counts $u,v$ has capacity $H_{h-1}(u)+H_{h-1}(v)+H_{h-1}(u+v)$. This represents the two pure children on their own rows and a mixed child on all rows. Only the earliest $u,v$ rows in their colours need testing. To exclude inputs failing all partitions, enumerate ordered integer suffixes from the right. If $l$ rows of sum $M$ remain, each at least $z$, the next value is in
+\[
+       [\,\max(z,M-H_h(l-1)),\ \fl{M/l}\,].
+\]
+For each remaining cut let $U_i$ be the least concave majorant of the selected-row prefix counts on $0\le i\le l$, and put $T_i=\min(H_h(i),M-(l-i)z)$. As in Lemma~\ref{lchord}, the prefix demand is at most $\sum_{i=1}^l (U_i-U_{i-1})(T_i-T_{i-1})$. Add the known suffix contribution. Drop the cut if this bound is below capacity plus one. Stop the branch once one partition has no possible failure. The table gives the exhaustive counts. Thus some partition works and the three children receive integral demands.
+
+\pf{Completing with canonical rows}A solved saturated $b$-row head in any one tree can be extended to the next power of two by appending canonical rows without changing existing words. In fact let $2^u\le b<2^{u+1}$. If $h\le u$ append zeros. For $u=0$ the first label uses one word on every pure-position set. Give the new label one word on every nonempty set, opposite at the first pure answer and internally consistent thereafter. Otherwise inspect the first question. Assign rows with no pure part arbitrarily to obtain counts $b_0+b_2=b$. By concavity and linear interpolation,
+\[
+ H_h(b)\le H_{h-1}(b)+H_{h-1}(b_0)+H_{h-1}(b_2)
+          \le H_{h-1}(b)+2H_{h-1}(b/2)=H_h(b).
+\]
+The strict bends at $2^{u-1},2^u$ imply $2^{u-1}\le b_i\le2^u$. All three children are saturated. By induction on height extend the mixed child to $2^{u+1}$ rows and each pure child to $2^u$, using disjoint new pure labels. The two widths per new label sum to the required width by Pascal's identity.
+
+For $n=2^{d+1}\le32$ this solves the designated-head requirement. Under saturation and tightness at $3n/4$, every remaining row must equal the final canonical width by applying \eqref{maj} to the head plus one row. Solve the head separately and extend it. Without a designated head, the single-tree starts at $d\le4$ follow from \kg{Theorems 1.1 and 1.3}, in particular 16 rows at six and seven tests and 32 at eight and nine. For $n\ge64$ and $h\le5$ the balance condition is empty. These are also the terminals in Section~\ref{loans}.
+
+\subsection{Exchanging words and restoring columns}\label{swap}
+
+\begin{lemma}\label{replacehead}
+At $b=3\cdot2^{s-1}$ a tight balanced head may be replaced by any other balanced solution of the same size and height, preserving the head's set of words and every word of the remaining labels.
+\end{lemma}
+\begin{proof}
+In either head all classes with at most $s$ pure positions are exhausted. For at least $s+1$ positions each label occurs exactly once. As long as the initial pure positions can be extended to $s+1$, the label's directions there do not depend on the choice of later positions, by the first-difference criterion. In the two solutions the first $s-1$ pure answers split equally, leaving three labels per extendible history. For the next two specified pure positions the split is $1+2$, then $1+0$ and $1+1$ up to swaps, since the final cells hold at most one. At each such node interchange the two pure children of the new solution if needed, moving their descendants and retaining the mixed child. This aligns the occupied histories through the $(s+1)$st pure answer. At each aligned history use the old suffixes for the single new label. There is exactly one suffix for every later pure-position set, so no new length changes. Earlier swaps preserve compatibility and each suffix family is compatible. The classes of smaller rank still occupy all words. For $s=1$ start directly with three labels.
+\end{proof}
+
+At a parent of parameter $d$, fix $4\le s<d-1$, $m=s+1$, $b=3\cdot2^{s-1}$ and $c_*=2b$. For each letter there is a sufficient main group on each colour of $n/2$ labels with its own direction table. There may also be auxiliary groups of that letter. Each auxiliary group has its own table on $[c_*]$ and uses the letter's table outside. Let $h$ be the greatest auxiliary height of that letter. Use the following columns at the parent.
+\begin{itemize}
+\item $1\le j\le m$. Use full main columns. Restrict auxiliary columns to $[c_*]$, with their own directions.
+\item $m<j\le d$. Use the letter's direction. Fill $[c_*]$ on the entire auxiliary weight plus $z_j=C(h,j-1)$ from the main weight. The remaining main part is unrestricted. With no auxiliary set $z_j=0$. The inequality $z_j\le W_j^{\rm main}$ is checked for each letter.
+\end{itemize}
+These rules preserve the canonical assignment since $2^m<c_*<2^{m+1}$. The full ranks and the terminals follow Section~\ref{ind}.
+
+\begin{prop}\label{headrule}
+These columns are sufficient certificates for the parent if $s=4$ or every auxiliary group contains a tree of height at least $2s$, assuming the smaller single-tree results and balance in the main groups.
+\end{prop}
+\begin{proof}
+Fix a real allocation. Work at a single letter and one common colour on $n/2$ labels. First construct the old auxiliary trees on this colour. In child ranks $r>s$ use the combined forced columns, including the loan from the main group. In ranks $r\le s$ introduce temporary free columns entirely in the first $b$ rows, of weights $C(h,r)$, and place all the low canonical mass of the actual auxiliary trees there as well. These low columns can simply use canonical prefixes. At $r>s$ the first $b$ rows are full. We have a saturated real demand, tight on the old head.
+
+Apply the addition rule \eqref{C} to this collection with these free weights. It works even when just one auxiliary tree is present. In successive additions the previous collection, including its temporary columns, is restored in reverse order. Its rank weights are at least the same $C(h,r)$, so a single loan of the maximum height suffices. The nested tight heads may always be sorted first. Each designated tight head of even size splits equally at a first pure answer, and the sum of its individual upper bounds is attained. The recursion \eqref{C} continues to height zero or trivial support, so the old head keeps splitting until its size is three whenever the required positions exist. We have used no early terminal with an unproved smaller head condition.
+
+In the returned actual integer columns the sum of the separate head maxima is exactly the canonical head bound of the actual trees. Indeed the real vector is tight, including the temporary columns. A greater sum for the actual columns would let us fill each column integrally, maximizing its head independently, contradicting the necessary bound for the resulting realizable integer input. Thus each maximum is attained. Remove the old head from these columns, subtracting its integral maxima. Any integral tail filling can later be completed by putting the maxima back. The temporary low columns disappear entirely. The high temporary columns are full on the old head and keep their allocated tail. Restore these to the main group, retaining their forced prefix, and merge as required. This construction also proves tightness on every real component before any discarded head is replaced.
+
+For the new head take the independently directed low columns, including $r=s$, together with the fixed high values per row of the actual auxiliary trees. Changing the direction inside $[c_*]$ leaves these values unchanged because the two trees of each pair have equal height. The new head on each colour satisfies its saturated bound on $b$ rows. All remaining columns now have integer data. Route the original integer demands once. For each resulting new head, when $s=4$ split by free columns among the trees and use the 24-row result. When $s>4$, pad to $2^{s+1}$ with the final canonical width. The inequalities persist because the added widths are constant on that band and no larger than any old row. Use a tree of height at least $2s$ by the smaller parameter $s$ and Section~\ref{ind}. Add trees below $2s$ by Lemma~\ref{free}, and combine any other tall trees separately. The designated $b$ rows are tight, so removing padding gives balance in each tree.
+
+Complete each old head and use Lemma~\ref{replacehead} tree by tree. A designated larger head contains the whole short prefix in each colour. Restoring the old head preserves its total, because old and new short heads have the same size and canonical mass in every tree. Thus the old larger head was tight too, and the paired recursion balanced it. Replacement preserves its entire word set. On each required position set every large-head label occurs once, so the directional counts are unchanged. This proves the strengthened assertion.
+\end{proof}
+
+\section{Finite induction through parameter 27}\label{finite}
+\subsection{Exact verification in blocks}\label{blocks}
+
+A term $(j,g,w,l,r)$ uses direction bit $g$, forces rows $1,\ldots,l$ full, is variable on $(l,r]$ and zero later. Both limits are even and $0\le l\le2^j\le r\le n$. For an active cut on $(a,b]$, the forced column retains $w(l-a)_+$. Each moving colour retains $w$ times
+\[
+  \ce{\frac{2^j-\max(a,l)}2}
+ -\mathrm{1}_{\{a\ge l,\ a\ {\rm odd},\ \text{row }a\text{ has this colour}\}}.
+\]
+Group interval rows by the same window region and projected direction bits on active terms. Their counts are $x_i$. For the test let $\ell=b-a$, $D$ the numerator of \eqref{need}, $m_c$ the remaining column supplies, $u_{ic}$ the unit cell bounds. Multiply the network by $\ell$. Its source, internal and sink capacities are respectively
+\[
+                     x_iD,\qquad x_i u_{ic}\ell,\qquad m_c\ell .
+\]
+Both end totals are $\ell D$. A solution expands by equal division among identical rows. For smallest and largest active ranks $i\le j$, $a$ ranges from $2^{i-1}$ to $2^i-1$ (from zero for $i=1$), and $b$ from $2^j+1$ to $2^{j+1}$. Summing these rectangle sizes gives $(n^2-4)/3$ intervals with a positive active rank.
+
+Partition both coordinates further at window boundaries, changes of period and residues in the period of the row word. On each product of progressions the adjacency is fixed and the factors $x_i,D,\ell,m_c$ are affine. For corners $P,Q$ replace each product $fg$ by $f(P)g(Q)+f(Q)g(P)$. Both totals become $\ell(P)D(Q)+\ell(Q)D(P)$. If all these networks have full flow (at most ten per rectangle), so does the original one throughout. Indeed for convex coefficients $\lambda_P$ expressing an interior point, sum the flows over ordered pairs with weights $\lambda_P\lambda_Q/2$. If a mixed test fails, bisect until the subtests pass or individual intervals are reached. The unrestricted even-even shortcut is used only on full columns.
+
+\subsection{Data and dependency order}\label{seeds}
+
+The finite tables in the accompanying \code{verification/data} directory are part of the proof. A record gives $d$, actual parent heights \code{T} and lists \code{groups} of child heights, augmented by \code{aux} where present. Multiset equality with the union of $0,\ldots,h-1$ over the parents is checked. In \code{mask} the $i$th integer gives the directions of row $2i-1$ from least significant bit up in group order, main groups first. Bits 0 and 1 mean answers 0 and 2. Row $2i$ is opposite. For \code{runs} concatenate segments $[a,w]$, each the first $a$ masks of the periodic repetition of the list $w$. All tests use the same directions for all ranks of a record.
+
+\pf{Ten tests}The two starting records are constants in \code{ten.py}. At 32 rows prove $(7,6)$ with groups $(6,1,0),(5,3,2),(5,3),(4,2,1),(4,0)$ on 16 per colour. At 64 rows prove $(10)$ with $(9),(8),(7,6),(5),(4),(3,2,1,0)$. The remaining calls are the cited small cases. Here the primary verifier even checks each rank separately. For any subset of colour columns let $z_i$ be their total cell cap on row $i$. At $h=2^j$ and $1\le R\le h,\ 1\le t\le n-h$ it checks
+\[
+ \sum_{i=h-R+1}^h\min(tW_j,(R+t)z_i)\ \ge\
+ \sum_{i=h+1}^{h+t}\pos{(R+t)z_i-tW_j}.
+\]
+Indeed the selected columns must place $\sum_{i=h-R+1}^h z_i$ in the averaged interval. Each row can accept the smaller of $z_i$ and $RW_j/(R+t)$. The corresponding cut, using the complementary subset of columns, gives the display. Enumerating all subsets therefore covers every cut.
+
+\pf{Parameters 6 to 8}In \code{twelve.json} and \code{fourteen.json} the five and six records end in $(12)$ and $(14)$ respectively. Each group is decomposed into earlier sufficient multisets at parameter $d-1$ and single heights at most five. The checker removes whole multisets recursively and tests \eqref{need} by direct integer flows. Record the odd successor whenever a diagonal $(2d)$ is proved. For \code{sixteen.json} first prove $(2d-1,2d-2)$ at $d=5,6,7$ in order, then $(16)$ at $d=8$. At $q=d-1$ the available seeds are $(2q+1),(2q),(2q-1,2q-2)$, starting with $(7,6)$. For every group not entirely of heights at most five, check the seed inclusion, the $31/80$ comparisons and that all remaining heights are below $2q$. Use Lemma~\ref{free} and the interval test.
+
+\pf{Parameters 9 to 11}The 46 records in \code{base11.json} include auxiliary assertions at smaller parameters. In order, require each nonempty \code{anchors} entry to have been proved at $q=d-1$ and to be contained with multiplicities in its group. For residual maximum $k>5$ require $k<2q$ and compare the anchor weights with $c(q,j,k)$ for $1\le j\le q$. Empty anchors cover only heights at most five. The 751 comparisons and 39,920,920 intervals pass. In particular $\seq D$ at 10 uses child gap lists $(1,5,5),(2,3),(3,4,4)$, and at 11 uses $(1,5,5),(2,4),(3,3)$. There is no assumption of $\seq D$ at 9. All five states and the odd tree are now available at 11.
+
+\pf{Parameters 12 to 27}Each level of \code{window27.jsonl} gives the five states once. Each letter of \code{names} specifies the previous level's seed from \eqref{states}, with A denoting $\seq A_*$. Check the remaining heights as for the preceding range. The zero-based \code{donor} is the common letter for all auxiliary groups. The per-colour \code{head} is $b$ between 24 and 768. Verify $b=3\cdot2^{s-1}$, $4\le s<q$, the auxiliary height condition and each loan \eqref{C}. Apply Proposition~\ref{headrule}. The 80 records cover 160,127,986,713,668,160 positive-active intervals, including both-even endpoints. The primary verifier uses 1,985,864 direct and 1,647,736 mixed tests with 526 subdivisions. This completes the finite induction.
+
+\section{A fixed recursion for every larger parameter}\label{recursion}
+
+Assume $K=2d\ge56$ is even and the preceding induction assertions hold at smaller parameters. Put $q=d-1$. Number a pair of height $h$ by $\ell=K-1-h$. A parent gap $u$ gives one pair in each slot $\ell=u,\ldots,K-1$. Thus child gaps are $\ell-1$. The following table assigns letters to the pairs, reading from slot zero. A dash is empty, two letters in a slot denote two pairs. The middle column lists the child states to retain, in letter order $A,B,C,D$. The letters are direction names, distinct from state names.
+\[
+\begin{array}{c|c|l}
+ \seq R & \seq A_*,\seq R,\seq X,\seq D & \letters{A B C D C D B D B D}\\
+ \seq X & \seq R,\seq X,\seq D & \letters{- A B BC BC CC AC AB AB AB AB CC CC}\\
+ \seq T & \seq R,\seq X,\seq D & \letters{- A B C BB BC BB CC AC CC AA AA AA}\\
+ \seq D & \seq D,\seq T,\seq G & \letters{- - B A CC AB AA BC BC BB AB CC CC}\\
+ \seq G & \seq D,\seq D,\seq G & \letters{- - - AB CC AB BC AB CC AC BB AB BC}
+\end{array}
+\]
+Repeat \letters{B D C B C C D B D C} after the first row and \letters{BA CB AC BA CB} after each of the others, through slot $K-1$. We call $\seq R$ the root. Auxiliary groups will be removed only from slots $\ell\ge13$. Direct inspection shows that each main group retains its indicated seed, with all other trees strictly shorter than the seed maximum. The root's first letter contains just the odd tree. Otherwise the maximum is between $2q-3$ and $2q$. Proposition~\ref{extension} applies at $q\ge27$ with $1\le u\le4$. Thus all main groups are sufficient, with balance.
+
+\subsection{Weights of the letters}\label{letters}
+
+At positive rank $j\le d$, add $\binom{K-1-\ell}{j-1}$ per occurrence and divide by $W_j=\sum_u\binom{K-u}j$ over the parent gaps. Let $a,b,c,e$ denote the resulting shares of $A,B,C,D$ before subdivision, taking $e=0$ off the root, and let $x=j/K$. We use the following bounds.
+\begin{itemize}
+\item Off the root $a\ge.260,\ b\ge.345,\ c\ge.135$, all three at most $.490$. At $x\le1/4$, $c\ge.256$. Set $j_0=\fl{K/4}+1$.
+\item At the root $a=x,\ c\ge.135$ and $.350\le a+c\le.661$. The ranks with $a+c\ge1/2$ form a nonempty suffix starting at $j_0$, with $.26K\le j_0\le.28K+1$. There $c\ge.14$ and $.339\le b+e\le.500$. Before it, $\max(a,b,c,e)\le.46$ and $\min(b,e)+\min(a,c)\ge.28$.
+\end{itemize}
+
+Here are the uniform checks, also used for narrower transition bounds in Appendix~\ref{joint}. For $56\le K<128$ inspect 1,638 pairs $(K,j)$ directly. For $K\ge128$ let $z=1/K$. On $0\le x\le1/2,\ 0\le z\le1/128$ enclose
+\[
+ U_\ell=\frac{\binom{K-\ell}j}{\binom Kj},\quad
+ v_\ell=\frac{\binom{K-1-\ell}{j-1}}{\binom Kj},\quad
+ U_0=1,\quad v_\ell=\frac{xU_\ell}{1-\ell z},\quad U_{\ell+1}=U_\ell-v_\ell .
+\]
+For a letter of multiplicities $n_\ell$ divide $\sum n_\ell v_\ell$ by $\sum_u U_u$. Use the recurrence only through $L=52$. From there $n_\ell$ has period ten. Put $\mu=\sum_{i=0}^9n_{L+i}$. If $m',M'$ are the minimum and maximum prefix sums of $10n_\ell-\mu$ in this period including zero, summation by parts gives
+\[
+ \mu U_L+m'v_L\le10\sum_{\ell\ge L}n_\ell v_\ell\le\mu U_L+M'v_L .
+\]
+Indeed $v_\ell$ is nonincreasing, extended by zeros, and its tail sums to $U_L$. For the root on $.26\le x\le.28$, the forward difference in $j$ satisfies $(K-j)\Delta U_\ell=-\ell U_\ell$ and $(K-j)\Delta v_\ell=U_\ell-(\ell+1)v_\ell$. Tail differences are nonpositive. The sum of $U_\ell-(\ell+1)v_\ell$ on the first $L$ slots assigned to $A,C$ exceeds $LU_L$, bounding even the loss of the whole tail. This proves strict increase in the transition range. Below $.26$ the sum is below $1/2$ and above $.28$ it is at least $1/2$.
+
+Use integer endpoints in units $2^{-60}$ with rounding outwards. Multiply nonnegative endpoints in the same order, divide in opposite order, and use the opposite endpoint for subtracted terms. Check every branch consistent with a rectangle, bisecting when necessary. The checks in \code{weights.py} and \code{letter_floor.py} terminate on 2,081 and 11 rectangles respectively, the latter for the uniform root $C$ floor.
+
+\subsection{Direction tables and numerical requirements}\label{rules}
+
+Let band $j$ mean rows $(2^{j-1},2^j]$. We specify a prefix parameter $J\ge10$, a head parameter $m=s+1$ and a marked part of one letter, with
+\[
+                   J+5\le j_0\le m-2,\qquad m<d,\qquad c_*=3\cdot2^{m-1}.
+\]
+Through band $j_0$ use the signs of Section~\ref{signs}, with the low-prefix choices below. Here is the basic assignment.
+\[
+\begin{array}{c|cc|c|c}
+ &X&Y&\text{reversed on exceptional blocks}&\text{letter with mark}\\\hline
+ \seq R&B,D&A,C&A,D&C\\
+ \text{other}&A,C&B&C&B
+\end{array}
+\]
+On $\KK_h$ the marked part reverses once more if $h<j_0$ and $j_0-h$ is odd. All other extra reversals stop at $\KK_{J+1}$. A global change of sign of any whole table simply renames its colours. We refer to these early bands as S. In the following bands O, starting at $j_0+1$, only $C$ alternates by pair within a band. At entry to each O band reverse $A,C$ between the preceding last odd sign and the new first odd sign. The mark follows its own letter there. At the root $B,D$ are identical up to colour naming throughout O. These prescriptions specify one table for each group, kept fixed for all intervals.
+
+Form the columns of Proposition~\ref{headrule}. Let $L_j$ denote all restricted weight, namely all auxiliary weight and, only at $j>m$, the loans \eqref{C}. Below we establish the following numerical conditions.
+\begin{enumerate}
+\item Every loan is available. At $m-1\le j\le m+2$ the restricted weight of each letter in O is at most $1/128$ of its own weight. At the root this test uses $B,D$ \emph{combined}, comparing their total restriction with $(b+e)W_j/128$. For $j\ge j_0$, $4/5\le W_j/W_{j-1}\le3$.
+\item For $J\le j<j_0$ the mark and the unmodified main part of its letter each have share at least $(j-1)/2^j$. At a root reversal by the mark of share $\delta_j$ we require $\min(a+\delta_j,c-\delta_j)+\min(b,e)\ge1/4$ when no other extra reversals apply. For $j_0-1\le j\le j_0+1$ the mark has share in $[2/2^j,1/32]$.
+\item For $J<r\le d$, $t=2^r$, set $\Lambda_j=0$ if $r<m$ and $\Lambda_j=L_j$ otherwise. Require
+\begin{equation}\label{bulk}
+ .68\,\frac{t/4-2}{2t+2}(.135 W_{r-1}-\Lambda_{r-1})
+ \ \ge\ \frac{\sum_{j=1}^r W_j}{3t/4-3}+\sum_{j=1}^r\Lambda_j .
+\end{equation}
+\end{enumerate}
+
+\section{Exhaustion of the averaged intervals}\label{exhaust}
+
+Write the interval as $(a,b]$ again, reserving letter shares for the corresponding discussion. Let $r$ be the largest positive active rank, $t=2^r$, so $t<b\le2t$. If there is no such rank, Section~\ref{chord} applies directly. We now show how the requirements of Section~\ref{rules} give all the cuts. The remaining numerical proofs are in Section~\ref{range} and Appendices~\ref{large} and \ref{joint}.
+
+\subsection{Long intervals}\label{long}
+
+Use this case for $r>J$ when either at least three positive ranks are active, or exactly two are active with $r<j_0$ and at least one of $a\le t/4+1$, $b\ge2t-1$. Let $\ell=b-a$, so $3t/4-1\le\ell\le2t$. For a chosen set of $m'$ interval rows write $u=\min(m',\ell-m')$.
+
+At cut $2^j$ put $h=2^j-a$, $i=\min(h,\ell-h)$, $\beta=h/\ell$. For one full direction of unit weight let a colour have $N$ interval rows, residual supply $v$ and $z$ chosen rows. Its prefix counts are $x/2+\epsilon_x$ with $|\epsilon_x|\le1/2$, giving $v=h/2-\epsilon_a$, $N=\ell/2+\epsilon_b-\epsilon_a$. Hence $|v-\beta N|\le1/2$ and $\min(v,N-v)\ge(i-1)/2$. Comparing $z$ with $v$ gives
+\[
+ \min(z,v)\ge (v/N)z+\min(v,N-v)\min(z,N-z)/N .
+\]
+Over both colours the first term loses at most $u/(\ell-2)$ from $\beta m'$, using either the selected or the omitted rows since both full totals equal $h$. The second gives at least $(i-1)/(\ell+2)$ times the sum of the minority counts in the two colours. For a restricted column just use its canonical allocation, losing at most $u$ per unit. When the interval does not strictly cross $c_*$ there is no restriction on its active allocations. Charging as in \eqref{bulk} is conservative.
+
+For two directions, let $N_{=}$ and $N_{\ne}$ be the counts of equal and different colours on the interval, and put $\kappa=2\min(N_{=},N_{\ne})/\ell$. In each colour mark the majority status, chosen or omitted. If a direction gives the same majority twice, it contributes at least $u$ minority rows. Otherwise the majority marks of the two directions disagree on at least $\kappa\ell/2$ rows, each counted as a minority somewhere. The two directions thus give at least $\kappa u$ minority counts together.
+
+When $a\le t/4+1$ use rank $r-1$, where $i\ge t/4-1$. This includes every case with three or more active ranks. Otherwise use rank $r$, where $i\ge t/2$, $r<j_0$ and there is no charge for restrictions. Here $W_r/W_{r-1}\ge4/5$ by the single-tree ratios $(K-v-r+1)/r$ for gaps $v\le4$. At either chosen rank compare $B$ (at the root $B,D$ together) against $C$. Each side has at least $.135$ of the rank, before deducting the restrictions. Between any two tables on opposite sides the relative sign alternates by pair within a band except possibly at its first and last pairs. On a partial band this gives absolute imbalance at most $2+8=10$ rows. There are at most three such bands after $t/4$. This part has the specified formula even for the first applicable $r=J+1$ by the prefix agreement below. Charge every earlier row adversely. Thus
+\[
+           \kappa\ge1-\frac{30+(t/4-a)_+}{b-a}\ge.68\qquad(t\ge2048).
+\]
+Match portions of equal weight across the two sides up to the smaller total, deducting $\Lambda_j$ from each lower bound. No portion is used twice. In the second case $(t/2-1)(4/5)\ge t/4-2$. Thus the gain is at least $u$ times the left side of \eqref{bulk}. The right side times $u$ covers all losses. This proves the interval cuts.
+
+\subsection{The remaining intervals}
+
+If $r\le J$, $b\le2^{J+1}<c_*$. Section~\ref{range} verifies these intervals directly or by Lemmas~\ref{type} and \ref{four}. For $J<r<j_0$ outside Section~\ref{long} there are one or two active cuts. For a single cut only the adjacent exceptional blocks besides its own can be met. For two cuts the endpoints satisfy
+\[
+                        a\ge t/4+2,\qquad b\le2t-2 .
+\]
+The last row of $\KK_{r-2}$ is $t/4+2$, and the first of $\KK_{r+1}$ is $2t-1$. Thus neither can be single after prefix completion and tail deletion. For each active rank $j$ only distances to adjacent exceptional blocks need be considered. At $r=11,J=10$ the earliest potentially relevant pair for the one-cut case is pair 513, and in the two-cut case every pair through 257 is already full. Agreement from pair 257 therefore suffices.
+
+Apply Lemma~\ref{four} locally. In the basic table $X\ge1/2$, $1/3\le Y\le1/2$ and the split bounds follow from Section~\ref{letters}. Off the root the mark only splits $Y$. At the root the possible decrease of the sum of the smaller classes is checked in Section~\ref{rules}. On adjacent blocks the mark and the main part of its letter have opposite relative changes, so both agreement and disagreement weights meet the distance bound. When other extra reversals are present use the explicit split check below and its distance check within the modified blocks. Unobserved pairs can be extended as at the beginning of Section~\ref{signs}.
+
+For $r\ge j_0$ with at most two active ranks, the bands are SO, SOO, SSO or entirely O. The first three cannot strictly cross $c_*$ because $j_0\le m-2$. The bound $j_0\ge J+5$ excludes all early modifications. In O, writing $t'$ for the smallest active cut, an interior truncation is at $3t'/4$ or $3t'/2$, with $3t'$ also possible for two cuts. Appendix~\ref{joint} proves exactly these tests. This exhausts the possibilities without changing a direction table between intervals.
+
+\section{Choosing the auxiliary groups}\label{range}
+
+For even $56\le K\le1022$ the exact checks are in \code{transition.py} and \code{letter_floor.py}. In both ranges below let $p$ be the first auxiliary slot and take all pairs from that slot onward as auxiliary. There are no removed seed entries. For a letter with nonempty auxiliary list let $h$ be its largest auxiliary height. With $v$ parent trees, the exact restricted weight is
+\[
+ L_j=v\cb{K-p}j+\mathrm{1}_{j>m}\sum_{\text{nonempty letters}} C(h,j-1).
+\]
+For $j>m$ check at the root $L_j\le\binom{K-4}{j-1}$ and elsewhere $L_j\le.135W_j$. Each donor at the root contains one of slots 1, 2, 3. Elsewhere use the letter floors. Thus paying even the whole restriction out of any donor's total would suffice. The separate $1/128$ checks are on the letters in O, after the stated merger. Verify \eqref{bulk}, the ratio, mark, split, head and separation tests in Section~\ref{rules}. For the mark split one may omit the extra comparison when $\delta_j\le.03$ by the $.28$ bound. The independent computation checks the individual balances directly.
+
+\pf{Even $56\le K\le178$}Set $J=10$. For each state use the fields \code{p}, \code{cut}, \code{extra}, \code{runs} of \code{low10.jsonl} for $p,m$, the number of groups per nonempty auxiliary list, and the prefix word. Distribute each list in descending height cyclically to its one or two groups, verifying a height $\ge2m-2$ in each. The entire auxiliary list of the marked letter is marked. Bits represent main groups first, then auxiliary groups in letter order. The checker expands the first $2^{10}$ pairs. On pairs 257 through 1024 the masks agree with the S formula up to one fixed bitwise exclusive-or mask. Extend with that same colour naming. The full tests of Section~\ref{blocks} on the first 2,048 rows for $j\le10$ pass for $62\cdot5=310$ records. They cover 325,058,250 intervals plus 108,352,750 even-even intervals.
+
+\pf{Even $180\le K\le1022$}Put $J=\ce{\log_2 K}+3$, $m=\ce{K/3}$ and $p=16$ at the root, $19$ elsewhere. Mark the first auxiliary pair of the indicated letter as its own group. In each remaining nonempty list let $v'$ be the smaller of 15 and the number of heights at least $2m-2$. Check $v'>0$ and distribute cyclically to $v'$ groups in descending order. For each letter take the first $v'$ hexadecimal digits of its 15-digit field in one common row of the following array. The first passing row is used.
+\begin{center}\small
+\begin{tabular}{cccc}
+ $A$&$B$&$C$&$D$\\
+ \texttt{123456789abcdef}&\texttt{123456789abcdef}&\texttt{123456789abcdef}&\texttt{123456789abcdef}\\
+ \texttt{891e276ac43dbf5}&\texttt{846b92feda3715c}&\texttt{21eabfc798465d3}&\texttt{d1c27f43985bae6}
+\end{tabular}
+\end{center}
+
+A group with digit $z$ multiplies its sign on $\KK_h$ by $(-1)^{\langle z,h\rangle}$ for $1\le h\le J+1$, using the binary dot product modulo two. Write $Z_h$ for the bit mask of all reversals on that block including basic and marked ones, $Z_0=0$, and $Y_*$ for the mask of family $Y$. For a bit mask $v$ write $D_j(v)$ for the smaller of its weight and its complement's weight at rank $j$. Test both $D_j(Z_h\oplus Z_i)$ and $D_j(Z_h\oplus Z_i\oplus Y_*)$ to cover either parity. For $j\le4$ require these to be at least $W_j/3$ for $0\le i<h\le J+1$. Within one double block disagreement has weight $X$, and the ordinary parity types have distance $Y$, using shares in $[1/3,2/3]$ and $X\ge1/2$. Reverse pair 1 across all tables if necessary so its disagreement with pair 2 at rank one has weight at least $W_1/2$. This gives Lemma~\ref{type}.
+
+For $5\le j\le J+1$ check the split in \eqref{fourineq} at $Z_j$ and require both distances to each other block $1\le i\le J+1$ to be at least $W_j(j-1)/2^j$. For comparison to a later adjacent block the mark and its main letter still suffice. The two table rows work for 2,017 and 93 states respectively. Across the two ranges the computations check 622,690 instances of \eqref{bulk} and 307,092 rank locations for the mark conditions.
+
+\pf{Completion of the proof}For all even $K\ge1024$ Appendix~\ref{large} verifies the same hypotheses with explicit choices. Appendix~\ref{joint} covers the remaining short intervals uniformly for all $K\ge56$. Hence by Lemma~\ref{lchord} every ordered saturated input is accepted. Proposition~\ref{headrule} gives an integral strategy preserving balance. Each of the five calls uses only lower support parameters or cited terminals. Starting at Section~\ref{finite}, this proves all five assertions by induction. Section~\ref{ind} supplies the odd budgets, and filling and restriction in Section~\ref{allocation} remove the saturation hypothesis. The upper bound in Section~\ref{problem} now proves Theorem~\ref{main}.\qed
+\appendix
+
+\section{Uniform estimates from 1024 onward}\label{large}
+
+Let $K\ge1024$ be even. Choose
+\[
+ l=\ce{\log_2 K},\quad J=l+3,\quad P=4l+3,\quad M=P+5,\quad m=\ce{K/3}.
+\]
+Then $J+5\le j_0\le m-2$ by $K/4\le j_0\le.28K+1$. Take as the mark one occurrence of the indicated letter in its first slot $p\ge P$. The periods in Section~\ref{recursion} give $P\le p<M$. All other slots before $M$ stay in the main groups. Use all later pairs as auxiliary, numbering them separately for each letter by $r=0,1,\ldots$ in descending height order, breaking ties arbitrarily. For $1\le h\le J+1$ multiply the basic sign on $\KK_h$ by $(-1)^{\langle r,\tau_h\rangle}$ where $\tau_1,\tau_2,\tau_3=4,8,12$ and the remaining $\tau_h$ are the positive integers not divisible by four in increasing order. Use the same possible reversal of pair 1 as in Section~\ref{range}.
+
+Let $N$ be the smallest power of two strictly greater than all the indices $\tau_h$ used. Then $N=16$ for $l=10,11$, $N=32$ for $l=12$ and $N\le8(l+1)/3$ thereafter by counting the allowed indices. Group each letter by $r\bmod N$, with the mark in its own separate group. From slot $M$ to $K-1-2s$ there are $K-2s-M\ge K/3-M\ge10\ce{N/3}$ slots. The last inequality follows by substitution at $l=10,11,12$, and then from $K>2^{l-1}$ with linear growth of the bound on $N$. Each letter occurring in this tail has at least three occurrences per ten slots. Thus every group contains a tree of height at least $2s$, including the earlier mark.
+
+\subsection{Low ranks and separation of the mark}
+
+Normalize by $W_j$. For $j\le J+1=l+4$ a single occurrence has weight at most $\omega=\binom{K-1}{j-1}/W_j\le j/K\le.015$. Indeed off the root $2\binom{K-4}j\ge\binom Kj$ by $(1-j/(K-3))^4>1/2$. The total share $F$ from slot $M$ onward satisfies
+\[
+ F\ge\frac{\binom{K-M}j}{\binom Kj}\ge\left(1-\frac M{K-j+1}\right)^j>.45,
+                \qquad F>.81\quad(j\le4).
+\]
+For $l=10,11$ use $K\ge1024$, $M\le52$ and $j\le15$. Thereafter Bernoulli's inequality bounds the loss by $(4l+8)(l+4)/(2^{l-1}-l-3)$, decreasing from $l=12$, with $l+4$ replaced by 4 for the second estimate.
+
+For a nonzero binary index $v$, the two halves of each aligned block of $2^{1+\nu_2(v)}$ successive values of $(-1)^{\langle r,v\rangle}$ cancel in pairs. Partial summation bounds the signed weight by $2^{\nu_2(v)}$ times the first weight. There are at most three tail letters, with first weights at most $Fj/(K-M)$ each. Thus for two different exceptional blocks, or one exceptional and one ordinary index, the absolute imbalance of the tail is at most
+\[
+              F\varepsilon,\qquad \varepsilon=\frac{3Nj}{2(K-M)}<.40,
+                        \qquad \varepsilon<.10\quad(j\le4).
+\]
+Use $N=16,K-M\ge972,j\le15$ through $l=11$, then $32,1992,16$ at $l=12$. For $l\ge13$ use the decreasing bound $4(l+1)(l+4)/(2^{l-1}-4l-8)$, again substituting 4 for $l+4$ for small ranks. Thus the distance is at least $F(1-\varepsilon)/2$, greater than $1/3$ for $j\le4$ and greater than $1/8\ge(j-1)/2^j$ for $j\ge5$ in this range. Within a double block and between the two ordinary parity types the family shares suffice as in Section~\ref{range}.
+
+For $5\le j\le J+1$ let $D_X,D_Y$ be the absolute differences between the two bit classes in each family at $\KK_j$. For the initial slots count the mark first without its extra reversal. The following are maxima over all slot prefixes, including the empty one. Here letters count occurrences and $n'$ is their total.
+\[
+\begin{array}{c|rrr}
+       &A-C&C-A&10B-4n'\\\hline
+ \seq X&1&3&6\\ \seq T&2&5&24\\ \seq D&2&3&6\\ \seq G&1&2&4
+\end{array}
+\]
+At the root the maxima of $B-D,D-B,10(C-A)-4n',10(A-C)-4n'$ are $1,1,0,6$. Count through one tail period, since each further period changes each expression by a nonpositive amount. Partial summation gives initial differences at most $5\omega$ and $.4(1-F)+2.4\omega$. The mark adds at most $2\omega$ to the latter. Since $2^{\nu_2(\tau_j)}\le2$, the tail contributes at most $4\omega$ and $2\omega$ respectively. Consequently
+\[
+       D_X\le9\omega<1/3,\qquad D_X+D_Y\le.4(1-F)+15.4\omega<1/2 .
+\]
+Thus each class is at most $1/2$ since $X\le2/3$, $Y\le1/2$. The two smaller classes sum to $(1-D_X-D_Y)/2\ge1/4$.
+
+For $J\le j\le j_0+1$ put $v_j=\binom{K-1-p}{j-1}$. The first main occurrence of the same letter weighs at least as much. Since $W_j\ge\binom{K-4}j$,
+\[
+ \delta_j=\frac{v_j}{W_j}\le\frac j{K-4}\left(1-\frac{j-1}{K-5}\right)^{p-4}
+ \le\frac1{p-3}+\frac1{K-4}<.03 ,
+\]
+using $\max_{0\le z\le1}z(1-z)^a\le1/(a+1)$. This leaves at least $.25$ in the root split. At the other end,
+\[
+ \frac{v_J}{\binom KJ}\ge\frac JK\left(1-\frac{J-1}{K-p}\right)^p
+                  \ge\frac{.30J}{K}.
+\]
+Indeed $p\le4l+7$ and $p(J-1)/(K-p)<.70$ by $p\le51,J-1\le13,K\ge1024$ for $l=10,11$, then by $K\ge2^{l-1}$. Successive ratios of $2^jv_j/(j\binom Kj)$ equal $2(K-p-j)/(K-j)\ge1$ since $2p+j\le K$. Hence $\delta_j\ge j/2^j$ by $W_j\le2\binom Kj$ and $2^J\ge8K$. This covers both mark tests.
+
+\subsection{Cost of the restrictions}
+
+Write $N_0=K-P$, $H=K-4$, $a=H-N_0=4l-1$, $Q_j=\sum_{i=0}^j\binom{N_0}i$, $D_r=\sum_{j=0}^rQ_j$. There are at most three loans at any high rank. Each is at most $Q_{j-1}$ by \eqref{A}, since auxiliary heights are at most $N_0-1$. The auxiliary weight itself is at most $2\binom{N_0}j$. Thus $L_j\le3Q_j$, $\sum_{j\le r}L_j\le3D_r$.
+
+For $m-1\le r\le d$ put $p_*=\min(r/H,1/2)>1/3$, $z=p_* /(1-p_*)$, and let $I$ have distribution $\mathrm{Bin}(N_0,p_*)$. Then
+\begin{align*}
+ Q_r/\cb Hr&\le3\sqrt K(1-p_*)^a,\\
+ D_r/\cb Hr&\le3\sqrt K(1-p_*)^a\,\mathrm E[(r+1-I)_+]\le5K(2/3)^a .
+\end{align*}
+In fact $Z\sim\mathrm{Bin}(H,p_*)$ has probability at least $1/(3\sqrt K)$ at $r$. When $r\le H/2$ it is a mode, and at most $2\sqrt K+1$ integers within $\sqrt K$ of the mean have total probability at least $3/4$ by Chebyshev's inequality. Otherwise $r$ is at most two above the centre and the ratio to the central probability is at least $510\cdot509/(511\cdot512)>.99$, still sufficient. Now
+\[
+ \frac{\binom{N_0}i}{\binom Hr}
+   =\frac{\Pr(I=i)}{\Pr(Z=r)}(1-p_*)^a z^{r-i}\quad (i\le r).
+\]
+Sum with factors 1 and $r+1-i$, respectively, and use $z\le1$. The positive-part mean is at most $3+a/2+\sqrt K/2$ by $r-Hp_*\le2$ and the standard deviation bound. Three times this is at most $5\sqrt K$, directly at $l=10,11$ and by the decrease of $(3+a/2)/2^{(l-1)/2}$ thereafter.
+
+Substituting $K\le2^l$ gives $3\sqrt K(2/3)^a<.000014$ and $5K(2/3)^a<.00070$, both largest at $l=10$. Thus $L_j/W_j<.000042$ from $j=m-1$ onward. Each actual donor at $j>m$ has share at least $1/20$. For the root letters $B,C,D$ use their occurrences in slots 1, 2, 3 and the lower bound
+\[
+ \frac{\binom{K-4}{j-1}}{\binom Kj}=\frac jK\prod_{i=0}^2\frac{K-j-i}{K-1-i}>1/20.
+\]
+The expression is log-concave on $[K/3,K/2]$ and exceeds $1/20$ at both endpoints. Other donors use Section~\ref{letters}. This pays every loan. Near truncation each O letter after merging has share at least $.135$, so the $1/128$ condition holds. Also $\binom Hr/\binom H{r-1}\le2$ for $r\ge m$, giving $\sum_{j\le r}L_j\le.0042W_{r-1}$.
+
+Finally, for $r\ge l+4$, $W_j\le2W_{r-1}$ for $j\le r-1$, since for each parent the latter rank lies at most one step to the right of the central maximum. Thus
+\[
+ \frac{\sum_{j=1}^rW_j}{W_{r-1}(3t/4-3)}
+    \le\frac{2r+K/r}{3\cdot2^r/4-3}<.0084 .
+\]
+The bound decreases in $r$. Substitute $r=l+4$, $K\le2^l$ and use the maximum at $l=10$. For $r\ge m\ge K/3$ it is below $.001$. The left side of \eqref{bulk} divided by $W_{r-1}$ is at least $.68(.135-.0042)(t/4-2)/(2t+2)>.011$. Restrictions are charged only for $r\ge m$ and then cost at most $.0042$ more. The ratio condition at $j\ge j_0$ follows from $(K-u-j+1)/j$, using $u\le4$, $u\ge1$ off the root and $j_0\ge.26K$ at the root. This proves all required estimates.
+
+\section{One or two cuts across the change of directions}\label{joint}
+
+Here the smallest cut is $t\ge128$, the number of cuts $q=1$ or 2, their locations $t_i=2^it$ for $0\le i<q$, and the interval $(a,b]$ satisfies
+\[
+                    t/2\le a<t,\qquad 2^{q-1}t<b\le2^qt .
+\]
+The following finite test proves feasibility simultaneously for every such dyadic $t$ arising in Section~\ref{exhaust}.
+
+\subsection{Bands and allowed weights}
+
+In this table S and O are as in Section~\ref{rules}. Entries in the last column are interior restrictions, in the order of the mode numbers. A dash means none.
+\[
+\begin{array}{c|c|c|c}
+ \text{mode}&\text{state}&\text{bands}&c_*\\\hline
+ 0,1,2&\ne\seq R&\mathrm{SO,SOO,SSO}&-\\
+ 3,4,5&\seq R&\mathrm{SO,SOO,SSO}&-\\
+ 6,7&\text{all}&\mathrm{OO}&3t/4,\ 3t/2\\
+ 8,9,10&\text{all}&\mathrm{OOO}&3t/4,\ 3t/2,\ 3t\\
+ 11,12&\text{all}&\mathrm{OO,OOO}&-
+\end{array}
+\]
+Normalize the first pair's odd mask to zero, independently for each bit. Use bits $1,2,4,8$ for letters $A,B,C,D$. Within S, starting at the first pair of a band, take the alternating mask 2 off the root and 5 at the root on every second pair, and additionally toggle 4 or 9 respectively on all interior pairs (undoing the exceptional reversal at the first pair). Across S to S the last and first odd masks differ by 5 off the root and 10 at the root. Across entry to O the difference is 5, with alternating mask 4 and no interior correction in O. These are the exclusive-or versions of Section~\ref{rules}. In mixed bands the extra mark bit follows $B$ off the root and $C$ at the root, reversing relative to it just on $\KK_{j_0-1}$ in the observed bands. In SSO both indices occur, in SO and SOO just the right one. In SSO the preceding exceptional block has no extra reversal. The global sign normalization also applies to the mark.
+
+For each rank separately normalize to sum one. In the next table $a,b,c,e$ denote shares before splitting off the mark. In the last line there are three letters, with $b$ denoting the combined $B,D$ at the root.
+\[
+\begin{array}{c|l}
+ \text{mixed, nonroot}& a,c\ge.255,\ b\ge.340,\ \max(a,b,c)\le.490\\
+ \seq R,\ j=j_0-1& .240\le a\le.300,\ .250\le b\le.300,\ .480\le a+c\le.500\\
+ \seq R,\ j\ge j_0\ \text{(mixed)}& .260\le a\le.300,\ .250\le b\le.300,\ .500\le a+c\le.540\\
+ \text{O only}&a\ge.260,\ b\ge.339,\ c\ge.135,\ \max(a,b,c)\le.500
+\end{array}
+\]
+The O bounds follow from Section~\ref{letters}. For mixed bands \code{seam_weights.py} checks 540 state-rank locations at $56\le K<128$. For $K\ge128$, $j_0-1\le j\le j_0+1$ gives $j/K$ in $[.252,.296]$ at the root and $[.242,.266]$ otherwise. The enclosure procedure of Section~\ref{letters} checks the ranges on 19 rectangles, splitting the root bounds at $a+c=1/2$. The mark occupies any share in $[2/t_i,1/32]$ of rank $i$ in mixed modes. In O-only modes with truncation it suffices to restrict exactly $1/128$ of each of the three letters' own weight. To release a smaller portion, split proportionally and relax those cell restrictions.
+
+\subsection{Interpolation in the lengths}
+
+Put $T=128$, $\lambda=t/T-1$. Use the geometry vector of Section~\ref{blocks}, storing interval length, multiplicities by sign mask and side of the truncation, each $t_i-a$, and the residual supplies for each unit column. In particular the support of a column on row classes is fixed within a mode. For two such vectors $P,Q$ let $\mathcal N(P,Q;W)$ be the mixed network in Section~\ref{blocks} with weights $W$ over all cuts and directions. That is, polarize each product of two geometric factors while retaining its coefficient. For example the demand of class $m$ from a term at cut $i$ of weight $w$ is
+\[
+       w\big(x_m(P)(t_i-a)(Q)+x_m(Q)(t_i-a)(P)\big).
+\]
+This network is symmetric bilinear in its geometric arguments and linear in $W$. At equal arguments it is twice the scaled interval network.
+
+At scale $T$ split each endpoint range at an interior truncation if present. In mode 6 also split the right range at $3T/2$. Left ranges are closed on the left and open on the right, right ranges the reverse. In truncated modes take only blocks with $a<c_*<b$. In each resulting segment separate the first and last three integers as singletons. Group the remainder by residue modulo four. Untruncated even-even pairs need no test. Use the corner vectors of each product of endpoint progressions.
+
+Every geometry at scale $t$ can be written $P_*+\lambda V_*$, where $P_*$ is a convex combination of those corners and $V_*$ is a convex combination of at most four increments. To see this, let a segment have boundaries $u,v$ at scale $T$. A boundary singleton moves by $\lambda u$ or $\lambda v$ according to its nearer boundary. The first and last elements of any interior progression move by those same amounts respectively. All boundary coordinates are multiples of four. Moving an interior endpoint by four rows changes only a complete interior period. The exceptional first and last pairs are never replicated. Hence the vector at each expanded corner equals its original vector plus $\lambda$ times its change on doubling the scale. These changes are obtained by adding $u$ or $v$ to the endpoint on doubling, independently at the two ends, and taking the vector difference. The full intervening segments grow in their entirety. This proves the representation by affine interpolation, also with a truncation, whose boundary scales in the same way. Each added period splits equally in each colour. For four increments in product order $V_0+V_3=V_1+V_2$ by additivity in the endpoints. In any convex combination transfer the smaller of coefficients 0 and 3 from both to 1 and 2. Thus a mixed term between 0 and 3 can be omitted.
+
+For O-only modes take constant weights. Test all pairs of base points, base points with increments and pairs of increments as above. Full flows add with nonnegative coefficients. For mixed modes the share of a mark at its lower endpoint is $\epsilon_i/(1+\lambda)$ with $\epsilon_i=2/(2^i T)$. At the upper endpoint it is constant $1/32$. With the total letter weights fixed, write the actual weight vector as $(W+\lambda U)/(1+\lambda)$, using shares $(\epsilon_i,0)$ or $(1/32,1/32)$ in $(W,U)$ and taking convex combinations independently per rank. For base points $P,Q$ and increments $V,Z$, including equal choices, check the following coefficient networks.
+\begin{align*}
+ &\mathcal N(P,Q;W),\\
+ &\mathcal N(P,Q;U)+\mathcal N(P,V;W)+\mathcal N(Q,V;W),\\
+ &\mathcal N(P,V;U)+\mathcal N(P,Z;U)+\mathcal N(V,Z;W),\\
+ &\mathcal N(V,Z;U).
+\end{align*}
+Averaging over the two convex combinations and multiplying by $1,\lambda,\lambda^2,\lambda^3$ gives exactly $\mathcal N(P_*+\lambda V_*,P_*+\lambda V_*;W+\lambda U)$. The last line is automatic in mixed modes. Each direction in the growth periods has equal colour counts on each side of each cut, so send each row's share of each term to its own colour. The other lines are tested by cuts.
+
+\subsection{Finite test of the coefficient networks}
+
+For each subset of the row classes take supply minus demand as in \eqref{flow}. For an unrestricted unit letter, sum over colours the lesser of the chosen cells' capacity and the remaining supply, then subtract the demand contribution. A prefix-only term counts just prefix cells. A prefix-full term supplies every chosen prefix cell and uses the lesser rule on the remaining supply and suffix cells. For truncation weight these two versions, unrestricted and restricted, by 127 and 1. The common factor 128 is immaterial.
+
+For the linear and quadratic coefficient networks let $N_U,N_W$ denote the unweighted parts using $U,W$ and $N=N_U+N_W$. For the letter of total share $\mu$ containing the mark, denote by subscripts $o,m$ the original and marked directions. The constant-share choice uses $(\mu-1/32)N_o+N_m/32$. For the variable choice one can separate the columns into
+\[
+           (\mu-\epsilon_i)N_o+\epsilon_i(N_U)_o+\epsilon_i(N_W)_m.
+\]
+Separating supplies can only strengthen the test. For each cut the lesser correction to the share $\mu N_o$ is independent of $\mu$. For the constant coefficient compare the two shares directly. All remaining dependence on letter shares is affine. Enumerate the eight choices of endpoints of the independent intervals for $a,b,a+c$ in mixed root modes. In three-letter modes take any two coordinates at bounds and retain feasible triples of sum one. These lists include every vertex. Minimize separately at each rank and test the adjacent rank ratios $4/5,3$. Intermediate ratios follow by linearity.
+
+The following are the actual subset counts in both \code{seam.cpp} and \code{seam_check.cpp}. The first iterates in Gray order. The second reconstructs supplies from histograms between cuts and enumerates subsets recursively. The empty subset is trivial.
+\[
+\begin{array}{c|rrrrrrr}
+ \text{mode}&0&1&2&3&4&5&6\\
+ \#&402216&483264&6663168&1501544&6597312&25052160&7121808\\\hline
+ \text{mode}&7&8&9&10&11&12\\
+ \#&3251600&3870208&52025600&3870208&178262&281232
+\end{array}
+\]
+All 111,298,582 tests have nonnegative slack. The base length 128 here is an interpolation scale, so this conclusion has no upper cutoff on the band lengths.
+
+\section{Reproduction and scope of the computation}\label{check}
+
+From the distribution root run the following command in normal assertion mode, with Python 3.12 and a GNU C++14 compiler available locally.
+\begin{center}\small
+\code{python -I -B -S verification/verify.py}
+\end{center}
+The driver checks \code{SHA256SUMS}, builds the executables from the supplied sources in a temporary directory and runs all six stages in sequence. No discovery solver, floating-point feasibility tolerance, online service or precomputed flow is needed. The primary stages in \code{verification/src} are as follows.
+\begin{itemize}
+\item \code{foundation} checks the two direction bound, small balanced heads, the full extension profile and the first 17 grouped records through $d=8$.
+\item \code{graph} checks the next 46 and 80 records with \code{check_base11.py}, \code{check_window.py}, \code{fast.py} and \code{fast.cpp}.
+\item \code{prefix} verifies all 310 prefix records. The stage \code{middle} checks the letter enclosures, separation and 2,110 further states. The stage \code{seam} verifies the mixed weight ranges and all 13 modes in Appendix~\ref{joint}.
+\end{itemize}
+
+The \code{cross} stage in \code{verification/cross} is a second implementation. It shares the input data and reads literal tables from the primary source, including the ten-test masks, small-head choices and character words. It reconstructs dependencies, capacities and flows. In particular it uses joint interval flows even at ten tests. Its 453 records cover 160,127,987,187,162,532 interval occurrences in 5,592,369 actual networks. Counts include repeated calls and represent coverage by interpolation, not distinct input forests. It checks the extension comparisons needed for $27\le d\le300,\ 1\le u\le4$ with upward rounding on a $2^{-25}$ grid and the seven joins at $300$. Its uniform comparison uses $k\ge594$ and mesh $1/2500$. The earlier sufficient starts of Proposition~\ref{extension} use the primary recurrence. It also recomputes the finite schedules, the uniform enclosures and the change-of-band tests.
+
+\pf{Arithmetic}Python recurrence and enclosure steps use integers or rational numbers. The primary block-flow kernel checks $n\le2^{29}$ and $\sum w<2^{62}$. A polarized sum of two count products is at most $2^{59}$ and total capacity at most $2n^2\sum w<2^{121}$. Multiplication is split into 32-bit parts with 128-bit accumulation. Each residual arc is bounded by the initial total on the corresponding pair. The second flow kernel has $n\le2^{28}$ and $\sum w<2^{59}$ here, using unsigned 64-bit arithmetic when the same total bound fits and four 32-bit digits otherwise. In the transition test geometric counts are at most 512 and at most six products are accumulated per unweighted entry, below $2^{21}$. The primary kernel uses scale 192000, restriction denominator 128 and ratio comparisons by integer multiplication, within signed 64-bit range. All assertions must be active.
+
+The checks establish the finite inequalities used here. The reductions, word constructions, interpolation and infinite estimates are mathematical arguments. The results cited from \cite{k} are inputs to the proof. We have not independently replayed all certificates of that preprint.
+
+\section*{Disclosure}
+Codex assisted the research, writing and verification. The checks were internal to the project. This is a research preprint and has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{a}
+M.~Aigner.
+\href{https://doi.org/10.1016/0166-218X(86)90026-0}{Search problems on graphs}.
+\emph{Discrete Appl. Math.} \textbf{14} (1986), 215--230.
+\bibitem{k}
+F.~Karpelevitch.
+Aigner's majorization conjecture in quantitative group testing:
+counterexamples and eventual sufficiency for star forests.
+Preprint, \href{https://arxiv.org/abs/2609.38284v2}{arXiv:2609.38284v2}, 6 November 2026.
+\end{thebibliography}
+\end{document}
