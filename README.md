@@ -11,6 +11,16 @@ Two disjoint batches each contain exactly one defective item. A test selects any
 
 The two adjacent exclusions are computer-assisted. One exact catalogue and [one set of integer coefficients](certificates/coeff.txt) serve both cases. The root sizes, labelled trees and compact routing hints vary. This settles two entries of the nine-test frontier.
 
+## Research preprint · The exact support threshold for adaptive edge search in star forests
+
+[English paper](research/star-forest-support/paper-en.pdf) · [中文论文](research/star-forest-support/paper-zh.pdf) · [LaTeX, code and verification](research/star-forest-support/README.md) · [Sources](research/star-forest-support/SOURCES.md) · [Checksums](research/star-forest-support/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/star-forest-support/qgt-13-level4.zip)
+
+One edge is hidden in a disjoint union of stars. For every integer $k\ge 10$, the largest number of nonempty stars for which Aigner’s prefix inequalities always guarantee identification within $k$ adaptive tests is $B(k)=2^{\lfloor k/2\rfloor+1}$. We prove sufficiency up to and including the bound, even for unsaturated inputs. Together with Karpelevitch’s counterexample on one more star, this proves his Conjecture 6.1.
+
+Both editions give the proof. With Python 3.12 and GNU g++, run `python -I -B -S research/star-forest-support/verification/verify.py` from the repository root to verify the finite computations. The preprint has not been peer reviewed.
+
+ZIP SHA-256 `750c4c41441b5dbce92d05287fe4d9350856a86c43a501e64707f0384020127c`
+
 ## Research preprint · The exact threshold for adaptive edge search in unions of rectangles
 
 [English paper](research/exact-rectangle-threshold/paper-en.pdf) · [中文论文](research/exact-rectangle-threshold/paper-zh.pdf) · [LaTeX, code and verification](research/exact-rectangle-threshold/README.md) · [Sources](research/exact-rectangle-threshold/SOURCES.md) · [Checksums](research/exact-rectangle-threshold/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/exact-rectangle-threshold/qgt-13-level3.zip)
