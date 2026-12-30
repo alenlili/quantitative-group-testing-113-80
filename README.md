@@ -11,6 +11,16 @@ Two disjoint batches each contain exactly one defective item. A test selects any
 
 The two adjacent exclusions are computer-assisted. One exact catalogue and [one set of integer coefficients](certificates/coeff.txt) serve both cases. The root sizes, labelled trees and compact routing hints vary. This settles two entries of the nine-test frontier.
 
+## Research preprint · The full-capacity threshold for adaptive edge search in unions of rectangles
+
+[English paper](research/rectangle-threshold/paper-en.pdf) · [中文论文](research/rectangle-threshold/paper-zh.pdf) · [LaTeX, code and verification](research/rectangle-threshold/README.md) · [Sources](research/rectangle-threshold/SOURCES.md) · [Checksums](research/rectangle-threshold/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/rectangle-threshold/qgt-13-level2.zip)
+
+For vertex-disjoint unions of complete bipartite graphs, let $D_k^{\mathrm{rect}}$ be the largest uniform component edge bound that guarantees success in $k$ adaptive queries whenever the total is at most $3^k$. We prove $D_k^{\mathrm{rect}}/(3/2)^k\to 1$ for arbitrary shapes and multiplicities, including at full capacity. This settles the leading-constant question left open in the earlier edge-counting preprint below.
+
+Both editions give the proof. Run `python -B research/rectangle-threshold/verification/verify.py` for finite checks. The preprint has not been peer reviewed or formalized in Lean.
+
+ZIP SHA-256 `32c8e174c8ffaa48f4b657498acefdf5aab5add8175d7e7a43d01cb2398ee151`
+
 ## Research preprint · Full-capacity adaptive edge search in bipartite graphs
 
 [English paper](research/bipartite-edge-search/paper-en.pdf) · [中文论文](research/bipartite-edge-search/paper-zh.pdf) · [LaTeX, code and verification](research/bipartite-edge-search/README.md) · [Sources](research/bipartite-edge-search/SOURCES.md) · [Checksums](research/bipartite-edge-search/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/bipartite-edge-search/qgt-13-level1.zip)

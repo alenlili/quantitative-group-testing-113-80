@@ -1,0 +1,64 @@
+{
+  "blocks": {
+    "budgets": [
+      122,
+      123,
+      256,
+      257
+    ],
+    "early_empty": 24,
+    "graphs": 72,
+    "largest_correction": 760582376275820392931399260322301062397861183,
+    "late_nonempty": 120,
+    "leaf_classes": 31532,
+    "leaves": 1944,
+    "only_early_nonstars": 72,
+    "positive_correction": 63,
+    "quintet_shapes": 76,
+    "unpaired_shapes": 345,
+    "zero_correction": 9
+  },
+  "local": {
+    "five_copy_cases": 12352,
+    "orientation_checks": 8835,
+    "vertex_queries": 2034
+  },
+  "parameters": {
+    "ceiling_range": [
+      1,
+      2048
+    ],
+    "condition_3_range": [
+      3,
+      512
+    ],
+    "first_pass": 122
+  },
+  "paths": {
+    "blocks": 16,
+    "histories": [
+      "000000000000",
+      "111111111111",
+      "222222222222",
+      "012210102021"
+    ],
+    "remaining_budget": 122
+  },
+  "stars": {
+    "edge_paths": 393739,
+    "full_lists_t1_to_t4": [
+      2,
+      15,
+      743,
+      436871
+    ],
+    "inequality_range": [
+      4,
+      256
+    ],
+    "queries": 196106,
+    "subcapacity_lists": 739,
+    "trees": 1527,
+    "trees_per_depth_t4_to_t10": 4
+  }
+}

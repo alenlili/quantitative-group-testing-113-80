@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=157mm,top=25mm,bottom=26mm,footskip=14mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,65,95}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\newcommand{\Dk}{D_k^{\mathrm{rect}}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\project}[3]{\href{https://github.com/alenlili/quantitative-group-testing-113-80/blob/#1/research/#2}{#3}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\hypersetup{pdftitle={The full-capacity threshold for adaptive edge search in unions of rectangles},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The full-capacity threshold for adaptive\\[3pt]edge search in unions of rectangles\par}
+\vspace{6pt}
+{\small Research preprint \enspace$\cdot$\enspace Not peer reviewed}
+\end{center}
+\begin{abstract}
+A hidden edge lies in a vertex-disjoint union of complete bipartite graphs. Each query counts its endpoints in a chosen vertex set. Let $\Dk$ be the largest uniform bound on component size in edges under which a total of at most $3^k$ edges guarantees success in $k$ adaptive queries. We prove $\Dk\sim(3/2)^k$, allowing both the number and the shapes of the components to vary with $k$, including at full capacity. We first pad to $3^k$ edges with unit edges. With $t$ queries left, for sufficiently large $t$ and areas at most $(3/2)^t$, three queries divide the edges equally among all $27$ reply words and at least halve each shorter side up to rounding. Controlling the accumulated error in relative area allows iteration down to a star forest. A recursion then controls both star lengths and the number of nonempty stars.
+\end{abstract}
+
+\section{Problem and result}
+Let $G$ be a finite vertex-disjoint union of complete bipartite graphs, ignoring isolated vertices. Call a component $K_{x,y}$ a rectangle, with $x\ge y\ge1$ and area $a=xy$ equal to its edge count. Write $e(G)$ for the total edge count and $A(G)$ for the maximum area, zero for the empty graph. There is just one hidden edge $e$ in the entire graph. A query chooses $S\subseteq V(G)$ and returns $|S\cap e|$. Later queries may depend on all previous replies. Write $F_k(G)$ if a deterministic strategy identifies every possible $e$ in at most $k$ queries. The empty graph is searchable by convention.
+
+Pad short paths to depth $k$ with empty queries. Distinct edges must give distinct reply words, so $e(G)\le3^k$ is necessary. At equality, called full capacity, every word must occur and every query must split the candidates into three equal parts. For $k\ge1$ define
+\[
+ \Dk=\max\{D\in\mathbb Z_{\ge0}:\ \forall G,\quad
+ A(G)\le D,\ e(G)\le3^k\ \Longrightarrow\ F_k(G)\}.
+\]
+The star obstruction below makes this maximum finite. For integers $t\ge0$ put
+\[
+ N_t=3^t,\qquad n_t=2^t,\qquad q_t=N_t/n_t=(3/2)^t .
+\]
+
+\begin{theorem}\label{th:main}
+For every $0<\varepsilon<1$ there is a $k_0(\varepsilon)$ such that for all integers $k\ge k_0(\varepsilon)$,
+\begin{equation}\label{eq:bounds}
+ \floor{(1-\varepsilon)q_k}\ \le\ \Dk\ \le\
+ \ceil{\frac{3^k}{2^k-1}}-1 .
+\end{equation}
+The upper bound holds for every $k\ge1$. In particular,
+\[
+ \lim_{k\to\infty}\frac{\Dk}{(3/2)^k}=1 .
+\]
+\end{theorem}
+
+\subsection{Upper bound and earlier work}
+Call replies $0,2$ pure and reply $1$ mixed. A rectangle with shorter side $1$ is a star, whose length is the size of its longer side. At any fixed history the membership of its center determines the only possible pure direction. Two edges giving distinct all-pure words cannot belong to one star, by considering the first position where they differ. Distribute $3^k$ edges as evenly as possible over $2^k-1$ stars. The maximum length is $\ceil{3^k/(2^k-1)}$, but the stars cannot cover all $2^k$ all-pure words. This proves the upper bound.
+
+Aigner~\cite[\S2]{aigner} studied this ternary search model, including the rectangle query rule and reduction to stars by halving. His Theorem~1 constructs a family of searchable star forests at full capacity. The upper bound also follows from his Theorem~4 on star lengths. Karpelevitch~\cite[Theorems~1.1 and~1.2]{stars} proved that majorization for star forests suffices through five queries, has counterexamples at every budget from six on, and eventually suffices under a fixed bound on the number of stars. A searchable star forest at full capacity has at least $2^k$ stars. We give a direct recursion for the star forests that arise here. Work on fixed shores~\cite{shore,zheng} also bounds losses for several rectangles and studies searchable widths for fixed row data. Our guarantee is uniform over every prescribed union satisfying the two area bounds.
+
+An earlier preprint on rectangles~\cite[Theorem~1]{rect} and its bipartite extension~\cite[Theorem~1]{bip} proved $\Dk=\Theta(q_k)$ at full capacity. We retain the use of equal shapes, isolated edges and simultaneous unit increments of the pure counts. To obtain the leading constant, each block of three queries halves ordinary nonstar rectangles in two batches. Components used for adjustment have two queries left to shrink. After each block the shorter side is at most half its former size rounded up, and the sum of the upper bounds on the increments of area normalized by $q_t$ tends to zero. We can therefore reach a star forest with a budget still tending to infinity as $k$ grows.
+
+\section{Local queries and integer allocation}\label{sec:local}
+Write $(i,j)$ for a choice of $i,j$ vertices on the two sides. For replies $0,1,2$ the respective candidate graphs are
+\[
+ K_{x-i,y-j},\qquad K_{i,y-j}\mathbin{\dot\cup}K_{x-i,j},\qquad K_{i,j}.
+\]
+Discard empty products. The two mixed blocks are vertex-disjoint. Local choices on different components can be united into a single query. Different replies may share vertices since subsequent queries depend on the reply. Complementing within a component interchanges the pure replies. Choosing no vertices, one whole side or all vertices sends a component intact to any prescribed reply.
+
+A component consisting of one edge is a unit edge. It can be assigned any reply independently. We may pad to capacity with unit edges on fresh vertices, then restrict each query to the original vertices. Every original edge keeps all its replies. We may also merge disjoint stars into one virtual star retaining all the leaves. To use a strategy for the merged graph, let all original centers follow the virtual center and keep the choices on the leaves. This distinguishes the original edges. See also~\cite[Lemmas~2.1 and~2.2]{finite}.
+
+The two pure counts are the numbers of edges sent to the two pure replies. Their sum is the pure total. We use two cuts repeatedly.
+
+\emph{Halve both sides.} Take $(\floor{x/2},\floor{y/2})$ or its complement. The pure total is $\ceil{a/2}$. For $y\ge2$ an odd area is at least $9$, so this total lies in $[a/2,5a/9]$. Every block has shorter side at most $\ceil{y/2}$ and, in this case, area at most
+\begin{equation}\label{eq:half}
+ \ceil{x/2}\ceil{y/2}\le (x+1)y/3\le a/3+\sqrt a/3 .
+\end{equation}
+
+\emph{Cut only the longer side.} Take $(i,y)$ or its complement. One pure reply receives $iy$ edges and the rest go to the mixed reply. For $0\le\rho\le1$, the choices $i=\floor{\rho x},\ceil{\rho x}$ give pure totals bracketing $\rho a$ at distance at most $y$ from each other. In either case each block has area at most $\max\{\rho,1-\rho\}a+y$.
+
+\emph{Two allocation rules.} Suppose each object has a low and a high option and the target lies between the two aggregate sums. Start low and try each increase without exceeding the target. The deficit is at most the largest increment. A rejection leaves a deficit smaller than that increment, and accepting all increments attains the target. Next, when the two pure counts of each object can be swapped, give the larger count to the smaller running sum. The new absolute difference is the absolute difference between the old gap and the gap for this object. Thus the final gap is at most the largest individual gap. For an empty batch the target, gap and deficit are zero.
+
+\section{Controlling both side length and area in three queries}\label{sec:block}
+\begin{lemma}\label{lem:block}
+Let $t\ge3$ and write $N=N_t,\ q=q_t,\ A=\floor q$. Suppose
+\begin{equation}\label{eq:large}
+ q\ge10^4,\qquad N\ge100(t+181)q^{5/2}.
+\end{equation}
+If $e(G)=N$ and $A(G)\le A$, three adaptive queries leave exactly $N/27$ edges for every reply word of length three. For any starting component $K_{x,y}$ of area $a=xy$, every nonempty component it leaves at the end of the three queries on any path has shorter side $y'$ and area $a'$ satisfying
+\begin{equation}\label{eq:shrink}
+ y'\le\ceil{y/2},\qquad a'\le(2/3)^3a+6\sqrt q .
+\end{equation}
+\end{lemma}
+
+Halving both sides shrinks a nonstar rectangle quickly but sends at most $5/9$ of its area to the pure replies, short of the required $2/3$. We therefore send some rectangles intact to pure replies in the first query. We halve them in the second query and use fragments already cut to supply the remaining pure edges. The third query bounds the area of ordinary components while giving the components used for adjustment their second halving.
+
+\subsection{Exact adjustment in the first query}
+\begin{proof}[Proof of Lemma~\ref{lem:block}]
+Group shapes by $(x,y)$. There are at most $\sum_{y=1}^A\floor{A/y}\le A(1+\log A)$ shapes, with $\log$ natural. Take $R=36A$ groups of five, all copies in a group having the same shape, which may vary across groups. If too few groups existed, exhausting them would leave at most four copies per shape. Then
+\[
+ N\le5RA+4A^2(1+\log A)\le(184+4t)q^2,
+\]
+contrary to~\eqref{eq:large}, since $\log A\le t$. Pair the remaining components of each shape as far as possible. The pairs form the ordinary part. The groups of five and the unpaired components, at most one per shape, form the special part. Descendants inherit these designations until the end of the three queries. The special area $E$ satisfies
+\begin{equation}\label{eq:reserve}
+ E\le5RA+A^2(1+\log A)\le(t+181)q^2\le N/(100\sqrt q).
+\end{equation}
+
+On the first two copies of each group use $(1,1)$ and its complement. This gives equal pure counts and a designated unit edge in each pure reply. Use one row of the following table on the last three copies. The last column gives their combined contribution to each pure reply.
+\[
+\begin{array}{c|ccc|c}
+ &\text{copy 3}&\text{copy 4}&\text{copy 5}&\text{each pure reply}\\ \hline
+ 0 &(1,y-1)&(x-1,1)&(0,y)& x+y-2\\
+ 1 &(0,y-1)&(x-1,1)&(1,y)& x+y-1
+\end{array}
+\]
+The unselected vertex on the longer side of copy 4 and the selected vertex on its shorter side give a designated unit edge in the mixed reply. Switching from row 0 to row 1 adds one to both pure counts and keeps all three designated edges. This includes stars and unit edges. Send unpaired components intact to the mixed reply. Start with row 0. Each group sends $(x-1)(y-1)+1+x+y-2=xy$ edges to each pure reply. Let $c$ be the total special contribution to each pure reply.
+
+\subsection{Two batches of ordinary rectangles}
+Count just one copy per pair. Let $S$ be the resulting area, of which $S_*$ comes from star pairs and $S_+$ from nonstar pairs. Set
+\[
+ S=S_*+S_+=(N-E)/2,\qquad
+ \tau=(N/3-c)/S,\qquad \eta=1/\sqrt q,\qquad u=2/3+\eta .
+\]
+By~\eqref{eq:reserve}, $|\tau-2/3|=|E/3-c|/S\le E/S\le\eta$. Every fraction within $\eta$ of $2/3$ lies in $[13/20,17/25]$. Use complementary queries on each pair. Its contribution to each pure reply equals the pure total of its first copy.
+
+For star pairs cut only the longer side, using $\floor{\tau a}$ or $\ceil{\tau a}$. By the first rule of Section~\ref{sec:local}, the sum is at most $\tau S_*$ with deficit at most $1$. For nonstar pairs we can cut early, halving both sides of both copies now, or cut late, sending the two copies intact to different pure replies. The contributions $\ceil{a/2}$ and $a$ bracket $\tau a$. Use the same rule to obtain a sum $P\le\tau S_+$ with deficit at most $A$.
+
+The common deficit of the two pure replies is a nonnegative integer at most $A+1\le R$. Switch that many groups of five to row 1. Each reply now has exactly $N/3$ edges, including $R$ designated unit edges.
+
+Fix any first reply. Let $L,H$ count its edges from the late and early batches of ordinary nonstar pairs, respectively. In the mixed reply $L=0$. In either pure reply $L+H=P$ and $P\ge L+(S_+-L)/2$, giving
+\[
+ L\le(2\tau-1)S_+,\qquad H\ge(1-\tau)S_+ .
+\]
+Since $\tau\le17/25<5/7$, all three replies satisfy
+\begin{equation}\label{eq:late}
+ L\le 3H/2 .
+\end{equation}
+
+\subsection{Allocation at each node of queries two and three}
+Compute the following quantities separately at each reached node. Write $T$ for its edge count and set aside $K$ designated unit edges. Take $(T,K)=(N/3,36A)$ for query two and $(N/9,6A)$ for query three. We check below that query two supplies enough unit edges for query three. The rest of the special part has $C$ edges, including any units no longer set aside. Halve both sides throughout this part, giving pure total $p_C$. The ordinary edge count and its target pure fraction are
+\[
+ W=T-K-C,\qquad \sigma=\frac{2(T-K)/3-p_C}{W}.
+\]
+Since $C+K\le E$, equation~\eqref{eq:reserve} gives $W\ge N/9-E>0$ and
+\[
+ |\sigma-2/3|=\frac{|2C/3-p_C|}{W}\le\frac{E}{N/9-E}\le\eta .
+\]
+
+\emph{Query two.} For descendants of ordinary star pairs cut only the longer side, rounding at fraction $\sigma$ to obtain at most $\sigma$ times their total area in pure edges, with deficit at most $1$. Halve both sides of all late rectangles. Their pure total $p_L$ lies in $[L/2,5L/9]$. The target for the early fragments is $z=\sigma(L+H)-p_L$. By~\eqref{eq:late},
+\begin{equation}\label{eq:target}
+ 0\le z\le (17/25-1/2)L+(17/25)H\le19H/20 .
+\end{equation}
+The lower bound uses $\sigma\ge13/20>5/9$. Send each early fragment intact to the mixed reply or to a pure reply, even if it is now a star. The all-low and all-high sums are $0,H$, so we can approach $z$ from below with deficit at most $A$. If $H=0$, then $L=z=0$.
+
+\emph{Query three.} Cut only the current longer side of every ordinary rectangle, rounding at fraction $\sigma$. Each shorter side is at most $\sqrt A$, so the pure total can be made at most $\sigma W$ with deficit at most $\sqrt A$.
+
+\emph{Fill the gaps in each query.} Outside the set-aside edges, the pure total is $2(T-K)/3-D$ with $0\le D\le2A$. Orient every component outside the set-aside edges, including the special components, by the second rule of Section~\ref{sec:local}. Let $v$ be the count for reply $0$ minus that for reply $2$, so $|v|\le A$. In the order $0,2,1$ the gaps to $T/3$ are
+\begin{equation}\label{eq:gaps}
+ K/3+(D-v)/2,\qquad K/3+(D+v)/2,\qquad K/3-D .
+\end{equation}
+These are integers since both $T/3$ and the current counts are integers. They sum to $K$ and each is at least $K/3-2A\ge0$. Assign the set-aside edges accordingly. Every reply to query two gets at least $10A$ of these units, enough to set aside $6A$ for query three.
+
+\subsection{Sizes on every path}
+For an ordinary star, each of the first two queries leaves length at most $u$ times the preceding length plus one. An ordinary nonstar undergoes one halving of both sides and one intact assignment in these two queries. By~\eqref{eq:half}, after two queries each ordinary block has shorter side at most $\ceil{y/2}$ and area at most $u^2a+2\sqrt q$. The third query cuts only the longer side, leaving at most $u$ times the previous area plus $\sqrt q$. Thus
+\[
+ a'\le u^3a+3\sqrt q\le(2/3)^3a+6\sqrt q ,
+\]
+using $u^3-(2/3)^3\le3\eta$ and $a\le q$. The shorter side cannot grow.
+
+Except for the units set aside, the special part undergoes two successive halvings of both sides after query one. Tracking the original sides separately, even if their order changes, gives shorter side at most $\ceil{y/4}$ and area at most $\ceil{x/4}y\le a/4+\sqrt q$. Units that were set aside satisfy both bounds directly. Since $1/4<8/27$, this proves~\eqref{eq:shrink} for every final block.
+\end{proof}
+
+\section{A recursion on star lengths and the number of stars}\label{sec:stars}
+Here the stars must be vertex-disjoint. Rows of one rectangle share vertices and cannot simply be queried as separate stars.
+
+\begin{lemma}\label{lem:stars}
+Let $t\ge2$, with $B_2=4$ and $B_t=\floor{q_t}+3$ for $t\ge3$. A star forest with $N_t$ edges, at least $n_t$ nonempty stars and lengths at most $B_t$ is searchable in $t$ queries. In particular, lengths at most $q_t$ suffice at full capacity.
+\end{lemma}
+
+The last assertion follows from $N_t/q_t=n_t$. The key is to keep enough stars in each pure reply while reserving enough distinct stars for the mixed reply.
+
+\subsection{Reserving stars for the mixed reply}
+Sort the lengths in nonincreasing order. Assign the odd and even positions to two lists with pure directions $0$ and $2$, respectively. This alternating assignment also occurs in Karpelevitch~\cite[Theorem~4.1]{stars}. For any nonnegative nondecreasing function $g$, its sum on the odd list minus its sum on the even list lies between zero and the largest function value. This is an alternating sum of nonincreasing nonnegative terms. For equal list sizes the largest minus the smallest value also bounds the difference.
+
+Within one list, a star of length $s$ may send any integer $p\in[0,s]$ edges to its pure direction and the other $s-p$ to the mixed reply. Let $u\in\{0,1\}$ indicate whether a positive pure contribution is required from this star. For a positive integer length bound $b$ in the next round and $s\le2b$, the feasible integer interval for $p$ is nonempty. Write its endpoints and a further truncation as
+\[
+ L_s=\max\{u,s-b\},\qquad H_s=\min\{s,b\},\qquad C_s=\min\{s,b+1\}.
+\]
+Here $u$ belongs to the individual entry, even for equal lengths. Call an entry eligible if $s>u$, and write $E$ for the number of eligible entries. For nonnegative integers $M,r$, suppose this list satisfies
+\begin{equation}\label{eq:protect}
+ \sum L_s\le M\le\sum H_s,\qquad E\ge r,\qquad \sum C_s\ge M+r .
+\end{equation}
+Then exactly $M$ edges can go to this pure reply while at least $r$ stars contribute to the mixed reply. Indeed, the $h=\sum(C_s-H_s)$ stars longer than $b$ already have to contribute mixed edges. If $h<r$, choose $r-h$ other eligible entries and reduce their upper endpoints from $s$ to $s-1$. Since $s>u$, the lower endpoints remain feasible, and the new upper endpoints sum to $\sum C_s-r\ge M$. If $h\ge r$, make no change. Start at the lower endpoints and increase the entries within their intervals until the sum reaches $M$.
+
+\subsection{Two and three queries}
+\begin{proof}[Proof of Lemma~\ref{lem:stars}]
+For $t=2,3$, while the number of stars exceeds $n_t$, merge the two shortest into one virtual star. Their mean length is at most the current mean, so each merged length is at most $2N_t/(n_t+1)$, respectively $18/5$ and $6$, within $B_t$. Section~\ref{sec:local} explains how to apply the strategy to the original stars.
+
+\emph{Two queries.} Four lengths sum to $9$, each at most $4$, so the second largest is at least $2$ and the third at most $2$. In each list take $2$ pure edges from the longer star and $1$ from the shorter. Each reply has $3$ edges with lengths at most $2$. If a star has two edges, the last query sends them to $0,1$ and the unit edge to $2$. Three units can be assigned directly.
+
+\emph{Three queries.} Eight lengths sum to $27$, each at most $6$. Take $b=4,\ M=9$ and $u=1$ for every entry. Each list has $\sum L_s\le8$. The two length sums differ by at most $6-1=5$, so the even list has length sum at least $11$. If its $\sum H_s$ were at most $8$, at most one of the four positive terms could reach $4$. Truncation would lose at most $6-4=2$, giving an original sum at most $10$, a contradiction. Thus both lists have $\sum H_s\ge9$.
+
+At least four stars are longer than $1$, since otherwise the sum is at most $3\cdot6+5=23$. If exactly four are longer, they sum to $23$ and each has length at least $5$. Two stars per list must then give mixed edges, so fill to $9$ in the original intervals. If at least five are longer, the odd and even lists have at least three and two eligible entries, respectively. At most three stars have length $6$, since four would force the sum to be at least $28$. Thus $\sum C_s\ge24$ overall, at least $12$ on the odd list and at least $\ceil{(24-5)/2}=10$ on the even list. Use~\eqref{eq:protect} with $r=3,1$ on the odd and even lists, respectively. In both cases every reply has $9$ edges in at least four stars of lengths at most $4$. The two-query case applies.
+
+\subsection{The induction step}
+Let $t\ge4$. Write $N=N_t,\ n=n_t,\ q=q_t,\ B=B_t,\ b=B_{t-1}$ and set $M=N/3,\ X=N/B-1$. We first verify
+\begin{equation}\label{eq:starbounds}
+ bX\ge2M,\qquad X\ge n/2 .
+\end{equation}
+Since $\floor{2q/3}\ge(2\floor q-2)/3$, we have $3b\ge2B+1$, hence $B\le2b$. Also $q/3\ge1$, so $b+1\le B$. For $t=4$, $(N,n,B,b)=(81,16,8,6)$ and $bX=6\cdot73/8\ge54$. For $t\ge5$, we have $q\ge15/2$, $B\le7q/5$ and $n/q=(4/3)^t\ge21/5$. Thus
+\[
+ X\ge5n/7-1\ge3q-1\ge2B,\qquad
+ 3bX\ge2BX+X\ge2N .
+\]
+Further, for all $t\ge4$ we have $q\ge5,\ n/q>3$, so $B+2\le2q$ and $B\le n$. Hence $N\ge(B+2)n/2\ge B(n/2+1)$, proving the second part of~\eqref{eq:starbounds}.
+
+Use the two lists of original stars without merging. In each list put $u=1$ for its first $n/2$ entries and $u=0$ thereafter, and seek $r=n/4$ reservations. All sums below refer to either one list. For $a=b,b+1,B$ we have $\min(s,a)\ge as/B$ entrywise, and the two truncated sums differ by at most $a$. Hence
+\[
+ \sum\min(s,a)\ge\frac{a}{2}(N/B-1)=aX/2 .
+\]
+The first two choices and~\eqref{eq:starbounds} give $\sum H_s\ge M$ and $\sum C_s\ge M+X/2\ge M+n/4$. Let $S$ be the length sum on this list. Taking $a=B$ gives $S\ge(N-B)/2$. If $E<n/4$, integrality gives $E\le n/4-1$. After counting one edge in each of the first $n/2$ entries, only eligible entries can supply more, yielding
+\[
+ S\le n/2+BE\le(B+2)n/4-B\le N/2-B<(N-B)/2 ,
+\]
+a contradiction. Finally $s-b\le s/3$, $S\le(N+B)/2$ and $N-B\ge3n$, so
+\[
+ \sum L_s\le n/2+S/3\le n/2+(N+B)/6\le M .
+\]
+Both lists satisfy~\eqref{eq:protect}. Each pure reply gets $M$ edges and the mixed reply gets $N-2M=M$. Each pure reply retains at least $n/2$ stars and the mixed reply gets at least $2r=n/2$ distinct stars from the two lists. All lengths are at most $b$, so induction applies to each reply.
+\end{proof}
+
+\section{From rectangles to a star forest}\label{sec:end}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:main}]
+Fix $0<\varepsilon<1$. Take any union with $e(G)\le3^k$ and $A(G)\le(1-\varepsilon)q_k$. For $(1-\varepsilon)q_k\ge1$, pad to capacity with unit edges. Put
+\begin{equation}\label{eq:rounds}
+ d=\ceil{\log_2\sqrt{q_k}},\qquad m=k-3d
+ \ge\bigl(1-\tfrac32\log_2(3/2)\bigr)k-3 .
+\end{equation}
+Since $(3/2)^3<4$, we have $m\to\infty$. Also $(3/2)^{5/2}<3$, so for all sufficiently large $k$ every $t\ge m$ satisfies~\eqref{eq:large}.
+
+Apply Lemma~\ref{lem:block} in blocks of three, grouping the components afresh at the start of each block. We impose the area bound for the remaining budget only at block boundaries. Inside a block we use its starting bound $A$, since a late rectangle can retain its full area after the first query. As $q_{t-3}=(8/27)q_t$, a block starting at area $a$ gives each descendant of area $a'$ the bound
+\[
+ \frac{a'}{q_{t-3}}\le\frac{a}{q_t}+\frac{81}{4\sqrt{q_t}} .
+\]
+The sum of the upper bounds for all $d$ increments satisfies
+\begin{equation}\label{eq:sum}
+ \frac{81}{4}\sum_{i=1}^d q_{m+3i}^{-1/2}
+ \le \frac{81}{4((3/2)^{3/2}-1)}\,q_m^{-1/2}=o(1).
+\end{equation}
+Take $k$ large enough that this sum is less than $\varepsilon$. At the end of any block, the normalized area along any chain of descent is at most $1-\varepsilon$ plus the bounds for the increments used so far, hence less than $1$. Every history at that boundary has exactly the new full capacity. Induction on the block count therefore validates every call, with all lower requirements on $k$ depending only on $\varepsilon$.
+
+The initial shorter side is at most $\sqrt{q_k}$. For a positive integer, halving and rounding up $d$ times gives the same result as dividing by $2^d$ and rounding up once. Thus every final shorter side is at most $\ceil{\sqrt{q_k}/2^d}=1$. At each history the remaining $3^m$ edges form a vertex-disjoint star forest with lengths at most $q_m$. Taking $m\ge3$, Lemma~\ref{lem:stars} finishes the search in the last $m$ queries. Restricting the $3d+m=k$ queries to the original graph gives the lower bound.
+
+Together with the upper bound in Section~1, for all sufficiently large $k$ this gives
+\[
+ 1-\varepsilon-q_k^{-1}\le\frac{\Dk}{q_k}
+ <\frac{2^k}{2^k-1} .
+\]
+Since $\varepsilon$ is arbitrary, the limit is $1$.
+\end{proof}
+
+The leading constant concerns unions of rectangles. The proof pairs components by their actual shapes and uses the cross products left by a query. For the order of growth on general bipartite graphs see~\cite{bip}. The accompanying programs check local queries, integer allocations and construction paths in finite ranges. The universal conclusion follows from the proof above.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{aigner}
+M.~Aigner.
+\doi{10.1016/0166-218X(86)90026-0}{Search problems on graphs}.
+\emph{Discrete Appl. Math.} \textbf{14} (1986), 215--230.
+\bibitem{stars}
+F.~Karpelevitch.
+Aigner's majorization conjecture in quantitative group testing:
+counterexamples and eventual sufficiency for star forests.
+Preprint, \arx{2609.38284v2} (2026).
+\bibitem{finite}
+F.~Karpelevitch.
+Certified exact bounds for adaptive quantitative group testing with two defectives.
+Preprint, \arx{2609.38489v1} (2026).
+\bibitem{shore}
+F.~Karpelevitch.
+Quantitative group testing with a fixed shore: sharp asymptotics and exact formulas.
+Preprint, \arx{2611.09076v2} (2026).
+\bibitem{zheng}
+Y.~Zheng.
+\doi{10.5281/zenodo.25117916}{Exact losses in quantitative group testing with a fixed shore}.
+{Zenodo} preprint (2026).
+\bibitem{rect}
+\project{79f9100a3b1d69a62963f847a948364b7850de67}{edge-counting/PAPER.md}{When edge counting suffices for adaptive quantitative group testing}.
+Research preprint in Chinese, \texttt{alenlili/quantitative-group-testing-113-80},
+revision \texttt{79f9100a3b1d} (2026).
+\bibitem{bip}
+\project{a160fc9973de110127cdbc0ec848d8640d08a41c}{bipartite-edge-search/paper-en.pdf}{Full-capacity adaptive edge search in bipartite graphs}.
+Research preprint in the same repository,
+revision \texttt{a160fc9973de} (2026).
+\end{thebibliography}
+\end{document}

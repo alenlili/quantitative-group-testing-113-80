@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper,scheme=plain,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=154mm,top=26mm,bottom=27mm,footskip=14mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,65,95}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\newcommand{\Dk}{D_k^{\mathrm{rect}}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\project}[3]{\href{https://github.com/alenlili/quantitative-group-testing-113-80/blob/#1/research/#2}{#3}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\hypersetup{pdftitle={矩形并自适应寻边的满容量阈值},pdfauthor={}}
+\ctexset{section/format=\large\bfseries\raggedright,subsection/format=\normalsize\bfseries\raggedright}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\abstractname}{摘要}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\linespread{1.12}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 矩形并自适应寻边的满容量阈值\par}
+\vspace{6pt}
+{\small 研究预印稿\quad 未经同行评审}
+\end{center}
+\begin{abstract}
+在若干顶点不交的完全二分图中寻找唯一一条未知边。每问选取顶点集，获知其中有几个未知边的端点。设 $\Dk$ 为使总边数至多 $3^k$ 足以保证 $k$ 问可解的最大统一分量边数上限。我们证明 $\Dk\sim(3/2)^k$，允许分量数和形状随 $k$ 变化，允许总边数恰为 $3^k$。先用独立边补满容量。剩余 $t$ 问时，若 $t$ 充分大且每个分量面积不超过 $(3/2)^t$，则可用三问把边精确均分给 $27$ 个回答串，每个末块的短侧至多为原来的一半向上取整。控制相对面积的累积误差后，反复使用此构造即可化为星形森林。最后的递推同时控制星长和非空星数。
+\end{abstract}
+
+\section{问题与结果}
+设 $G$ 为有限个顶点不交的完全二分图之并，忽略孤立点。称分量 $K_{x,y}$ 为矩形，约定 $x\ge y\ge1$，面积 $a=xy$ 即边数。记 $e(G)$ 为总边数，$A(G)$ 为最大面积，空图取零。整张图只有一条未知边 $e$。一次检测选择 $S\subseteq V(G)$，得到 $|S\cap e|$。后续检测可依赖此前所有回答。用 $F_k(G)$ 表示存在确定性策略，对每个可能的 $e$ 都能在至多 $k$ 问内确定它。空图约定可解。
+
+将短路径用空检测延长至深度 $k$，不同边给出不同的回答串，所以 $e(G)\le3^k$ 是必要条件。取等时称为满容量。此时每个回答串都必须出现，每次检测必须将候选边精确三等分。对 $k\ge1$ 定义
+\[
+ \Dk=\max\{D\in\mathbb Z_{\ge0}:\ \forall G,\quad
+ A(G)\le D,\ e(G)\le3^k\ \Longrightarrow\ F_k(G)\}.
+\]
+下文的星形反例保证最大值有限。对整数 $t\ge0$ 记
+\[
+ N_t=3^t,\qquad n_t=2^t,\qquad q_t=N_t/n_t=(3/2)^t .
+\]
+
+\begin{theorem}\label{th:main}
+对每个 $0<\varepsilon<1$，存在 $k_0(\varepsilon)$，使得对所有整数 $k\ge k_0(\varepsilon)$，
+\begin{equation}\label{eq:bounds}
+ \floor{(1-\varepsilon)q_k}\ \le\ \Dk\ \le\
+ \ceil{\frac{3^k}{2^k-1}}-1 .
+\end{equation}
+上界对每个 $k\ge1$ 成立。特别地，
+\[
+ \lim_{k\to\infty}\frac{\Dk}{(3/2)^k}=1 .
+\]
+\end{theorem}
+
+\subsection{上界与已有结果}
+称回答 $0,2$ 为纯回答，$1$ 为混合回答。短侧为 $1$ 的矩形称为星，长侧大小为星长。对同一颗星，在任一给定历史下，中心是否入选决定唯一可能的纯回答方向。因此两条边若给出不同的全纯串，就不能在同一颗星中，否则其首个不同回答不可能出现。把 $3^k$ 条边尽量均分给 $2^k-1$ 颗星，最大星长为 $\ceil{3^k/(2^k-1)}$，却不能覆盖全部 $2^k$ 个全纯串。这就证明了上界。
+
+Aigner~\cite[\S2]{aigner} 研究了这种三值寻边问题，给出矩形的检测规则和通过对半切分化为星形森林的方法，其定理~1 给出一族满容量可解的星形森林。上述上界也由其定理~4 对星长的必要条件推出。Karpelevitch~\cite[定理~1.1、1.2]{stars} 证明，星形森林的主序条件在五问以内充分，从六问起每个预算都有反例，而固定星数上限后最终充分。满容量可解的星形森林至少有 $2^k$ 颗星。本文直接递推处理所需的星形森林。固定短侧的研究~\cite{shore,zheng} 还对多个矩形给出亏损界，研究固定行数信息下可解的宽度。本题要求对满足两个面积约束的每个给定矩形并都能找到策略。
+
+已有矩形并预印稿~\cite[定理~1]{rect} 及其二分图推广~\cite[定理~1]{bip} 证明了 $\Dk=\Theta(q_k)$，均允许满容量。本文沿用同形配组、单边补位和两个纯计数同步加一的办法。为得到首项常数，每三问将普通非星矩形分两批对半切，给用于调节的分量留下两问缩小尺寸。三问后，短侧至多为原来的一半向上取整，而面积除以相应 $q_t$ 后，各组的增量上界之和趋于零。由此可以在预算仍随 $k$ 趋于无穷时转入星形森林。
+
+\section{局部检测与整数分配}\label{sec:local}
+用 $(i,j)$ 表示在两侧分别选取 $i,j$ 个点。按回答 $0,1,2$，保留的候选图依次为
+\[
+ K_{x-i,y-j},\qquad K_{i,y-j}\mathbin{\dot\cup}K_{x-i,j},\qquad K_{i,j}.
+\]
+删去空积。混合回答中的两块顶点不交。各分量的选择取并即可同时实现。不同回答可共用顶点，因为后续检测依赖已知的回答。同一分量内取补可交换两个纯回答。选空集、一整侧或全体点可把整个分量送往任一指定回答。
+
+独立成分量的一条边称为单边，可以逐条指定回答。故可在全新顶点上补单边至满容量，求得策略后把每问限制在原顶点集上。原边的每次回答都不变。另一项有用的操作是把若干顶点不交的星虚拟合为一颗，保留所有叶子。对合并图的任何策略，让原中心统一照虚拟中心选择，各叶照旧，即可区分原边。这两种操作也见文献~\cite[引理~2.1、2.2]{finite}。
+
+称送往两个纯回答的边数为两个纯计数，二者之和称为纯边总数。以下两种切分将反复使用。
+
+\emph{两侧对半。} 取 $(\floor{x/2},\floor{y/2})$ 或其补，纯边总数为 $\ceil{a/2}$。当 $y\ge2$ 时，若 $a$ 为奇数则 $a\ge9$，故该总数在 $[a/2,5a/9]$ 内。每块短侧至多为 $\ceil{y/2}$，且此时面积至多
+\begin{equation}\label{eq:half}
+ \ceil{x/2}\ceil{y/2}\le (x+1)y/3\le a/3+\sqrt a/3 .
+\end{equation}
+
+\emph{只切长侧。} 取 $(i,y)$ 或其补，将 $iy$ 条边送往某个纯回答，余下送往混合回答。给定 $0\le\rho\le1$，取 $i=\floor{\rho x}$ 或 $\ceil{\rho x}$，纯边总数的两种选择夹住 $\rho a$，相差至多 $y$。无论取哪种，每块面积均至多 $\max\{\rho,1-\rho\}a+y$。
+
+\emph{两条分配规则。} 一批对象各有大小两个选项，若总目标在两种总和之间，先全取小值，再逐项尝试增大，以不超过总目标为限。缺额不超过最大的单项增量。若曾拒绝，缺额已小于被拒增量，若全接纳，则恰好达到目标。其次，在每份的两个纯计数已定但方向可换时，每次将较大者给累计较少的一方。新的绝对差等于旧绝对差与本份绝对差之差的绝对值，故最终差不超过最大单份差。空批次的目标、差和缺额均为零。
+
+\section{三问内同时控制短侧和面积}\label{sec:block}
+\begin{lemma}\label{lem:block}
+设 $t\ge3$，记 $N=N_t,\ q=q_t,\ A=\floor q$。假设
+\begin{equation}\label{eq:large}
+ q\ge10^4,\qquad N\ge100(t+181)q^{5/2}.
+\end{equation}
+若 $e(G)=N,\ A(G)\le A$，则有三次自适应检测，使每个三位回答串恰留 $N/27$ 条边。对任一原分量 $K_{x,y}$，面积 $a=xy$，在每条路径上，三问结束后由它留下的每个非空分量的短侧 $y'$ 和面积 $a'$ 满足
+\begin{equation}\label{eq:shrink}
+ y'\le\ceil{y/2},\qquad a'\le(2/3)^3a+6\sqrt q .
+\end{equation}
+\end{lemma}
+
+两侧对半能迅速缩小矩形，但非星矩形这样切出的纯边总数至多是面积的 $5/9$，达不到满容量所需的 $2/3$。因此第一问让部分矩形整块进入纯回答。第二问再切这些矩形，让已切过的碎片补足纯边。第三问控制普通分量的面积，同时让用于精确调节的分量完成第二次对半切分。
+
+\subsection{第一问的精确调节}
+\begin{proof}[引理~\ref{lem:block} 的证明]
+按 $(x,y)$ 区分形状。形状数至多为 $\sum_{y=1}^A\floor{A/y}\le A(1+\log A)$，其中 $\log$ 是自然对数。选取 $R=36A$ 组，每组五份同形分量，组间可不同。若取不足，按形状尽取后每种至多剩四份，于是
+\[
+ N\le5RA+4A^2(1+\log A)\le(184+4t)q^2,
+\]
+与式~\eqref{eq:large} 矛盾。这里 $\log A\le t$。其余分量按形状尽量配对，称为普通部分。五份组和每种形状至多一份的未配对者称为特殊部分，后继沿用所属身份，直到三问结束。特殊部分的总面积 $E$ 满足
+\begin{equation}\label{eq:reserve}
+ E\le5RA+A^2(1+\log A)\le(t+181)q^2\le N/(100\sqrt q).
+\end{equation}
+
+每组的前两份分别用 $(1,1)$ 及其补，两个纯回答收入相同，且各得一条指定单边。后三份用下列两行中的一行，末列为这三份给每个纯回答的边数。
+\[
+\begin{array}{c|ccc|c}
+ &\text{第三份}&\text{第四份}&\text{第五份}&\text{每个纯回答}\\ \hline
+ 0 &(1,y-1)&(x-1,1)&(0,y)& x+y-2\\
+ 1 &(0,y-1)&(x-1,1)&(1,y)& x+y-1
+\end{array}
+\]
+第四份的未选长侧点与已选短侧点构成混合回答中的指定单边。故从第 0 行换到第 1 行，两纯计数同步加一，三个回答的指定单边均保留。这也适用于星和单边。未配对者整送混合回答。暂用第 0 行，每组给每个纯回答 $(x-1)(y-1)+1+x+y-2=xy$ 条边。记特殊部分对每个纯回答的总贡献为 $c$。
+
+\subsection{普通分量的两批切分}
+每对只计一份的面积，总和为 $S$，其中原星对占 $S_*$，原非星对占 $S_+$。令
+\[
+ S=S_*+S_+=(N-E)/2,\qquad
+ \tau=(N/3-c)/S,\qquad \eta=1/\sqrt q,\qquad u=2/3+\eta .
+\]
+由式~\eqref{eq:reserve}，$|\tau-2/3|=|E/3-c|/S\le E/S\le\eta$。与 $2/3$ 相差不超过 $\eta$ 的比例均在 $[13/20,17/25]$ 内。每对两份作互补检测，故每个纯回答从该对收到的边数恰为第一份的纯边总数。
+
+对原星对，只切长侧，取 $\floor{\tau a}$ 或 $\ceil{\tau a}$。按第~\ref{sec:local} 节的第一条分配规则，合计不超过 $\tau S_*$，缺额至多为 $1$。对原非星对，有两种选择。早切的两份都在第一问两侧对半，晚切的两份则各整送一个不同的纯回答。相应贡献为 $\ceil{a/2}$ 与 $a$，夹住 $\tau a$。用同一规则使这批合计为 $P\le\tau S_+$，缺额至多为 $A$。
+
+两个纯回答的共同缺额是非负整数，至多为 $A+1\le R$。将这么多五份组改用第 1 行。三个回答恰好各得 $N/3$ 条边，其中各有 $R$ 条指定单边。
+
+固定第一问的任一回答。记其中来自原普通非星对的晚切边数为 $L$，早切边数为 $H$。混合回答下 $L=0$。纯回答下 $L+H=P$，且 $P\ge L+(S_+-L)/2$，所以
+\[
+ L\le(2\tau-1)S_+,\qquad H\ge(1-\tau)S_+ .
+\]
+由 $\tau\le17/25<5/7$，三个回答一律满足
+\begin{equation}\label{eq:late}
+ L\le 3H/2 .
+\end{equation}
+
+\subsection{第二、三问的逐节点分配}
+以下分别在每个已到达的节点计算。记边数为 $T$，暂留 $K$ 条指定单边，第二问取 $(T,K)=(N/3,36A)$，第三问取 $(N/9,6A)$。下文会核实第二问为第三问留下了足够的单边。其余特殊部分共 $C$ 条边，包括不再暂留的单边，全部两侧对半。记它们的纯边总数为 $p_C$。令普通部分的边数和目标纯边比例分别为
+\[
+ W=T-K-C,\qquad \sigma=\frac{2(T-K)/3-p_C}{W}.
+\]
+因 $C+K\le E$，由式~\eqref{eq:reserve} 得 $W\ge N/9-E>0$ 及
+\[
+ |\sigma-2/3|=\frac{|2C/3-p_C|}{W}\le\frac{E}{N/9-E}\le\eta .
+\]
+
+\emph{第二问。} 对原普通星对的后继，只切长侧，按 $\sigma$ 取整，使合计纯边数不超过这一批边数的 $\sigma$ 倍，缺额至多为 $1$。对晚切矩形全部两侧对半，所得纯边总数 $p_L$ 在 $[L/2,5L/9]$ 内。早切碎片应补足 $z=\sigma(L+H)-p_L$。由式~\eqref{eq:late}，
+\begin{equation}\label{eq:target}
+ 0\le z\le (17/25-1/2)L+(17/25)H\le19H/20 .
+\end{equation}
+这里下界用 $\sigma\ge13/20>5/9$。逐块将早切碎片整送往混合或某个纯回答，即使碎片已成为星也一样。全送混合或全送纯回答时，纯边总数分别为 $0$ 和 $H$，故可从下方逼近 $z$，缺额至多为 $A$。若 $H=0$ 则 $L=z=0$。
+
+\emph{第三问。} 普通部分全部只切当前长侧，按 $\sigma$ 取整。每块的短侧至多为 $\sqrt A$，因此可使纯边总数不超过 $\sigma W$，缺额至多为 $\sqrt A$。
+
+\emph{每问补齐。} 暂留单边以外的纯边总数为 $2(T-K)/3-D$，其中 $0\le D\le2A$。按第~\ref{sec:local} 节的第二条规则选取所有未暂留分量的方向，包括特殊部分。记回答 $0$ 比回答 $2$ 多 $v$ 条边，则 $|v|\le A$。按 $0,2,1$ 的顺序，距 $T/3$ 的三个缺口分别为
+\begin{equation}\label{eq:gaps}
+ K/3+(D-v)/2,\qquad K/3+(D+v)/2,\qquad K/3-D .
+\end{equation}
+它们都是整数，因为 $T/3$ 和已有边数都是整数。三者之和为 $K$，各不小于 $K/3-2A\ge0$。将暂留单边照缺口分派即可。第二问的每个回答至少分到 $10A$ 条这些单边，足以取出 $6A$ 条供第三问使用。
+
+\subsection{每条路径的尺寸}
+原普通星的前两问中，每步星长至多为上一步星长的 $u$ 倍加一。原普通非星在这两问中恰有一次两侧对半，另一次整块定向。由式~\eqref{eq:half}，两问后每个普通块的短侧至多为 $\ceil{y/2}$，面积至多为 $u^2a+2\sqrt q$。第三问只切长侧，所得面积至多为上一步面积的 $u$ 倍加 $\sqrt q$，故
+\[
+ a'\le u^3a+3\sqrt q\le(2/3)^3a+6\sqrt q ,
+\]
+末步用 $u^3-(2/3)^3\le3\eta$ 和 $a\le q$。短侧不会增大。
+
+除暂留过的单边外，特殊部分在第一问后连续两次两侧对半。按原来两侧分别估计，即使中途交换长短侧，末块的短侧也至多为 $\ceil{y/4}$，面积至多为 $\ceil{x/4}y\le a/4+\sqrt q$。暂留过的单边直接满足这两个界。由于 $1/4<8/27$，式~\eqref{eq:shrink} 对所有末块成立。
+\end{proof}
+
+\section{星长和非空星数的联合递推}\label{sec:stars}
+本节只处理顶点不交的星。一个矩形的各行共享顶点，不能把各行直接当作独立的星来查询。
+
+\begin{lemma}\label{lem:stars}
+设 $t\ge2$，定义 $B_2=4$，$B_t=\floor{q_t}+3$（$t\ge3$）。满容量的星形森林若至少有 $n_t$ 颗非空星，且每颗星长至多为 $B_t$，则 $t$ 问可解。特别地，满容量且星长均不超过 $q_t$ 时可解。
+\end{lemma}
+
+最后一句由 $N_t/q_t=n_t$ 立即得到。证明的关键是让每个纯回答保留足够多颗星，同时为混合回答预留足够多颗不同的星。
+
+\subsection{为混合回答预留星}
+将星长按非增顺序排列，奇数位、偶数位组成两列，分别指定纯回答 $0,2$。这种交替分配也见 Karpelevitch~\cite[定理~4.1]{stars}。任取非负非降函数 $g$，奇列的 $g$ 值之和减去偶列之和介于 $0$ 与最大函数值之间。事实上，这是非增非负数列的交错和。两列等长时，上界还可取最大值与最小值之差。
+
+在一列中，长 $s$ 的星可以给指定方向任意整数 $p\in[0,s]$ 条边，余下 $s-p$ 条给混合回答。令 $u\in\{0,1\}$ 表示这颗星是否必须贡献至少一条纯边。设下一轮的星长上限 $b$ 为正整数。若 $s\le2b$，则 $p$ 的可行整数区间非空。记其端点及另一个截断量为
+\[
+ L_s=\max\{u,s-b\},\qquad H_s=\min\{s,b\},\qquad C_s=\min\{s,b+1\}.
+\]
+这里 $u$ 随项而定，同长星也可不同。称 $s>u$ 的项可预留，记其数量为 $E$。设 $M,r$ 为非负整数。若本列满足
+\begin{equation}\label{eq:protect}
+ \sum L_s\le M\le\sum H_s,\qquad E\ge r,\qquad \sum C_s\ge M+r .
+\end{equation}
+则可给指定纯回答恰好 $M$ 条边，同时至少有 $r$ 颗星给混合回答贡献边。事实上，$h=\sum(C_s-H_s)$ 颗长于 $b$ 的星已经必留混合边。若 $h<r$，从其余可预留项中选出 $r-h$ 颗，把上端点从 $s$ 降至 $s-1$。因 $s>u$，下端点仍可行，新上端点之和为 $\sum C_s-r\ge M$。若 $h\ge r$ 则无须改动。从各下端点出发，逐项增加到恰好达到总数 $M$ 即可。
+
+\subsection{两问和三问}
+\begin{proof}[引理~\ref{lem:stars} 的证明]
+当 $t=2,3$ 时，若星数超过 $n_t$，反复把最短两颗星虚拟合并，直到只剩 $n_t$ 颗。最短两颗的平均长度不超过当前平均值，故每次合并的长度至多为 $2N_t/(n_t+1)$，分别为 $18/5$ 和 $6$，没有超出 $B_t$。第~\ref{sec:local} 节说明了如何把策略用于原星。
+
+\emph{两问。} 四颗星的长度和为 $9$，各至多为 $4$，故第二长至少为 $2$，第三长至多为 $2$。两列都从较长者取 $2$ 条纯边、较短者取 $1$ 条。每个回答有 $3$ 条边，剩余星长至多为 $2$。若有二边星，最后一问把它的两条边分给 $0,1$，用单边补上 $2$。只有单边时直接分配。
+
+\emph{三问。} 八颗星长之和为 $27$，各至多为 $6$。取 $b=4,\ M=9$，每项取 $u=1$。每列 $\sum L_s\le8$。两列长度和之差至多为 $6-1=5$，故偶列长度和至少为 $11$。若偶列 $\sum H_s\le8$，四个正项中至多一项达到 $4$。截断损失至多为 $6-4=2$，原和至多为 $10$，矛盾。两列遂都有 $\sum H_s\ge9$。
+
+至少四颗星长于 $1$，否则总和至多为 $3\cdot6+5=23$。若恰有四颗，它们共长 $23$，每颗至少长 $5$，两列各有两颗必留混合边，直接在原区间内填到 $9$ 即可。若至少有五颗，奇、偶列各有至少三项、两项可预留。长度为 $6$ 的星至多三颗，否则总和至少为 $28$。故全体 $\sum C_s\ge24$，奇列至少为 $12$，偶列至少为 $\ceil{(24-5)/2}=10$。在式~\eqref{eq:protect} 中对奇、偶列分别取 $r=3,1$。两种情形下每个回答都恰有 $9$ 条边，至少四颗星，每颗长至多为 $4$。这就归入两问情形。
+
+\subsection{一般归纳步}
+令 $t\ge4$。简写 $N=N_t,\ n=n_t,\ q=q_t,\ B=B_t,\ b=B_{t-1}$，并令 $M=N/3,\ X=N/B-1$。先验证
+\begin{equation}\label{eq:starbounds}
+ bX\ge2M,\qquad X\ge n/2 .
+\end{equation}
+因 $\floor{2q/3}\ge(2\floor q-2)/3$，有 $3b\ge2B+1$，故 $B\le2b$。又 $q/3\ge1$，从而 $b+1\le B$。当 $t=4$ 时，$(N,n,B,b)=(81,16,8,6)$，于是 $bX=6\cdot73/8\ge54$。当 $t\ge5$ 时，$q\ge15/2$，$B\le7q/5$，$n/q=(4/3)^t\ge21/5$。所以
+\[
+ X\ge5n/7-1\ge3q-1\ge2B,\qquad
+ 3bX\ge2BX+X\ge2N .
+\]
+此外，当 $t\ge4$ 时，$q\ge5,\ n/q>3$，故 $B+2\le2q$ 且 $B\le n$。于是 $N\ge(B+2)n/2\ge B(n/2+1)$，式~\eqref{eq:starbounds} 的第二项也成立。
+
+将所有原星直接分列。每列的前 $n/2$ 项取 $u=1$，其余取 $u=0$，希望每列预留 $r=n/4$ 颗星。以下各和均在任一列上计算。对 $a=b,b+1,B$，每项满足 $\min(s,a)\ge as/B$，两列的截断和相差至多为 $a$，故
+\[
+ \sum\min(s,a)\ge\frac{a}{2}(N/B-1)=aX/2 .
+\]
+前两个取值和式~\eqref{eq:starbounds} 给出 $\sum H_s\ge M$ 和 $\sum C_s\ge M+X/2\ge M+n/4$。令 $S$ 为本列长度和。取 $a=B$ 得 $S\ge(N-B)/2$。若 $E<n/4$，则 $E\le n/4-1$。在前 $n/2$ 项各计一条边后，剩余边只能来自可预留项，于是
+\[
+ S\le n/2+BE\le(B+2)n/4-B\le N/2-B<(N-B)/2 ,
+\]
+矛盾。最后，$s-b\le s/3$，$S\le(N+B)/2$，且 $N-B\ge3n$，故
+\[
+ \sum L_s\le n/2+S/3\le n/2+(N+B)/6\le M .
+\]
+两列均满足式~\eqref{eq:protect}。两个纯回答各得 $M$ 条边，混合回答恰得 $N-2M=M$ 条边。每个纯回答至少保留 $n/2$ 颗星，混合回答从两列得到至少 $2r=n/2$ 颗不同的星。三个回答中的星长都至多为 $b$，分别用归纳假设即可。
+\end{proof}
+
+\section{从矩形并到星形森林}\label{sec:end}
+\begin{proof}[定理~\ref{th:main} 下界的证明]
+固定 $0<\varepsilon<1$。给定 $e(G)\le3^k$、$A(G)\le(1-\varepsilon)q_k$ 的矩形并。取 $k$ 足够大使 $(1-\varepsilon)q_k\ge1$，用单边补满。令
+\begin{equation}\label{eq:rounds}
+ d=\ceil{\log_2\sqrt{q_k}},\qquad m=k-3d
+ \ge\bigl(1-\tfrac32\log_2(3/2)\bigr)k-3 .
+\end{equation}
+由 $(3/2)^3<4$，有 $m\to\infty$。又 $(3/2)^{5/2}<3$，故 $k$ 充分大时，每个 $t\ge m$ 均满足式~\eqref{eq:large}。
+
+按三问一组应用引理~\ref{lem:block}，每组开始时重新配组。只在每组的开始和结束用剩余预算对应的 $q_t$ 控制面积。组内用组首的上限 $A$ 即可，因为第一问后晚切分量仍可保留原面积。由 $q_{t-3}=(8/27)q_t$，从组首面积 $a$ 到任一组末面积 $a'$ 有
+\[
+ \frac{a'}{q_{t-3}}\le\frac{a}{q_t}+\frac{81}{4\sqrt{q_t}} .
+\]
+全部 $d$ 组的增量上界之和满足
+\begin{equation}\label{eq:sum}
+ \frac{81}{4}\sum_{i=1}^d q_{m+3i}^{-1/2}
+ \le \frac{81}{4((3/2)^{3/2}-1)}\,q_m^{-1/2}=o(1).
+\end{equation}
+取 $k$ 足够大使该和小于 $\varepsilon$。在任一组末，沿任一祖先链的归一化面积至多为 $1-\varepsilon$ 加已用增量上界之和，因而小于 $1$。又每组三问后每个历史的边数恰为新的满容量。这样对已用组数归纳，下一次调用的条件总成立，各项要求对 $k$ 的下限只依赖于 $\varepsilon$。
+
+初始短侧不超过 $\sqrt{q_k}$。对正整数反复向上取半 $d$ 次等于除以 $2^d$ 后向上取整，故最终每个短侧都不超过 $\ceil{\sqrt{q_k}/2^d}=1$。在每个历史下，余下的 $3^m$ 条边形成顶点不交的星形森林，每颗长度至多为 $q_m$。取 $m\ge3$，由引理~\ref{lem:stars} 可用最后 $m$ 问解出。全程共 $3d+m=k$ 问，限制到原图即得下界。
+
+结合第一节的上界，对充分大的 $k$ 有
+\[
+ 1-\varepsilon-q_k^{-1}\le\frac{\Dk}{q_k}
+ <\frac{2^k}{2^k-1} .
+\]
+由 $\varepsilon$ 的任意性，极限为 $1$。
+\end{proof}
+
+这里的首项常数针对矩形并。证明使用真实的分量形状配对以及切分后交叉积的结构。一般二分图的同阶界见文献~\cite{bip}。随稿程序检查有限范围内的局部检测、整数分配和构造路径，定理的全称结论由上述证明给出。
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{aigner}
+M.~Aigner.
+\doi{10.1016/0166-218X(86)90026-0}{Search problems on graphs}.
+\emph{Discrete Appl. Math.} \textbf{14} (1986), 215--230.
+\bibitem{stars}
+F.~Karpelevitch.
+Aigner's majorization conjecture in quantitative group testing:
+counterexamples and eventual sufficiency for star forests.
+Preprint, \arx{2609.38284v2} (2026).
+\bibitem{finite}
+F.~Karpelevitch.
+Certified exact bounds for adaptive quantitative group testing with two defectives.
+Preprint, \arx{2609.38489v1} (2026).
+\bibitem{shore}
+F.~Karpelevitch.
+Quantitative group testing with a fixed shore: sharp asymptotics and exact formulas.
+Preprint, \arx{2611.09076v2} (2026).
+\bibitem{zheng}
+Y.~Zheng.
+\doi{10.5281/zenodo.25117916}{Exact losses in quantitative group testing with a fixed shore}.
+{Zenodo} preprint (2026).
+\bibitem{rect}
+\project{79f9100a3b1d69a62963f847a948364b7850de67}{edge-counting/PAPER.md}{When edge counting suffices for adaptive quantitative group testing}.
+Research preprint in Chinese, \texttt{alenlili/quantitative-group-testing-113-80},
+revision \texttt{79f9100a3b1d} (2026).
+\bibitem{bip}
+\project{a160fc9973de110127cdbc0ec848d8640d08a41c}{bipartite-edge-search/paper-en.pdf}{Full-capacity adaptive edge search in bipartite graphs}.
+Research preprint in the same repository,
+revision \texttt{a160fc9973de} (2026).
+\end{thebibliography}
+\end{document}
