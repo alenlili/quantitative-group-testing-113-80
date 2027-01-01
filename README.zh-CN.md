@@ -9,6 +9,16 @@
 | 80 | **n(9,80) = 112** | 112 × 80 | 113 × 80 |
 | 92 | **n(9,92) = 98** | 98 × 92 | 99 × 92 |
 
+## 研究预印稿 · 星形森林的自适应寻边
+
+[中文论文](research/star-forest-search/paper-zh.pdf) · [English paper](research/star-forest-search/paper-en.pdf) · [中文源码](research/star-forest-search/paper-zh.tex) · [English LaTeX](research/star-forest-search/paper-en.tex) · [代码与复验](research/star-forest-search/README.md) · [来源](research/star-forest-search/SOURCES.md) · [校验清单](research/star-forest-search/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/star-forest-search/star-forest-search.zip)
+
+**给定星长和询问预算，能否保证找到隐藏边？** 本文给出任意单个星形森林的充要判据。对 $n\ge1$ 颗非空星，只需标记至多 $n-1$ 个互不可比的回答历史，再在边界分配规范容量。即使星数超过下文 B1 预印稿的统一支撑阈值，判据仍然适用。本文另给出该阈值的三态归纳新证，研究多棵询问树的联合容量，并在超过阈值一颗星时给出更快的局部检查。
+
+已有正证可直接核对。一般求解和判否可能需要指数规模的表。两种语言均含完整证明。用 Python 3.10 或更高版本和支持 C++14 的 GNU g++，从仓库根目录运行 `python -I -B -S research/star-forest-search/verification/verify.py`，可复验分配证明中的有限计算及求解器测试。预印稿未经同行评审。
+
+ZIP SHA-256 `efa1168bf38fd3eb2be771c53bc23798bfac8da7a1ad85f6d709113d6a48692c`
+
 ## 研究预印稿 · 星形森林自适应寻边的精确支撑阈值
 
 [中文论文](research/star-forest-support/paper-zh.pdf) · [English paper](research/star-forest-support/paper-en.pdf) · [LaTeX、代码与复验](research/star-forest-support/README.md) · [来源](research/star-forest-support/SOURCES.md) · [校验清单](research/star-forest-support/SHA256SUMS) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/star-forest-support/qgt-13-level4.zip)

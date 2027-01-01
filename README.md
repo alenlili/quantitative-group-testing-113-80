@@ -11,6 +11,16 @@ Two disjoint batches each contain exactly one defective item. A test selects any
 
 The two adjacent exclusions are computer-assisted. One exact catalogue and [one set of integer coefficients](certificates/coeff.txt) serve both cases. The root sizes, labelled trees and compact routing hints vary. This settles two entries of the nine-test frontier.
 
+## Research preprint · Adaptive edge search in star forests
+
+[English paper](research/star-forest-search/paper-en.pdf) · [中文论文](research/star-forest-search/paper-zh.pdf) · [English LaTeX](research/star-forest-search/paper-en.tex) · [中文源码](research/star-forest-search/paper-zh.tex) · [Code and verification](research/star-forest-search/README.md) · [Sources](research/star-forest-search/SOURCES.md) · [Checksums](research/star-forest-search/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/star-forest-search/star-forest-search.zip)
+
+**Given the star lengths and a test budget, can one always identify the hidden edge?** We give an exact criterion for each individual forest. For $n\ge1$ nonempty stars it suffices to mark at most $n-1$ incomparable answer histories and assign canonical capacities on the frontier. This works even beyond the uniform support threshold in the earlier B1 preprint below. We also give a new three-state proof of that threshold, study joint capacities of several search trees and derive quicker tests on parts of the domain one star beyond the threshold.
+
+A supplied certificate can be checked directly. General search and rejection may require exponential tables. Both editions contain full proofs. With Python 3.10 or later and GNU g++ supporting C++14, run `python -I -B -S research/star-forest-search/verification/verify.py` from the repository root to replay the finite proof computations and solver tests. The preprint has not been peer reviewed.
+
+ZIP SHA-256 `efa1168bf38fd3eb2be771c53bc23798bfac8da7a1ad85f6d709113d6a48692c`
+
 ## Research preprint · The exact support threshold for adaptive edge search in star forests
 
 [English paper](research/star-forest-support/paper-en.pdf) · [中文论文](research/star-forest-support/paper-zh.pdf) · [LaTeX, code and verification](research/star-forest-support/README.md) · [Sources](research/star-forest-support/SOURCES.md) · [Checksums](research/star-forest-support/SHA256SUMS) · [Download ZIP](https://raw.githubusercontent.com/alenlili/quantitative-group-testing-113-80/main/research/star-forest-support/qgt-13-level4.zip)
