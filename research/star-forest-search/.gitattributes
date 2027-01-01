@@ -1,0 +1,14 @@
+# Keep the release manifest valid across checkouts.
+/.gitattributes text eol=lf
+/SHA256SUMS text eol=lf
+/*.md text eol=lf
+/*.tex text eol=lf
+/*.pdf -text
+/typesetting/*.py text eol=lf
+/verification/*.py text eol=lf
+/verification/*.json -text
+/verification/allocation/*.py text eol=lf
+/verification/allocation/*.json text eol=lf
+/verification/allocation/*.cpp text eol=lf
+/verification/allocation/*.h text eol=lf
+/star-forest-search.zip -text
